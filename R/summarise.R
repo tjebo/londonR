@@ -24,6 +24,15 @@
 #'   one column is called `postcode`, `post_code`, `Postcode`, `pcd` or similar.
 #' @return A data frame of class `london_summary` with one row per area that has
 #'   data: the area code, `name` (if known), `n`, `value` and `suppressed`.
+#' @section Small numbers:
+#' The default `min_n` of 10 is a starting point, not a privacy guarantee. For data
+#' about people, check the minimum group size your data provider, ethics approval
+#' or organisation requires before you share a table or map, and raise `min_n` if
+#' needed. Small groups can make people identifiable.
+#'
+#' Small groups also give unreliable results: with 10 cases, one event more or less
+#' changes a rate by 10 percentage points, so differences between areas can easily
+#' be chance.
 #' @inheritSection london_areas Areas
 #' @export
 #' @examples

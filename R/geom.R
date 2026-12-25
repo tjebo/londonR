@@ -37,6 +37,7 @@
 #' @param ... Fixed settings for [ggplot2::geom_sf()], such as `linewidth = 0`.
 #' @param show.legend,inherit.aes As in [ggplot2::geom_sf()].
 #' @return A list of ggplot2 components: the layer and a map coordinate system.
+#' @inheritSection summarise_london Small numbers
 #' @inheritSection london_areas Areas
 #' @export
 #' @examplesIf interactive()

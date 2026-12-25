@@ -45,6 +45,11 @@ Areas with fewer than 10 values are set to `NA`, with a warning, and drawn in
 grey. Change the limit with `min_n`, or leave these areas off the map with
 `show_na = FALSE`.
 
+> **Data about people:** 10 is a starting point, not a privacy guarantee. Check the
+> minimum group size your data provider or ethics approval requires before you
+> share results, and raise `min_n` if needed. Rates from small groups are also
+> unreliable.
+
 `by` can be `"borough"`, `"ward"`, `"lsoa"`, `"msoa"`, `"oa"` or a column of your
 own. The newest areas are used unless your data already has area codes; add
 `year = 2011` for older ones.

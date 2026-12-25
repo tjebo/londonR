@@ -51,6 +51,18 @@ column for each area. The result can be drawn with \code{plot()} or \code{autopl
 see \code{\link[=autoplot.london_summary]{autoplot.london_summary()}}. To summarise inside a ggplot, use
 \code{\link[=geom_london]{geom_london()}}.
 }
+\section{Small numbers}{
+
+The default \code{min_n} of 10 is a starting point, not a privacy guarantee. For data
+about people, check the minimum group size your data provider, ethics approval
+or organisation requires before you share a table or map, and raise \code{min_n} if
+needed. Small groups can make people identifiable.
+
+Small groups also give unreliable results: with 10 cases, one event more or less
+changes a rate by 10 percentage points, so differences between areas can easily
+be chance.
+}
+
 \section{Areas}{
 
 From largest to smallest, on average:
