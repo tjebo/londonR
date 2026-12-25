@@ -10,6 +10,7 @@
 #' @param zoom Tile zoom level. Higher is more detailed; `NULL` chooses one.
 #' @param linewidth Border width.
 #' @param palette Viridis palette name.
+#' @param show_na Draw areas without a value, in grey? `FALSE` leaves them out.
 #' @return A ggplot object.
 #' @export
 #' @examplesIf interactive()
@@ -18,7 +19,8 @@
 #'   plot_london(imd_decile, basemap = "osm", linewidth = 0)
 plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
                         caption = NULL, alpha = NULL, zoom = NULL,
-                        linewidth = 0.2, palette = "magma") {
+                        linewidth = 0.2, palette = "magma",
+                        show_na = TRUE) {
   basemap <- rlang::arg_match(basemap)
   if (!inherits(x, "sf")) {
     cli::cli_abort("{.arg x} must be an sf object. See {.fn join_boundaries}.")
@@ -32,6 +34,7 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
     p <- ggplot2::ggplot(x) + osm_layer(x, zoom)
   }
   box <- sf::st_bbox(x)
+  drawn <- if (show_na) x else x[!is.na(values), ]
   # See-through black looks like the grey of missing areas, so leave it out.
   begin <- if (basemap == "osm") 0.2 else 0
   scale <- if (is.numeric(values)) {
@@ -41,7 +44,7 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
   }
   p +
     ggplot2::geom_sf(
-      ggplot2::aes(fill = !!fill), colour = "black", linewidth = linewidth,
+      ggplot2::aes(fill = !!fill), data = drawn, colour = "black", linewidth = linewidth,
       alpha = if (is.null(alpha)) if (basemap == "osm") 0.6 else 1 else alpha
     ) +
     scale +
@@ -87,14 +90,16 @@ london_credit <- function(basemap = c("none", "osm")) {
 #'
 #' @param object,x From [summarise_london()].
 #' @param ... Passed to [plot_london()], such as `basemap = "osm"` or `title`.
-#' @param caption Defaults to a note on the grey areas.
+#' @param caption Defaults to a note on the areas without a value.
+#' @param show_na Draw areas without a value, in grey? `FALSE` leaves them out.
 #' @return `autoplot()` returns a ggplot; `plot()` returns `x`, invisibly.
 #' @exportS3Method ggplot2::autoplot
 #' @examplesIf interactive()
 #' s <- summarise_london(example_patients, pcr, by = "borough")
 #' plot(s)
 #' autoplot(s, basemap = "osm", title = "PCR rate (%)")
-autoplot.london_summary <- function(object, ..., caption = NULL) {
+autoplot.london_summary <- function(object, ..., caption = NULL,
+                                    show_na = TRUE) {
   code <- intersect(standard_column(names(object)), boundary_sources()$code)
   if (length(code) != 1 || !"value" %in% names(object)) {
     cli::cli_abort(c(
@@ -105,15 +110,14 @@ autoplot.london_summary <- function(object, ..., caption = NULL) {
   names(object) <- standard_column(names(object))
   min_n <- attr(object, "min_n")
   if (is.null(caption)) {
-    caption <- if (is.null(min_n)) {
-      "Grey areas have no data or too few cases"
-    } else {
-      paste("Grey areas have fewer than", min_n, "cases")
-    }
+    caption <- paste(
+      if (show_na) "Grey" else "Missing", "areas have",
+      if (is.null(min_n)) "no data or too few cases" else paste("fewer than", min_n, "cases")
+    )
   }
   plot_london(
     join_boundaries(object, boundaries_for(code), by = code),
-    .data$value, caption = caption, ...
+    .data$value, caption = caption, show_na = show_na, ...
   )
 }
 

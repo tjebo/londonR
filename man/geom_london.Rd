@@ -12,6 +12,7 @@ geom_london(
   event = NULL,
   min_n = 10,
   year = NULL,
+  show_na = TRUE,
   basemap = c("none", "osm"),
   ...,
   show.legend = NA,
@@ -34,6 +35,10 @@ and \code{"identity"} for area codes.}
 \item{year}{Year of the areas. Defaults to the newest for \code{postcode}, and is
 recognised from the codes for \code{area_code}. If they fit several years, the
 newest is used with a warning.}
+
+\item{show_na}{Draw areas without a value, in grey? These have no data or fewer
+than \code{min_n} values. Set another colour with the scale, such as
+\code{scale_fill_viridis_c(na.value = "black")}. \code{FALSE} leaves them out.}
 
 \item{basemap}{\code{"none"}, or \code{"osm"} for OpenStreetMap behind the areas. This
 covers layers added earlier; use \code{\link[=basemap_london]{basemap_london()}} first to avoid that. The

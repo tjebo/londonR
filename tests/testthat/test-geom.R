@@ -117,3 +117,27 @@ test_that("areas are drawn in the projection of the plot", {
     }
   }
 })
+
+test_that("areas without a value are grey, or left out on request", {
+  local_toy_boroughs()
+  few <- data.frame(
+    lad26cd = rep(c("E09000001", "E09000002"), c(10, 9)), y = rep(c(TRUE, FALSE), length.out = 19)
+  )
+  p <- ggplot(few, aes(area_code = lad26cd, value = y))
+  drawn <- suppressWarnings(layer_data(p + geom_london(stat = "percent", min_n = 10)))
+  expect_equal(nrow(drawn), 33)
+  expect_equal(sum(drawn$fill == "grey50"), 32)
+  drawn <- suppressWarnings(
+    layer_data(p + geom_london(stat = "percent", min_n = 10, show_na = FALSE))
+  )
+  expect_equal(drawn$lad26cd, "E09000001")
+  withr::local_pdf(NULL)
+  expect_no_error(suppressWarnings(
+    print(p + geom_london(stat = "percent", min_n = 99, show_na = FALSE))
+  ))
+
+  s <- suppressWarnings(summarise_london(few, y, min_n = 10))
+  expect_equal(nrow(layer_data(autoplot(s))), 33)
+  expect_equal(nrow(layer_data(autoplot(s, show_na = FALSE))), 1)
+  expect_match(autoplot(s, show_na = FALSE)$labels$caption, "^Missing areas have fewer than 10")
+})

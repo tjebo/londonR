@@ -5,7 +5,7 @@
 \alias{plot.london_summary}
 \title{Map a summary}
 \usage{
-\method{autoplot}{london_summary}(object, ..., caption = NULL)
+\method{autoplot}{london_summary}(object, ..., caption = NULL, show_na = TRUE)
 
 \method{plot}{london_summary}(x, ...)
 }
@@ -14,7 +14,9 @@
 
 \item{...}{Passed to \code{\link[=plot_london]{plot_london()}}, such as \code{basemap = "osm"} or \code{title}.}
 
-\item{caption}{Defaults to a note on the grey areas.}
+\item{caption}{Defaults to a note on the areas without a value.}
+
+\item{show_na}{Draw areas without a value, in grey? \code{FALSE} leaves them out.}
 }
 \value{
 \code{autoplot()} returns a ggplot; \code{plot()} returns \code{x}, invisibly.

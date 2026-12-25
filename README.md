@@ -41,8 +41,9 @@ plot(s)                                              # a map
 autoplot(s, basemap = "osm", title = "PCR rate (%)") # on OpenStreetMap
 ```
 
-Areas with fewer than 10 values are hidden, with a warning. Change this with
-`min_n`.
+Areas with fewer than 10 values are set to `NA`, with a warning, and drawn in
+grey. Change the limit with `min_n`, or leave these areas off the map with
+`show_na = FALSE`.
 
 `by` can be `"borough"`, `"ward"`, `"lsoa"`, `"msoa"`, `"oa"` or a column of your
 own. The newest areas are used unless your data already has area codes; add

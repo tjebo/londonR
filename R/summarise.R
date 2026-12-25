@@ -17,8 +17,8 @@
 #' @param stat `"percent"`, `"median"` or `"mean"`.
 #' @param event For `"percent"`: the value to count. Not needed if `value` is
 #'   `TRUE`/`FALSE`.
-#' @param min_n Areas with fewer non-missing values are hidden, with a warning:
-#'   `n` and `value` are `NA`. A message states the default of 10 the first time
+#' @param min_n In areas with fewer non-missing values, `n` and `value` are set
+#'   to `NA`, with a warning. Maps draw these areas in grey. A message states the default of 10 the first time
 #'   it is used in a session.
 #' @param postcode Column holding full postcodes. Found automatically if exactly
 #'   one column is called `postcode`, `post_code`, `Postcode`, `pcd` or similar.
@@ -147,7 +147,7 @@ summarise_codes <- function(codes, x, stat, event, min_n,
 
 inform_min_n <- function(min_n) {
   cli::cli_inform(
-    c("i" = "Areas with fewer than {min_n} values are hidden. Change this with {.arg min_n}."),
+    c("i" = "Areas with fewer than {min_n} values are set to NA and drawn in grey. Change this with {.arg min_n}."),
     .frequency = "once", .frequency_id = "londonR_min_n"
   )
 }
@@ -155,7 +155,7 @@ inform_min_n <- function(min_n) {
 warn_small <- function(count, min_n, facets = FALSE) {
   if (count > 0) {
     cli::cli_warn(
-      "Hid {count} area{?s} with fewer than {min_n} values{if (facets) ' (counted in each facet)'}."
+      "Set {count} area{?s} with fewer than {min_n} values to NA{if (facets) ' (counted in each facet)'}."
     )
   }
 }

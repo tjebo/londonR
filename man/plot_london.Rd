@@ -13,7 +13,8 @@ plot_london(
   alpha = NULL,
   zoom = NULL,
   linewidth = 0.2,
-  palette = "magma"
+  palette = "magma",
+  show_na = TRUE
 )
 }
 \arguments{
@@ -35,6 +36,8 @@ maptiles and tidyterra packages and downloads a few map tiles.}
 \item{linewidth}{Border width.}
 
 \item{palette}{Viridis palette name.}
+
+\item{show_na}{Draw areas without a value, in grey? \code{FALSE} leaves them out.}
 }
 \value{
 A ggplot object.
