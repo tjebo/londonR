@@ -11,6 +11,7 @@ summarise_london(
   stat = c("percent", "median", "mean"),
   event = NULL,
   min_n = 50,
+  year = NULL,
   postcode = NULL
 )
 }
@@ -19,9 +20,10 @@ summarise_london(
 
 \item{value}{Column to summarise. Missing values are left out.}
 
-\item{by}{The area: \code{"borough"}, \code{"ward"} (2026), \code{"ward11"}, \code{"lsoa21"},
-\code{"lsoa11"}, \code{"msoa21"}, \code{"msoa11"} or \code{"oa21"}. Or a column of \code{data} that
-already holds the areas, such as \code{by = lad26cd}.}
+\item{by}{The area: \code{"borough"}, \code{"ward"}, \code{"lsoa"}, \code{"msoa"} or \code{"oa"}. If
+\code{data} already has such a column, such as \code{wd11cd} for wards, it is used.
+Otherwise areas are looked up from the postcodes. You can also give a column
+of your own, such as \code{by = my_area}.}
 
 \item{stat}{\code{"percent"}, \code{"median"} or \code{"mean"}.}
 
@@ -30,6 +32,10 @@ already holds the areas, such as \code{by = lad26cd}.}
 
 \item{min_n}{Areas with fewer non-missing values are suppressed: \code{n} and
 \code{value} are \code{NA}.}
+
+\item{year}{Year of the areas, such as 2011. By default, the year of the column
+in \code{data}, or else the newest (wards 2026, others 2021). If \code{data} has
+several years, the newest is used with a warning.}
 
 \item{postcode}{Column holding full postcodes. Found automatically if exactly
 one column is called \code{postcode}, \code{post_code}, \code{Postcode}, \code{pcd} or similar.}

@@ -14,7 +14,8 @@ A string.
 }
 \description{
 Required on every published map. \code{\link[=plot_london]{plot_london()}} and \code{autoplot()} add it for
-you; with \code{\link[=geom_london]{geom_london()}}, add it yourself.
+you, and so does \code{\link[=basemap_london]{basemap_london()}}. With \code{\link[=geom_london]{geom_london()}} and no basemap, add it
+yourself.
 }
 \examples{
 london_credit()

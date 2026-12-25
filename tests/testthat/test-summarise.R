@@ -69,7 +69,7 @@ test_that("areas are looked up from postcodes and match a separate calculation",
   expect_equal(out$name[out$lad26cd == "E09000033"], "Westminster")
 
   ward <- london_postcodes$wd11cd[match(p$postcode, london_postcodes$postcode)]
-  age <- summarise_london(p, age, by = "ward11", stat = "median", min_n = 1)
+  age <- summarise_london(p, age, by = "ward", year = 2011, stat = "median", min_n = 1)
   expect_equal(age$value, as.vector(tapply(p$age, ward, median)))
 })
 
@@ -82,7 +82,7 @@ test_that("by takes area names, columns and variables", {
   expect_equal(summarise_london(p, pcr, by = area), want)
   expect_equal(summarise_london(p, pcr, by = lad26cd), want)
   expect_equal(summarise_london(p, pcr, by = "lad26cd"), want)
-  expect_error(summarise_london(p, pcr, by = "county"), "must be a column")
+  expect_error(summarise_london(p, pcr, by = "county"), "Or a column of")
 })
 
 test_that("the postcode column is found only when unambiguous", {
@@ -119,4 +119,27 @@ test_that("summaries plot themselves, also after filtering", {
   expect_no_error(autoplot(s))
   names(s)[1] <- "my_area"
   expect_error(autoplot(s), "no area code column")
+})
+
+test_that("area columns in the data are used, with a warning if unclear", {
+  p <- add_geography(example_patients, postcode, to = "ward", year = 2011)
+  p$postcode <- NULL
+  one <- expect_no_warning(summarise_london(p, pcr, by = "ward", min_n = 1))
+  expect_named(one, c("wd11cd", "name", "n", "value", "suppressed"))
+
+  p <- example_patients |>
+    add_geography(postcode, to = "lsoa", year = 2011) |>
+    add_geography(postcode, to = "lsoa")
+  expect_warning(both <- summarise_london(p, pcr, by = "lsoa", min_n = 1), "several lsoa columns")
+  expect_named(both[1], "lsoa21cd")
+  old <- expect_no_warning(summarise_london(p, pcr, by = "lsoa", year = 2011, min_n = 1))
+  expect_named(old[1], "lsoa11cd")
+  # A year that is not in the data is looked up from the postcodes.
+  p$lsoa11cd <- NULL
+  expect_equal(summarise_london(p, pcr, by = "lsoa", year = 2011, min_n = 1), old)
+
+  names(p)[names(p) == "lsoa21cd"] <- "LSOA21CD"
+  s <- summarise_london(p, pcr, by = "lsoa", min_n = 1)
+  expect_named(s[1], "LSOA21CD")
+  expect_false(anyNA(s$name))
 })

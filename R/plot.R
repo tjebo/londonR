@@ -28,11 +28,8 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
 
   p <- ggplot2::ggplot(x)
   if (basemap == "osm") {
-    rlang::check_installed(c("maptiles", "tidyterra"), "to draw a basemap.")
     x <- sf::st_transform(x, 3857)
-    tiles <- osm_tiles(x, zoom)
-    p <- ggplot2::ggplot(x) +
-      tidyterra::geom_spatraster_rgb(data = tiles, maxcell = Inf)
+    p <- ggplot2::ggplot(x) + osm_layer(x, zoom)
   }
   box <- sf::st_bbox(x)
   # See-through black looks like the grey of missing areas, so leave it out.
@@ -56,23 +53,15 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
       title = title, fill = NULL, caption = paste(c(caption, london_credit(basemap)), collapse = "\n")
     ) +
     ggplot2::theme_void() +
-    ggplot2::theme(plot.caption = ggplot2::element_text(size = 7))
-}
-
-osm_tiles <- function(x, zoom = NULL) {
-  dir.create(tile_dir(), recursive = TRUE, showWarnings = FALSE)
-  args <- list(
-    x = x, provider = "OpenStreetMap", crop = TRUE, project = FALSE,
-    cachedir = tile_dir()
-  )
-  if (!is.null(zoom)) args$zoom <- zoom
-  do.call(maptiles::get_tiles, args)
+    # Smaller text can vanish in low-resolution images.
+    ggplot2::theme(plot.caption = ggplot2::element_text(size = 9))
 }
 
 #' Copyright statement for maps
 #'
 #' Required on every published map. [plot_london()] and `autoplot()` add it for
-#' you; with [geom_london()], add it yourself.
+#' you, and so does [basemap_london()]. With [geom_london()] and no basemap, add it
+#' yourself.
 #'
 #' @param basemap `"none"` or `"osm"`.
 #' @return A string.
@@ -106,14 +95,14 @@ london_credit <- function(basemap = c("none", "osm")) {
 #' plot(s)
 #' autoplot(s, basemap = "osm", title = "PCR rate (%)")
 autoplot.london_summary <- function(object, ..., caption = NULL) {
-  code <- intersect(boundary_code(names(object)), boundary_sources()$code)
+  code <- intersect(standard_column(names(object)), boundary_sources()$code)
   if (length(code) != 1 || !"value" %in% names(object)) {
     cli::cli_abort(c(
       "This summary has no area code column with known boundaries.",
       "i" = "Name the column after its area and year, such as {.field lad26cd} or {.field wd11cd}, or use {.fn join_boundaries}."
     ))
   }
-  names(object) <- boundary_code(names(object))
+  names(object) <- standard_column(names(object))
   min_n <- attr(object, "min_n")
   if (is.null(caption)) {
     caption <- if (is.null(min_n)) {

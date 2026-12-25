@@ -16,13 +16,6 @@ clean_postcode <- function(x) {
   out
 }
 
-geography_columns <- c(
-  borough = "lad26cd",
-  ward = "wd26cd", ward26 = "wd26cd", ward11 = "wd11cd",
-  msoa21 = "msoa21cd", lsoa21 = "lsoa21cd", oa21 = "oa21cd",
-  msoa11 = "msoa11cd", lsoa11 = "lsoa11cd"
-)
-
 #' Add boroughs, wards or census areas to data containing postcodes
 #'
 #' Matching uses [london_postcodes] which is the postcode lookup included in this package.
@@ -30,43 +23,60 @@ geography_columns <- c(
 #'
 #' @param data A data frame.
 #' @param postcode Column holding full postcodes, in any common format.
-#' @param to Areas to add: any of `"borough"`, `"ward"` (2026), `"ward11"`,
-#'   `"lsoa21"`, `"lsoa11"`, `"msoa21"`, `"msoa11"`, `"oa21"`.
+#' @param to Areas to add: any of `"borough"`, `"ward"`, `"lsoa"`, `"msoa"` and
+#'   `"oa"`.
+#' @param year Year of the areas. Defaults to the newest: 2026 for wards, 2021
+#'   for LSOAs, MSOAs and OAs. Use 2011 for older wards, LSOAs and MSOAs, for
+#'   example to join IMD 2019. To mix years, name them: `c(lsoa = 2011)` changes
+#'   only the LSOAs. Borough codes are the same in every year.
 #' @param coords Also add `lat` and `long`?
 #' @return `data` with one code column per area, such as `lad26cd`. Postcodes
 #'   that are not in London get `NA`, with a warning.
 #' @export
 #' @examples
-#' add_geography(head(example_patients), postcode, to = c("borough", "lsoa21"))
-add_geography <- function(data, postcode, to = c("borough", "ward", "lsoa21"),
-                          coords = FALSE) {
+#' add_geography(head(example_patients), postcode, to = c("borough", "lsoa"))
+#' add_geography(head(example_patients), postcode, to = "lsoa", year = 2011)
+add_geography <- function(data, postcode, to = c("borough", "ward", "lsoa"),
+                          year = NULL, coords = FALSE) {
   check_data_frame(data)
-  to <- rlang::arg_match(to, names(geography_columns), multiple = TRUE)
+  check_area(to, multiple = TRUE)
+  if (!is.null(names(year))) check_area(names(year), "year", multiple = TRUE)
+  columns <- vapply(to, function(area) {
+    y <- if (is.null(names(year))) year else if (area %in% names(year)) year[[area]]
+    area_column(area, y, call = rlang::caller_env(2))
+  }, "")
   values <- rlang::eval_tidy(rlang::enquo(postcode), data)
   if (length(values) != nrow(data)) {
     cli::cli_abort("{.arg postcode} must be a column of {.arg data}.")
   }
-  cols <- unique(c(geography_columns[to], if (coords) c("lat", "long")))
+  cols <- unique(c(columns, if (coords) c("lat", "long")))
   clash <- intersect(cols, names(data))
   if (length(clash)) {
     cli::cli_abort("{.arg data} already has column{?s} {.field {clash}}.")
   }
 
   lookup <- londonR::london_postcodes
-  row <- match(clean_postcode(values), lookup$postcode, incomparables = NA)
+  row <- match_postcodes(values)
   for (col in cols) data[[col]] <- lookup[[col]][row]
+  data
+}
 
+# Rows of london_postcodes for these postcodes.
+match_postcodes <- function(values) {
+  row <- match(
+    clean_postcode(values), londonR::london_postcodes$postcode, incomparables = NA
+  )
   # Counts only: postcodes can identify people, so none is printed.
   missing <- sum(is.na(values) | !nzchar(trimws(as.character(values))))
   unmatched <- sum(is.na(row)) - missing
   if (missing || unmatched) {
     cli::cli_warn(c(
-      "{missing + unmatched} of {nrow(data)} rows got no area.",
+      "{missing + unmatched} of {length(values)} rows got no area.",
       if (missing) c("i" = "{missing} had no postcode."),
       if (unmatched) c("i" = "{unmatched} had a postcode that is not in London or not valid.")
     ))
   }
-  data
+  row
 }
 
 check_data_frame <- function(x, arg = rlang::caller_arg(x),

@@ -7,7 +7,8 @@
 add_geography(
   data,
   postcode,
-  to = c("borough", "ward", "lsoa21"),
+  to = c("borough", "ward", "lsoa"),
+  year = NULL,
   coords = FALSE
 )
 }
@@ -16,8 +17,13 @@ add_geography(
 
 \item{postcode}{Column holding full postcodes, in any common format.}
 
-\item{to}{Areas to add: any of \code{"borough"}, \code{"ward"} (2026), \code{"ward11"},
-\code{"lsoa21"}, \code{"lsoa11"}, \code{"msoa21"}, \code{"msoa11"}, \code{"oa21"}.}
+\item{to}{Areas to add: any of \code{"borough"}, \code{"ward"}, \code{"lsoa"}, \code{"msoa"} and
+\code{"oa"}.}
+
+\item{year}{Year of the areas. Defaults to the newest: 2026 for wards, 2021
+for LSOAs, MSOAs and OAs. Use 2011 for older wards, LSOAs and MSOAs, for
+example to join IMD 2019. To mix years, name them: \code{c(lsoa = 2011)} changes
+only the LSOAs. Borough codes are the same in every year.}
 
 \item{coords}{Also add \code{lat} and \code{long}?}
 }
@@ -30,5 +36,6 @@ Matching uses \link{london_postcodes} which is the postcode lookup included in t
 No postcode leaves your computer.
 }
 \examples{
-add_geography(head(example_patients), postcode, to = c("borough", "lsoa21"))
+add_geography(head(example_patients), postcode, to = c("borough", "lsoa"))
+add_geography(head(example_patients), postcode, to = "lsoa", year = 2011)
 }

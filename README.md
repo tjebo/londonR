@@ -28,7 +28,9 @@ ggplot(example_patients, aes(postcode = postcode, value = pcr)) +  # made-up dat
   theme_void()
 ```
 
-Facets work as usual, and each one is summarised separately.
+Facets work as usual, and each one is summarised separately. For an OpenStreetMap
+background, use `geom_london(basemap = "osm")`, or add `basemap_london()` before
+your other layers.
 
 ## The numbers behind it
 
@@ -39,7 +41,9 @@ plot(s)                                              # a map
 autoplot(s, basemap = "osm", title = "PCR rate (%)") # on OpenStreetMap
 ```
 
-`by` can be `"borough"`, `"ward"`, `"lsoa21"` and others, or a column of your own.
+`by` can be `"borough"`, `"ward"`, `"lsoa"`, `"msoa"`, `"oa"` or a column of your
+own. The newest areas are used unless your data already has area codes; add
+`year = 2011` for older ones.
 
 ## Deprivation
 

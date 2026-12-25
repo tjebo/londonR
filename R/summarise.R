@@ -7,9 +7,13 @@
 #'
 #' @param data A data frame, one row per case.
 #' @param value Column to summarise. Missing values are left out.
-#' @param by The area: `"borough"`, `"ward"` (2026), `"ward11"`, `"lsoa21"`,
-#'   `"lsoa11"`, `"msoa21"`, `"msoa11"` or `"oa21"`. Or a column of `data` that
-#'   already holds the areas, such as `by = lad26cd`.
+#' @param by The area: `"borough"`, `"ward"`, `"lsoa"`, `"msoa"` or `"oa"`. If
+#'   `data` already has such a column, such as `wd11cd` for wards, it is used.
+#'   Otherwise areas are looked up from the postcodes. You can also give a column
+#'   of your own, such as `by = my_area`.
+#' @param year Year of the areas, such as 2011. By default, the year of the column
+#'   in `data`, or else the newest (wards 2026, others 2021). If `data` has
+#'   several years, the newest is used with a warning.
 #' @param stat `"percent"`, `"median"` or `"mean"`.
 #' @param event For `"percent"`: the value to count. Not needed if `value` is
 #'   `TRUE`/`FALSE`.
@@ -25,7 +29,8 @@
 #' summarise_london(example_patients, age, by = "borough", stat = "median")
 summarise_london <- function(data, value, by = "borough",
                              stat = c("percent", "median", "mean"),
-                             event = NULL, min_n = 50, postcode = NULL) {
+                             event = NULL, min_n = 50, year = NULL,
+                             postcode = NULL) {
   check_data_frame(data)
   stat <- rlang::arg_match(stat)
   value <- rlang::enquo(value)
@@ -33,9 +38,9 @@ summarise_london <- function(data, value, by = "borough",
     cli::cli_abort("Say which column to summarise with {.arg value}.")
   }
   x <- pull_column(data, value, "value")
-  by <- resolve_by(data, rlang::enquo(by))
+  by <- resolve_by(data, rlang::enquo(by), year)
 
-  if (is.null(by$area)) {
+  if (!by$lookup) {
     codes <- data[[by$column]]
   } else {
     postcode <- rlang::enquo(postcode)
@@ -44,7 +49,7 @@ summarise_london <- function(data, value, by = "borough",
     } else {
       pull_column(data, postcode, "postcode")
     }
-    codes <- postcode_area(pc, by$area)
+    codes <- postcode_area(pc, by$column)
   }
   new_london_summary(
     summarise_codes(codes, x, stat, event, min_n), by$column, min_n
@@ -61,27 +66,32 @@ pull_column <- function(data, quo, arg, call = rlang::caller_env()) {
   x
 }
 
-# Returns the code column of the result, and the area if it must be looked up.
-resolve_by <- function(data, by, call = rlang::caller_env()) {
+# Which column holds the areas, and whether it must be looked up from postcodes.
+resolve_by <- function(data, by, year, call = rlang::caller_env()) {
   expr <- rlang::quo_get_expr(by)
-  if (rlang::is_symbol(expr) && rlang::as_string(expr) %in% names(data)) {
-    return(list(column = rlang::as_string(expr), area = NULL))
+  symbol <- if (rlang::is_symbol(expr)) rlang::as_string(expr) else ""
+  if (symbol %in% names(data)) return(list(column = symbol, lookup = FALSE))
+  area <- if (symbol %in% area_types) symbol else rlang::eval_tidy(by, data)
+  if (rlang::is_string(area) && !area %in% area_types && area %in% names(data)) {
+    return(list(column = area, lookup = FALSE))
   }
-  x <- if (rlang::is_symbol(expr) && rlang::as_string(expr) %in% names(geography_columns)) {
-    rlang::as_string(expr)
-  } else {
-    rlang::eval_tidy(by, data)
+  check_area(area, "by", call = call)
+
+  found <- existing_columns(data, area)
+  if (!is.null(year)) {
+    column <- area_column(area, year, call = call)
+    found <- found[standard_column(found) == column]
   }
-  if (rlang::is_string(x)) {
-    if (x %in% names(geography_columns)) {
-      return(list(column = geography_columns[[x]], area = x))
-    }
-    if (x %in% names(data)) return(list(column = x, area = NULL))
+  if (!length(found)) {
+    return(list(column = area_column(area, year, call = call), lookup = TRUE))
   }
-  cli::cli_abort(
-    "{.arg by} must be a column of {.arg data} or one of {.val {names(geography_columns)}}.",
-    call = call
-  )
+  if (length(found) > 1) {
+    cli::cli_warn(c(
+      "{.arg data} has several {area} columns: {.field {found}}. Using {.field {found[1]}}.",
+      "i" = "Choose one with {.arg by} or {.arg year}."
+    ), call = call)
+  }
+  list(column = found[1], lookup = FALSE)
 }
 
 find_postcode <- function(data, call = rlang::caller_env()) {
@@ -97,10 +107,8 @@ find_postcode <- function(data, call = rlang::caller_env()) {
   hit
 }
 
-postcode_area <- function(postcode, area) {
-  add_geography(
-    data.frame(postcode = as.character(postcode)), postcode, to = area
-  )[[geography_columns[[area]]]]
+postcode_area <- function(postcode, column) {
+  londonR::london_postcodes[[column]][match_postcodes(postcode)]
 }
 
 # The one place where values are summarised, used by tables and geom_london().
@@ -135,16 +143,13 @@ summarise_codes <- function(codes, x, stat, event = NULL, min_n = 50,
 }
 
 new_london_summary <- function(x, column, min_n) {
-  known <- area_names[[boundary_code(column)]]
+  known <- area_names[[standard_column(column)]]
   out <- x["code"]
   if (!is.null(known)) out$name <- unname(known[x$code])
   out <- cbind(out, x[c("n", "value", "suppressed")])
   names(out)[1] <- column
   structure(out, class = c("london_summary", "data.frame"), min_n = min_n)
 }
-
-# Borough codes did not change, so any lad??cd column fits the borough map.
-boundary_code <- function(column) sub("^lad[0-9]{2}cd$", "lad26cd", column)
 
 #' Join data to boundaries
 #'

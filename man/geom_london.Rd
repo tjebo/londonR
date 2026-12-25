@@ -11,6 +11,8 @@ geom_london(
   stat = NULL,
   event = NULL,
   min_n = 50,
+  year = NULL,
+  basemap = c("none", "osm"),
   ...,
   show.legend = NA,
   inherit.aes = TRUE
@@ -19,15 +21,25 @@ geom_london(
 \arguments{
 \item{mapping, data}{As in \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}}.}
 
-\item{area}{Area to draw, see \code{by} in \code{\link[=summarise_london]{summarise_london()}}. Defaults to
-\code{"borough"} for postcodes, and is recognised from the codes for
-\code{area_code}.}
+\item{area}{Area to draw: \code{"borough"}, \code{"ward"}, \code{"lsoa"} or \code{"msoa"}.
+Defaults to \code{"borough"} for \code{postcode}. For \code{area_code}, the area is
+recognised from the codes.}
 
 \item{stat}{\code{"percent"}, \code{"median"}, \code{"mean"}, or \code{"identity"} to draw values
 as they are, with one row per area. Defaults to \code{"percent"} for postcodes
 and \code{"identity"} for area codes.}
 
 \item{event, min_n}{See \code{\link[=summarise_london]{summarise_london()}}. Not used by \code{"identity"}.}
+
+\item{year}{Year of the areas. Defaults to the newest for \code{postcode}, and is
+recognised from the codes for \code{area_code}. If they fit several years, the
+newest is used with a warning.}
+
+\item{basemap}{\code{"none"}, or \code{"osm"} for OpenStreetMap behind the areas. This
+covers layers added earlier; use \code{\link[=basemap_london]{basemap_london()}} first to avoid that. The
+areas get \code{alpha = 0.6} unless you set it. See-through black looks like the
+grey of missing areas, so use a scale without it, such as
+\code{scale_fill_viridis_c(option = "magma", begin = 0.2)}.}
 
 \item{...}{Fixed settings for \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}}, such as \code{linewidth = 0}.}
 
@@ -46,7 +58,7 @@ numbers are the same as from \code{\link[=summarise_london]{summarise_london()}}
 \itemize{
 \item \code{value} (required): the column to summarise.
 \item \code{postcode}: full postcodes, one row per case. Or
-\item \code{area_code}: area codes such as \code{lsoa21cd}, for data that already has them.
+\item \code{area_code}: a column of area codes, for data that already has them.
 }
 
 \code{fill} shows the summarised value. Use \code{fill = after_stat(n)} for the number
@@ -54,8 +66,8 @@ of cases.
 }
 
 \section{Attribution}{
- Published maps need a copyright statement. Add it with
-\code{labs(caption = london_credit())}.
+ Published maps need a copyright statement. It is added
+with \code{basemap = "osm"}. Otherwise use \code{labs(caption = london_credit())}.
 }
 
 \examples{

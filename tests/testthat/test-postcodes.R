@@ -20,7 +20,7 @@ test_that("the lookup is complete and consistent", {
 
 test_that("areas are added in the original row order", {
   d <- data.frame(id = 1:2, pc = c("sw1a1aa", "E1 6AN"))
-  out <- add_geography(d, pc, to = c("borough", "ward", "lsoa11", "lsoa21"), coords = TRUE)
+  out <- add_geography(d, pc, coords = TRUE)
   expect_equal(out$id, 1:2)
   expect_equal(out$lad26cd, c("E09000033", "E09000001"))
   expect_equal(out$wd26cd[1], "E05013806")
@@ -48,4 +48,15 @@ test_that("existing columns are not overwritten", {
     add_geography(data.frame(pc = "E1 6AN", lad26cd = "x"), pc, "borough"),
     "already has"
   )
+})
+
+test_that("the year picks older areas", {
+  d <- data.frame(pc = "SW1A 1AA")
+  expect_named(add_geography(d, pc), c("pc", "lad26cd", "wd26cd", "lsoa21cd"))
+  expect_named(add_geography(d, pc, year = 2011), c("pc", "lad26cd", "wd11cd", "lsoa11cd"))
+  expect_named(
+    add_geography(d, pc, year = c(lsoa = 2011)), c("pc", "lad26cd", "wd26cd", "lsoa11cd")
+  )
+  expect_error(add_geography(d, pc, "ward", year = 2021), "Available")
+  expect_error(add_geography(d, pc, "lsoa11"), "year = 2011")
 })

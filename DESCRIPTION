@@ -25,6 +25,7 @@ Imports:
     utils
 Suggests:
     maptiles,
+    terra,
     testthat (>= 3.0.0),
     tidyterra,
     withr

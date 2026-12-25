@@ -7,22 +7,30 @@
 #' @section Aesthetics:
 #' * `value` (required): the column to summarise.
 #' * `postcode`: full postcodes, one row per case. Or
-#' * `area_code`: area codes such as `lsoa21cd`, for data that already has them.
+#' * `area_code`: a column of area codes, for data that already has them.
 #'
 #' `fill` shows the summarised value. Use `fill = after_stat(n)` for the number
 #' of cases.
 #'
-#' @section Attribution: Published maps need a copyright statement. Add it with
-#'   `labs(caption = london_credit())`.
+#' @section Attribution: Published maps need a copyright statement. It is added
+#'   with `basemap = "osm"`. Otherwise use `labs(caption = london_credit())`.
 #'
 #' @param mapping,data As in [ggplot2::geom_sf()].
-#' @param area Area to draw, see `by` in [summarise_london()]. Defaults to
-#'   `"borough"` for postcodes, and is recognised from the codes for
-#'   `area_code`.
+#' @param area Area to draw: `"borough"`, `"ward"`, `"lsoa"` or `"msoa"`.
+#'   Defaults to `"borough"` for `postcode`. For `area_code`, the area is
+#'   recognised from the codes.
+#' @param year Year of the areas. Defaults to the newest for `postcode`, and is
+#'   recognised from the codes for `area_code`. If they fit several years, the
+#'   newest is used with a warning.
 #' @param stat `"percent"`, `"median"`, `"mean"`, or `"identity"` to draw values
 #'   as they are, with one row per area. Defaults to `"percent"` for postcodes
 #'   and `"identity"` for area codes.
 #' @param event,min_n See [summarise_london()]. Not used by `"identity"`.
+#' @param basemap `"none"`, or `"osm"` for OpenStreetMap behind the areas. This
+#'   covers layers added earlier; use [basemap_london()] first to avoid that. The
+#'   areas get `alpha = 0.6` unless you set it. See-through black looks like the
+#'   grey of missing areas, so use a scale without it, such as
+#'   `scale_fill_viridis_c(option = "magma", begin = 0.2)`.
 #' @param ... Fixed settings for [ggplot2::geom_sf()], such as `linewidth = 0`.
 #' @param show.legend,inherit.aes As in [ggplot2::geom_sf()].
 #' @return A list of ggplot2 components: the layer and a map coordinate system.
@@ -39,19 +47,26 @@
 #' ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
 #'   geom_london(linewidth = 0)
 geom_london <- function(mapping = NULL, data = NULL, area = NULL, stat = NULL,
-                        event = NULL, min_n = 50, ..., show.legend = NA,
+                        event = NULL, min_n = 50, year = NULL,
+                        basemap = c("none", "osm"), ..., show.legend = NA,
                         inherit.aes = TRUE) {
-  if (!is.null(area)) area <- rlang::arg_match0(area, names(geography_columns))
+  basemap <- rlang::arg_match(basemap)
+  if (!is.null(area)) check_area(area)
   if (!is.null(stat)) {
     stat <- rlang::arg_match0(stat, c("percent", "median", "mean", "identity"))
   }
+  params <- list(
+    area = area, stat = stat, event = event, min_n = min_n, year = year, ...
+  )
+  if (basemap == "osm" && is.null(params$alpha)) params$alpha <- 0.6
   list(
+    if (basemap == "osm") basemap_london(),
     ggplot2::layer_sf(
       geom = ggplot2::GeomSf, stat = StatLondon, data = data, mapping = mapping,
       position = "identity", show.legend = show.legend, inherit.aes = inherit.aes,
-      params = list(area = area, stat = stat, event = event, min_n = min_n, ...)
+      params = params
     ),
-    ggplot2::coord_sf(crs = 27700, default = TRUE)
+    structure(list(crs = 27700, osm = FALSE), class = "london_map_setup")
   )
 }
 
@@ -65,14 +80,15 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
   optional_aes = c("postcode", "area_code", "value"),
   default_aes = ggplot2::aes(fill = ggplot2::after_stat(value)),
   dropped_aes = c("postcode", "area_code", "value"),
-  extra_params = c("na.rm", "area", "stat", "event", "min_n"),
+  extra_params = c("na.rm", "area", "stat", "event", "min_n", "year"),
 
   # Done for the whole layer, not in compute_panel(), because ggplot2 turns
   # errors there into a warning and an empty plot.
   compute_layer = function(self, data, params, layout) {
     if (nrow(data)) {
       data <- london_layer_data(
-        data, params$area, params$stat, params$event, params$min_n
+        data, params$area, params$stat, params$event, params$min_n, params$year,
+        crs = layout$coord_params$crs
       )
     }
     ggplot2::ggproto_parent(ggplot2::StatSf, self)$compute_layer(
@@ -81,7 +97,8 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
   }
 )
 
-london_layer_data <- function(data, area, stat, event, min_n) {
+london_layer_data <- function(data, area, stat, event, min_n, year = NULL,
+                              crs = NULL) {
   call <- rlang::call2("geom_london")
   has <- c("postcode", "area_code") %in% names(data)
   if (sum(has) != 1 || !"value" %in% names(data)) {
@@ -92,20 +109,23 @@ london_layer_data <- function(data, area, stat, event, min_n) {
   }
   if (has[1]) {
     if (is.null(area)) area <- "borough"
+    code <- area_column(area, year, call)
     if (is.null(stat)) stat <- "percent"
     if (stat == "identity") {
       cli::cli_abort("{.code stat = \"identity\"} needs {.field area_code}, not {.field postcode}.", call = call)
     }
   } else {
-    if (is.null(area)) area <- detect_area(data$area_code, call)
+    code <- detect_column(data$area_code, area, year, call)
     if (is.null(stat)) stat <- "identity"
   }
-  code <- geography_columns[[area]]
   if (!code %in% boundary_sources()$code) {
     cli::cli_abort("There are no boundaries for {.val {area}}.", call = call)
   }
-  codes <- if (has[1]) postcode_area(data$postcode, area) else as.character(data$area_code)
+  codes <- if (has[1]) postcode_area(data$postcode, code) else as.character(data$area_code)
   boundaries <- boundaries_for(code)
+  # ggplot2 converts layers to the plot's projection before this point, so the
+  # areas added here must be converted too.
+  if (!is.null(crs)) boundaries <- sf::st_transform(boundaries, crs)
 
   panels <- lapply(split(seq_len(nrow(data)), data$PANEL, drop = TRUE), function(i) {
     d <- if (stat == "identity") {
@@ -126,18 +146,28 @@ london_layer_data <- function(data, area, stat, event, min_n) {
   out
 }
 
-detect_area <- function(codes, call = rlang::caller_env()) {
+# Finds the area and year whose codes fit best, among those the user allows.
+detect_column <- function(codes, area = NULL, year = NULL,
+                          call = rlang::caller_env()) {
+  allowed <- geographies
+  if (!is.null(area)) allowed <- allowed[allowed$area == area, ]
+  if (!is.null(year)) {
+    allowed <- allowed[allowed$area == "borough" | allowed$year == year, ]
+  }
   codes <- unique(as.character(codes[!is.na(codes)]))
-  hits <- vapply(area_names, function(a) sum(codes %in% names(a)), 0L)
-  best <- names(hits)[hits == max(hits) & hits > 0]
-  areas <- setdiff(names(geography_columns), "ward26")
-  areas <- areas[geography_columns[areas] %in% best]
-  if (length(areas) != 1) {
+  hits <- vapply(allowed$column, function(col) sum(codes %in% names(area_names[[col]])), 0L)
+  if (!any(hits > 0)) {
     cli::cli_abort(c(
-      if (length(areas)) "The area codes fit more than one map: {.val {areas}}."
-      else "The area codes are not from London.",
-      "i" = "Set {.arg area}, such as {.code area = \"lsoa21\"}."
+      "The area codes do not fit any {if (is.null(area)) 'London' else area} map{if (!is.null(year)) paste(' of', year)}.",
+      "i" = "Check {.field area_code}, {.arg area} and {.arg year}."
     ), call = call)
   }
-  areas
+  best <- allowed[hits == max(hits), ]
+  if (nrow(best) > 1) {
+    cli::cli_warn(c(
+      "The {best$area[1]} codes fit both {best$year} boundaries. Using {best$year[1]}.",
+      "i" = "Set {.arg year} to choose."
+    ), call = call)
+  }
+  best$column[1]
 }
