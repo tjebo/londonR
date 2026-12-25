@@ -38,13 +38,16 @@
 #'   (`TRUE` for the event).
 "example_patients"
 
-#' Stations, hospitals and GP practices in London
+#' Stations, bus stops, hospitals and GP practices in London
 #'
 #' Points for maps, as sf objects in WGS84 (EPSG:4326).
 #'
 #' `london_stations` has Tube, DLR, London Overground, Elizabeth line, tram and
 #' other rail stations. Large interchanges appear once per network: Stratford has
 #' separate Tube, DLR and rail entries.
+#'
+#' `london_bus_stops` has all active stops marked on the street, one row per stop,
+#' so usually one for each direction.
 #'
 #' `london_hospitals` has NHS trust sites with inpatient services, as the trusts
 #' report them for 2025/26. It has no private hospitals or outpatient clinics.
@@ -61,12 +64,14 @@
 #'   \item{trust}{Hospitals: NHS trust.}
 #'   \item{type}{Hospitals: `"acute"`, `"specialist"`, `"community"`, `"mixed"`,
 #'     `"mental health"` or `"other inpatient"`.}
+#'   \item{stop}{Bus stops: letter or direction, such as `"Stop Q"` or `"->E"`.}
 #'   \item{postcode}{Hospitals and practices: postcode.}
 #'   \item{lad26cd, lsoa21cd}{Borough and LSOA code, see [london_areas]. Stations
-#'     have only the borough.}
+#'     and bus stops have only the borough.}
 #' }
 #' The attribute `retrieved` gives the download date.
-#' @source Stations: Powered by TfL Open Data, and the National Public Transport
+#' @seealso [add_nearest()] for the distance from postcodes to these places.
+#' @source Stations and bus stops: Powered by TfL Open Data, and the National Public Transport
 #'   Access Nodes (NaPTAN) of the Department for Transport. Hospitals: NHS England,
 #'   Estates Returns Information Collection 2025/26. Practices: NHS England,
 #'   Organisation Data Service. Contains public sector information licensed under
@@ -93,3 +98,140 @@ NULL
 
 #' @rdname london_places
 "london_gps"
+
+#' @rdname london_places
+"london_bus_stops"
+
+#' Air quality in London
+#'
+#' Modelled average concentrations in 2022 for every LSOA of 2021, in micrograms
+#' per cubic metre. Each value is the mean of all 20-metre grid cells in the LSOA,
+#' not weighted by where people live. Levels next to busy roads are higher.
+#'
+#' For comparison, the World Health Organization recommended in 2021 that annual
+#' averages stay below 10 for NO2, 5 for PM2.5 and 15 for PM10.
+#'
+#' @format A data frame with one row per LSOA:
+#' \describe{
+#'   \item{lsoa21cd}{LSOA code, see [london_areas].}
+#'   \item{no2}{Nitrogen dioxide, mainly from traffic and heating.}
+#'   \item{pm25, pm10}{Particles smaller than 2.5 and 10 micrometres.}
+#' }
+#' @source Greater London Authority and Transport for London, London Atmospheric
+#'   Emissions Inventory (LAEI) 2022, Open Government Licence.
+#' @examplesIf interactive()
+#' library(ggplot2)
+#' ggplot(london_air_quality, aes(area_code = lsoa21cd, value = no2)) +
+#'   geom_london(linewidth = 0)
+"london_air_quality"
+
+#' Public transport access in London
+#'
+#' How well each LSOA of 2011 was connected to public transport in 2015, as
+#' calculated by Transport for London (TfL).
+#'
+#' The measure is an index without a unit, not a time or distance. For each place it
+#' combines the walk to nearby stops and stations (bus stops within 8 minutes,
+#' stations within 12) with the average wait, based on how often services
+#' run on a weekday morning. More and closer services give a higher index. It does
+#' not say where the services go, how fast or crowded they are, or whether they are
+#' step-free. The Elizabeth line, opened in 2022, is not included.
+#'
+#' @format A data frame with one row per LSOA:
+#' \describe{
+#'   \item{lsoa11cd}{LSOA code of 2011, see [london_areas].}
+#'   \item{ptai}{Public Transport Accessibility Index, average of the LSOA. Higher
+#'     is better.}
+#'   \item{ptal}{The same as a level (PTAL), from `0` and `1a` (worst) to `6b`
+#'     (best), an ordered factor.}
+#' }
+#' @seealso [add_nearest()] for distances to stops and stations today.
+#' @source Transport for London, Public Transport Accessibility Levels 2015,
+#'   London Datastore.
+#' @examplesIf interactive()
+#' library(ggplot2)
+#' ggplot(london_transport_access, aes(area_code = lsoa11cd, value = ptal)) +
+#'   geom_london(linewidth = 0)
+"london_transport_access"
+
+#' Crime in London
+#'
+#' `london_crime` has the crimes recorded in 12 months, November 2025 to October
+#' 2026, for every LSOA and category. `london_homicides` has homicides for every
+#' borough and year from 2003 to 2025. Both include the City of London, which has
+#' its own police force.
+#'
+#' For a rate per 1,000 residents, use `1000 * n / residents`. Homicide rates are
+#' usually given per 100,000 residents and year.
+#'
+#' @section Reading the rates:
+#' * Residents are not the people at risk where many others work, shop or go out.
+#'   This distorts central London, and above all the City of London: it has about
+#'   8,600 residents, so its rates look extremely high.
+#' * Residents are from the 2021 census for all years.
+#' * Homicides are rare. Add up several years before you compare boroughs.
+#' * Crimes are placed at a nearby street point to protect privacy, so some are in
+#'   the wrong LSOA. About 0.4% have no location in London and are left out.
+#' * Only crimes known to the police are counted.
+#'
+#' @format Data frames with these columns:
+#' \describe{
+#'   \item{lsoa21cd, lad26cd}{LSOA or borough code, see [london_areas].}
+#'   \item{name}{Borough.}
+#'   \item{category}{Type of crime, such as `"burglary"`. The categories are those
+#'     of data.police.uk and add up to all crimes.}
+#'   \item{year}{Calendar year in which the homicide was recorded.}
+#'   \item{n}{Number of crimes or homicide victims, 0 if there were none. For the City of London,
+#'     homicide offences.}
+#'   \item{residents}{Residents in the 2021 census.}
+#' }
+#' 64 homicides that the Metropolitan Police did not assign to a borough are left
+#' out.
+#' @source Crime: data.police.uk. Homicides: Metropolitan Police, homicide
+#'   dashboard data, London Datastore; City of London: Home Office, police recorded
+#'   crime open data. Open Government Licence v3.0.
+#' @examples
+#' # Average homicide rate per 100,000 residents and year, 2016 to 2025
+#' recent <- subset(london_homicides, year >= 2016)
+#' rate <- aggregate(n ~ lad26cd + name + residents, recent, sum)
+#' rate$rate <- 1e5 * rate$n / 10 / rate$residents
+#' head(rate[order(-rate$rate), ])
+#' @examplesIf interactive()
+#' library(ggplot2)
+#' burglary <- subset(london_crime, category == "burglary")
+#' ggplot(burglary, aes(area_code = lsoa21cd, value = 1000 * n / residents)) +
+#'   geom_london(linewidth = 0)
+#' @name london_crime
+NULL
+
+#' @rdname london_crime
+"london_crime"
+
+#' @rdname london_crime
+"london_homicides"
+
+#' Weather in London since 1948
+#'
+#' Monthly records of the Met Office station at Heathrow Airport, in the west of
+#' London. Central London is often warmer, especially at night.
+#'
+#' **Not updated automatically:** the data end in November 2026 and only change with
+#' a new version of londonR. Recent months are provisional and may be corrected
+#' later.
+#'
+#' @format A data frame with one row per month:
+#' \describe{
+#'   \item{month}{First day of the month.}
+#'   \item{temp_max, temp_min}{Average daily maximum and minimum in degrees Celsius.}
+#'   \item{frost_days}{Days with air frost.}
+#'   \item{rain_mm}{Total rain in millimetres.}
+#'   \item{sun_hours}{Total hours of sunshine.}
+#'   \item{provisional}{`TRUE` if the values may still change.}
+#' }
+#' Values are `NA` if the station did not report them.
+#' @source Met Office, historic station data, Open Government Licence v3.0.
+#' @examples
+#' summer <- subset(london_weather, format(month, "%m") %in% c("06", "07", "08"))
+#' year <- as.integer(format(summer$month, "%Y"))
+#' tail(tapply(summer$temp_max, year, mean))
+"london_weather"

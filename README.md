@@ -93,12 +93,30 @@ summarise_london(over_65, TRUE, by = "borough", stat = "rate", ages = c(65, Inf)
 
 A rate needs data with all cases in an area, not only the patients of one hospital.
 
-## Hospitals, GP practices and stations
+## Included datasets
 
-`london_hospitals`, `london_gps` and `london_stations` come with the package:
+These come with the package and work offline. They change only with new versions of
+londonR.
+
+| Dataset | What | Areas |
+|---|---|---|
+| `london_hospitals`, `london_gps` | NHS hospitals, GP practices | points |
+| `london_stations`, `london_bus_stops` | Tube, rail, tram and bus | points |
+| `london_air_quality` | NO2, PM2.5 and PM10 in 2022 | LSOA 2021 |
+| `london_transport_access` | TfL accessibility index (PTAL) in 2015 | LSOA 2011 |
+| `london_crime` | 12 months to October 2026, by category | LSOA 2021 |
+| `london_homicides` | Yearly, 2003 to 2025 | borough |
+| `london_weather` | Monthly at Heathrow since 1948 | |
 
 ```r
 ggplot() + basemap_london() + geom_sf(data = london_hospitals, aes(colour = type))
+```
+
+Distance in metres, as a straight line, from each postcode to the nearest place:
+
+```r
+acute <- subset(london_hospitals, type == "acute")
+add_nearest(example_patients, acute, prefix = "hospital")
 ```
 
 ## Data licences
@@ -107,7 +125,8 @@ Data are under the Open Government Licence. Contains OS data © Crown copyright
 and database right. Contains Royal Mail data © Royal Mail copyright and database
 right. Contains National Statistics data © Crown copyright and database right.
 Map data © OpenStreetMap contributors. Stations: Powered by TfL Open Data. Hospitals
-and GP practices: NHS England.
+and GP practices: NHS England. Weather: Met Office. Crime: data.police.uk,
+Metropolitan Police and Home Office.
 
 ## For maintainers
 

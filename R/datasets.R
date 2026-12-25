@@ -69,6 +69,12 @@ london_datasets <- function() {
         sprintf("london_census(\"%s\")", census_tables$topic), "https://www.nomisweb.co.uk"),
     row("stations", 2026, "lad26cd", "london_stations", "https://api.tfl.gov.uk"),
     row("NHS hospitals", 2026, "lsoa21cd", "london_hospitals", "https://digital.nhs.uk"),
-    row("GP practices", 2026, "lsoa21cd", "london_gps", "https://www.odsdatasearchandexport.nhs.uk")
+    row("GP practices", 2026, "lsoa21cd", "london_gps", "https://www.odsdatasearchandexport.nhs.uk"),
+    row("bus stops", 2026, "lad26cd", "london_bus_stops", "https://naptan.api.dft.gov.uk"),
+    row("air quality", 2022, "lsoa21cd", "london_air_quality", "https://data.london.gov.uk/dataset/2lg5g"),
+    row("public transport access", 2015, "lsoa11cd", "london_transport_access", "https://data.london.gov.uk/dataset/24rz6"),
+    row("crime", 2026, "lsoa21cd", "london_crime", "https://data.police.uk"),
+    row("homicides", 2025, "lad26cd", "london_homicides", "https://data.london.gov.uk/dataset/2l1w8"),
+    row("weather", 2026, NA, "london_weather", "https://www.metoffice.gov.uk")
   )
 }

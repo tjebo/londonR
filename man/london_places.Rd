@@ -6,7 +6,8 @@
 \alias{london_stations}
 \alias{london_hospitals}
 \alias{london_gps}
-\title{Stations, hospitals and GP practices in London}
+\alias{london_bus_stops}
+\title{Stations, bus stops, hospitals and GP practices in London}
 \format{
 Columns:
 \describe{
@@ -18,9 +19,10 @@ Columns:
 \item{trust}{Hospitals: NHS trust.}
 \item{type}{Hospitals: \code{"acute"}, \code{"specialist"}, \code{"community"}, \code{"mixed"},
 \code{"mental health"} or \code{"other inpatient"}.}
+\item{stop}{Bus stops: letter or direction, such as \code{"Stop Q"} or \code{"->E"}.}
 \item{postcode}{Hospitals and practices: postcode.}
 \item{lad26cd, lsoa21cd}{Borough and LSOA code, see \link{london_areas}. Stations
-have only the borough.}
+and bus stops have only the borough.}
 }
 The attribute \code{retrieved} gives the download date.
 
@@ -29,9 +31,11 @@ An object of class \code{sf} (inherits from \code{data.frame}) with 703 rows and
 An object of class \code{sf} (inherits from \code{data.frame}) with 175 rows and 8 columns.
 
 An object of class \code{sf} (inherits from \code{data.frame}) with 1142 rows and 6 columns.
+
+An object of class \code{sf} (inherits from \code{data.frame}) with 20025 rows and 5 columns.
 }
 \source{
-Stations: Powered by TfL Open Data, and the National Public Transport
+Stations and bus stops: Powered by TfL Open Data, and the National Public Transport
 Access Nodes (NaPTAN) of the Department for Transport. Hospitals: NHS England,
 Estates Returns Information Collection 2025/26. Practices: NHS England,
 Organisation Data Service. Contains public sector information licensed under
@@ -44,6 +48,8 @@ london_stations
 london_hospitals
 
 london_gps
+
+london_bus_stops
 }
 \description{
 Points for maps, as sf objects in WGS84 (EPSG:4326).
@@ -52,6 +58,9 @@ Points for maps, as sf objects in WGS84 (EPSG:4326).
 \code{london_stations} has Tube, DLR, London Overground, Elizabeth line, tram and
 other rail stations. Large interchanges appear once per network: Stratford has
 separate Tube, DLR and rail entries.
+
+\code{london_bus_stops} has all active stops marked on the street, one row per stop,
+so usually one for each direction.
 
 \code{london_hospitals} has NHS trust sites with inpatient services, as the trusts
 report them for 2025/26. It has no private hospitals or outpatient clinics.
@@ -70,5 +79,8 @@ ggplot() +
 # Only Tube stations
 tube <- london_stations[grepl("tube", london_stations$modes), ]
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=add_nearest]{add_nearest()}} for the distance from postcodes to these places.
 }
 \keyword{datasets}
