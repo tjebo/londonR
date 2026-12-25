@@ -25,10 +25,6 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
   }
   fill <- rlang::enquo(fill)
   values <- rlang::eval_tidy(fill, x)
-  credit <- paste(
-    "Contains National Statistics and Ordnance Survey data",
-    "\u00a9 Crown copyright and database right"
-  )
 
   p <- ggplot2::ggplot(x)
   if (basemap == "osm") {
@@ -37,7 +33,6 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
     tiles <- osm_tiles(x, zoom)
     p <- ggplot2::ggplot(x) +
       tidyterra::geom_spatraster_rgb(data = tiles, maxcell = Inf)
-    credit <- paste0(credit, "\nMap data \u00a9 OpenStreetMap contributors")
   }
   box <- sf::st_bbox(x)
   # See-through black looks like the grey of missing areas, so leave it out.
@@ -58,7 +53,7 @@ plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,
       crs = sf::st_crs(x), datum = NA
     ) +
     ggplot2::labs(
-      title = title, fill = NULL, caption = paste(c(caption, credit), collapse = "\n")
+      title = title, fill = NULL, caption = paste(c(caption, london_credit(basemap)), collapse = "\n")
     ) +
     ggplot2::theme_void() +
     ggplot2::theme(plot.caption = ggplot2::element_text(size = 7))
@@ -72,4 +67,80 @@ osm_tiles <- function(x, zoom = NULL) {
   )
   if (!is.null(zoom)) args$zoom <- zoom
   do.call(maptiles::get_tiles, args)
+}
+
+#' Copyright statement for maps
+#'
+#' Required on every published map. [plot_london()] and `autoplot()` add it for
+#' you; with [geom_london()], add it yourself.
+#'
+#' @param basemap `"none"` or `"osm"`.
+#' @return A string.
+#' @export
+#' @examples
+#' london_credit()
+london_credit <- function(basemap = c("none", "osm")) {
+  basemap <- rlang::arg_match(basemap)
+  credit <- paste(
+    "Contains National Statistics and Ordnance Survey data",
+    "\u00a9 Crown copyright and database right"
+  )
+  if (basemap == "osm") {
+    credit <- paste0(credit, "\nMap data \u00a9 OpenStreetMap contributors")
+  }
+  credit
+}
+
+#' Map a summary
+#'
+#' `autoplot()` returns a ggplot you can add to; `plot()` draws it. Both use
+#' [plot_london()] with boundaries of the matching area and year.
+#'
+#' @param object,x From [summarise_london()].
+#' @param ... Passed to [plot_london()], such as `basemap = "osm"` or `title`.
+#' @param caption Defaults to a note on the grey areas.
+#' @return `autoplot()` returns a ggplot; `plot()` returns `x`, invisibly.
+#' @exportS3Method ggplot2::autoplot
+#' @examplesIf interactive()
+#' s <- summarise_london(example_patients, pcr, by = "borough")
+#' plot(s)
+#' autoplot(s, basemap = "osm", title = "PCR rate (%)")
+autoplot.london_summary <- function(object, ..., caption = NULL) {
+  code <- intersect(boundary_code(names(object)), boundary_sources()$code)
+  if (length(code) != 1 || !"value" %in% names(object)) {
+    cli::cli_abort(c(
+      "This summary has no area code column with known boundaries.",
+      "i" = "Name the column after its area and year, such as {.field lad26cd} or {.field wd11cd}, or use {.fn join_boundaries}."
+    ))
+  }
+  names(object) <- boundary_code(names(object))
+  min_n <- attr(object, "min_n")
+  if (is.null(caption)) {
+    caption <- if (is.null(min_n)) {
+      "Grey areas have no data or too few cases"
+    } else {
+      paste("Grey areas have fewer than", min_n, "cases")
+    }
+  }
+  plot_london(
+    join_boundaries(object, boundaries_for(code), by = code),
+    .data$value, caption = caption, ...
+  )
+}
+
+#' @rdname autoplot.london_summary
+#' @export
+plot.london_summary <- function(x, ...) {
+  print(ggplot2::autoplot(x, ...))
+  invisible(x)
+}
+
+#' @importFrom ggplot2 autoplot
+#' @export
+ggplot2::autoplot
+
+boundaries_for <- function(code) {
+  src <- boundary_sources()
+  src <- src[src$code == code, ]
+  london_boundaries(src$geography, src$year)
 }

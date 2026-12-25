@@ -15,29 +15,44 @@ remotes::install_github("tjebo/londonR")
 
 ## From postcodes to a map
 
+One ggplot layer finds the areas, summarises and draws:
+
 ```r
 library(londonR)
+library(ggplot2)
 
-example_patients |>                       # made-up data
-  add_geography(postcode, to = "borough") |>
-  summarise_area(lad26cd, pcr, min_n = 50) |>
-  join_boundaries(london_boundaries("borough")) |>
-  plot_london(value, basemap = "osm", title = "PCR rate (%)",
-              caption = "Grey areas have less than 50 cases")
+ggplot(example_patients, aes(postcode = postcode, value = pcr)) +  # made-up data
+  geom_london(area = "borough", stat = "percent", min_n = 50) +
+  scale_fill_viridis_c("PCR (%)", option = "magma") +
+  labs(caption = london_credit()) +
+  theme_void()
 ```
+
+Facets work as usual, and each one is summarised separately.
+
+## The numbers behind it
+
+```r
+s <- summarise_london(example_patients, pcr, by = "borough", min_n = 50)
+s                                                    # a table
+plot(s)                                              # a map
+autoplot(s, basemap = "osm", title = "PCR rate (%)") # on OpenStreetMap
+```
+
+`by` can be `"borough"`, `"ward"`, `"lsoa21"` and others, or a column of your own.
 
 ## Deprivation
 
 ```r
-london_imd(2025) |>
-  join_boundaries(london_boundaries("lsoa", year = 2021)) |>
-  plot_london(imd_decile, linewidth = 0)
+ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
+  geom_london(linewidth = 0)
 ```
 
 IMD 2025 uses 2021 LSOAs; 2019 and 2015 use 2011 LSOAs. Code columns carry the
 year (`lsoa21cd`, `lsoa11cd`), and joining different years is an error.
 
-`london_datasets()` lists everything available. Downloads are kept in
+For other uses, `add_geography()` adds area codes to your data and
+`join_boundaries()` joins any table to a map. `london_datasets()` lists everything available. Downloads are kept in
 `london_cache_dir()`.
 
 ## Data licences

@@ -5,7 +5,7 @@ d <- data.frame(
 )
 
 test_that("areas with exactly min_n are kept and smaller ones suppressed", {
-  out <- summarise_area(d, lad26cd, y)
+  out <- summarise_london(d, y, by = lad26cd)
   expect_equal(out$lad26cd, c("A", "B", "C"))
   expect_equal(out$suppressed, c(FALSE, TRUE, FALSE))
   expect_equal(out$value, c(50, NA, 50))
@@ -13,17 +13,17 @@ test_that("areas with exactly min_n are kept and smaller ones suppressed", {
 })
 
 test_that("median and mean ignore missing values", {
-  out <- summarise_area(d, lad26cd, x, stat = "median", min_n = 1)
+  out <- summarise_london(d, x, by = lad26cd, stat = "median", min_n = 1)
   expect_equal(out$value, c(25.5, 25, 28))
   expect_equal(out$n, c(50, 49, 55))
-  expect_equal(summarise_area(d, lad26cd, x, stat = "mean", min_n = 1)$value[1], 25.5)
+  expect_equal(summarise_london(d, x, by = lad26cd, stat = "mean", min_n = 1)$value[1], 25.5)
 })
 
 test_that("percent needs an event unless logical", {
   d$z <- ifelse(d$y, "yes", "no")
-  expect_error(summarise_area(d, lad26cd, z), "event")
+  expect_error(summarise_london(d, z, by = lad26cd), "event")
   expect_equal(
-    summarise_area(d, lad26cd, z, event = "yes"), summarise_area(d, lad26cd, y)
+    summarise_london(d, z, by = lad26cd, event = "yes"), summarise_london(d, y, by = lad26cd)
   )
 })
 
@@ -58,4 +58,65 @@ test_that("maps build for numbers and categories, with attribution", {
   expect_no_error(ggplot2::ggplot_build(p))
   expect_match(p$labels$caption, "Mine\n.*Crown copyright")
   expect_no_error(ggplot2::ggplot_build(plot_london(x, name)))
+})
+
+test_that("areas are looked up from postcodes and match a separate calculation", {
+  p <- example_patients
+  out <- summarise_london(p, pcr, by = "borough", min_n = 1)
+  code <- london_postcodes$lad26cd[match(p$postcode, london_postcodes$postcode)]
+  expect_equal(out$value, as.vector(100 * tapply(p$pcr, code, mean)))
+  expect_equal(out$n, as.vector(table(code)))
+  expect_equal(out$name[out$lad26cd == "E09000033"], "Westminster")
+
+  ward <- london_postcodes$wd11cd[match(p$postcode, london_postcodes$postcode)]
+  age <- summarise_london(p, age, by = "ward11", stat = "median", min_n = 1)
+  expect_equal(age$value, as.vector(tapply(p$age, ward, median)))
+})
+
+test_that("by takes area names, columns and variables", {
+  p <- add_geography(example_patients, postcode, to = "borough")
+  want <- summarise_london(p, pcr, by = "borough")
+  area <- "borough"
+  expect_equal(summarise_london(p, pcr), want)
+  expect_equal(summarise_london(p, "pcr", by = borough), want)
+  expect_equal(summarise_london(p, pcr, by = area), want)
+  expect_equal(summarise_london(p, pcr, by = lad26cd), want)
+  expect_equal(summarise_london(p, pcr, by = "lad26cd"), want)
+  expect_error(summarise_london(p, pcr, by = "county"), "must be a column")
+})
+
+test_that("the postcode column is found only when unambiguous", {
+  p <- example_patients
+  want <- summarise_london(p, pcr)
+  names(p)[names(p) == "postcode"] <- "Post_Code"
+  expect_equal(summarise_london(p, pcr), want)
+  p$pcd <- p$Post_Code
+  expect_error(summarise_london(p, pcr), "Several columns")
+  expect_equal(summarise_london(p, pcr, postcode = pcd), want)
+  names(p)[names(p) %in% c("Post_Code", "pcd")] <- c("home", "work")
+  expect_error(summarise_london(p, pcr), "No postcode column")
+  expect_equal(summarise_london(p, pcr, postcode = "home"), want)
+})
+
+test_that("summaries plot themselves, also after filtering", {
+  local_toy_boroughs()
+  s <- summarise_london(example_patients, pcr)
+  expect_s3_class(s, "london_summary")
+  p <- autoplot(s, title = "Rate")
+  expect_equal(p$labels$title, "Rate")
+  expect_match(p$labels$caption, "fewer than 50 cases\n.*Crown copyright")
+  drawn <- p$data
+  expect_equal(nrow(drawn), 33)
+  expect_false(anyNA(drawn$name))
+  expect_equal(drawn$value[match(s$lad26cd, drawn$lad26cd)], s$value)
+
+  few <- s[which(s$value > 3), ]
+  expect_equal(sum(!is.na(autoplot(few)$data$value)), nrow(few))
+  withr::local_pdf(NULL)
+  expect_invisible(plot(s))
+
+  names(s)[1] <- "lad11cd"
+  expect_no_error(autoplot(s))
+  names(s)[1] <- "my_area"
+  expect_error(autoplot(s), "no area code column")
 })
