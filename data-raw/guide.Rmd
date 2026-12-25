@@ -1,0 +1,171 @@
+---
+title: "From patient postcodes to a map of London"
+output: litedown::html_format
+vignette: >
+  %\VignetteIndexEntry{From patient postcodes to a map of London}
+  %\VignetteEngine{litedown::vignette}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+
+This guide starts with a table of patients and ends with maps that show their
+outcomes next to deprivation, air quality and distance to hospital. It takes six
+short steps.
+
+The first map needs an internet connection, because boundaries are downloaded
+once. After that, everything runs offline. **Postcodes never leave your computer.**
+
+## 1. Start with your data
+
+You need a data frame with one row per patient and a column of full postcodes.
+Here we use `example_patients`, which comes with the package. The patients are made
+up: postcodes, ages and outcomes are random.
+
+```{r}
+library(londonR)
+library(ggplot2)
+
+head(example_patients)
+```
+
+`pcr` says whether the patient had the outcome we are interested in, here posterior
+capsule rupture, a complication of cataract surgery.
+
+## 2. Make a first map
+
+`geom_london()` finds the area of each postcode, calculates the percentage of
+patients with the outcome and draws the map:
+
+```{r first-map, fig.cap = "Map of London boroughs coloured by PCR rate"}
+ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
+  geom_london(area = "borough", basemap = "osm") +
+  scale_fill_viridis_c("PCR (%)", option = "magma", begin = 0.2) +
+  theme_void()
+```
+
+Change `area` to `"ward"`, `"msoa"` or `"lsoa"` for smaller areas; `?london_areas`
+explains them. Use `stat = "median"` for numbers such as age.
+
+## 3. Get the numbers
+
+The same calculation as a table:
+
+```{r}
+by_borough <- summarise_london(example_patients, pcr, by = "borough")
+head(by_borough)
+```
+
+`plot(by_borough)` draws it.
+
+Areas with fewer than 10 patients are set to `NA` and drawn in grey. In small areas,
+that is most of them:
+
+```{r}
+wards <- summarise_london(example_patients, pcr, by = "ward")
+mean(wards$suppressed)
+```
+
+If the map is mostly grey, choose larger areas instead of lowering `min_n`.
+
+## 4. Add deprivation
+
+The Index of Multiple Deprivation (IMD) is published for small areas called LSOAs.
+Add the LSOA of each patient, then join the index:
+
+```{r}
+patients <- example_patients |>
+  add_geography(postcode, to = c("borough", "lsoa")) |>
+  merge(london_imd(2025), by = "lsoa21cd", all.x = TRUE)
+
+patients$deprivation <- cut(
+  patients$imd_decile, c(0, 2, 4, 6, 8, 10),
+  labels = c("1-2 (most deprived)", "3-4", "5-6", "7-8", "9-10 (least deprived)")
+)
+aggregate(cbind(patients = 1, pcr) ~ deprivation, patients, sum)
+```
+
+IMD 2025 uses LSOAs of 2021. For IMD 2019 or 2015, use
+`add_geography(postcode, to = "lsoa", year = 2011)` and join by `lsoa11cd`.
+
+To see deprivation itself on a map:
+
+```{r deprivation, fig.cap = "Map of deprivation deciles for London LSOAs"}
+ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
+  geom_london(linewidth = 0) +
+  scale_fill_viridis_c("IMD decile\n(1 = most\ndeprived)", option = "magma") +
+  labs(caption = london_credit()) +
+  theme_void()
+```
+
+## 5. Add air quality and distance to hospital
+
+Air quality is joined in the same way. `add_nearest()` finds the nearest hospital
+for each postcode and the distance in metres, as a straight line:
+
+```{r}
+acute <- subset(london_hospitals, type == "acute")
+
+patients <- patients |>
+  merge(london_air_quality, by = "lsoa21cd", all.x = TRUE) |>
+  add_nearest(acute, prefix = "hospital")
+
+head(patients[c("id", "imd_decile", "no2", "hospital", "hospital_m")])
+```
+
+Now each patient has everything in one row, ready for a table or a model:
+
+```{r}
+aggregate(cbind(no2, hospital_m) ~ deprivation, patients, median)
+```
+
+## 6. Combine it in one map
+
+Median distance to an acute hospital, with the hospitals as points. The points need
+`inherit.aes = FALSE`, because they have no postcode or value of their own:
+
+```{r final-map, fig.cap = "Map of median distance to the nearest acute hospital, with hospitals as points"}
+ggplot(patients, aes(postcode = postcode, value = hospital_m / 1000)) +
+  geom_london(area = "borough", stat = "median") +
+  geom_sf(data = acute, inherit.aes = FALSE, shape = 21, fill = "white", size = 2) +
+  scale_fill_viridis_c("Distance (km)", option = "magma", direction = -1) +
+  labs(
+    title = "Distance to the nearest acute NHS hospital",
+    caption = london_credit()
+  ) +
+  theme_void()
+
+ggsave("hospital-distance.png", width = 7, height = 5, bg = "white")
+```
+
+Hospitals outside London are not included, so distances near the border can be too
+long.
+
+## Use your own data
+
+Replace `example_patients` with your data frame. The postcode column is found
+automatically in `summarise_london()` and `add_nearest()` if it is called
+`postcode` or similar. If not, name it: `postcode = my_column`.
+
+If the outcome is not `TRUE`/`FALSE`, say which value to count, such as
+`event = "yes"` or `event = 1`.
+
+## Before you share results
+
+- **Privacy:** check which minimum group size your data provider or ethics approval
+  requires, and set `min_n` to it. The default of 10 may be too low.
+- **Chance:** with 10 patients, one event more or less changes the percentage by 10
+  points. Differences between small areas are often chance.
+- **Areas are not people:** deprivation and air quality describe the area a patient
+  lives in, not the patient.
+- **Rates per resident** (`stat = "rate"`) only make sense if your data include all
+  cases in an area, not only the patients of one hospital.
+- **Copyright:** keep the caption with the copyright statement. `london_credit()`
+  returns it.
+
+## Where to go next
+
+- `london_datasets()` lists all data in the package and how to get it.
+- `london_census_topics()` lists census topics, such as age, ethnicity and health.
+- `?london_crime`, `?london_transport_access` and `?london_weather` describe other
+  included data and their limits.

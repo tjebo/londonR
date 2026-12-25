@@ -24,11 +24,13 @@ Imports:
     tools,
     utils
 Suggests:
+    litedown,
     maptiles,
     terra,
     testthat (>= 3.0.0),
     tidyterra,
     withr
 Roxygen: list(markdown = TRUE)
+VignetteBuilder: litedown
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0
