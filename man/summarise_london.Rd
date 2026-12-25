@@ -20,8 +20,8 @@ summarise_london(
 
 \item{value}{Column to summarise. Missing values are left out.}
 
-\item{by}{The area: \code{"borough"}, \code{"ward"}, \code{"lsoa"}, \code{"msoa"} or \code{"oa"}. If
-\code{data} already has such a column, such as \code{wd11cd} for wards, it is used.
+\item{by}{The area: \code{"borough"}, \code{"ward"}, \code{"lsoa"}, \code{"msoa"} or \code{"oa"},
+explained under Areas. If \code{data} already has such a column, such as \code{wd11cd} for wards, it is used.
 Otherwise areas are looked up from the postcodes. You can also give a column
 of your own, such as \code{by = my_area}.}
 
@@ -50,6 +50,29 @@ column for each area. The result can be drawn with \code{plot()} or \code{autopl
 see \code{\link[=autoplot.london_summary]{autoplot.london_summary()}}. To summarise inside a ggplot, use
 \code{\link[=geom_london]{geom_london()}}.
 }
+\section{Areas}{
+
+From largest to smallest, on average:
+\itemize{
+\item \code{"borough"}: the 32 London boroughs and the City of London. Officially local
+authority districts (LAD).
+\item \code{"ward"}: electoral ward, the area that elects borough councillors. London
+has 704. Ward boundaries change more often than the others.
+\item \code{"msoa"}: Middle layer Super Output Area, a group of neighbouring LSOAs,
+usually with 5,000 to 15,000 residents. London has 1,002.
+\item \code{"lsoa"}: Lower layer Super Output Area, a group of neighbouring OAs,
+usually with 1,000 to 3,000 residents. London has 4,994. The Index of
+Multiple Deprivation (IMD) is published for LSOAs.
+\item \code{"oa"}: Output Area, the smallest census area, usually with 100 to 625
+residents. London has about 26,000. OAs can be added to data and summarised
+by, but not drawn, because londonR has no boundaries for them.
+}
+
+OAs, LSOAs and MSOAs were made for the census and are revised with each one.
+LSOAs and MSOAs come in a 2011 and a 2021 version. Wards are available for 2011
+and 2026, and OAs for 2021 only. Counts are for the newest version.
+}
+
 \examples{
 summarise_london(example_patients, pcr, by = "borough")
 summarise_london(example_patients, age, by = "borough", stat = "median")

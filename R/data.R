@@ -19,6 +19,8 @@
 #'   \item{msoa11cd, lsoa11cd}{2011 census area codes.}
 #'   \item{lat, long}{Location in degrees (WGS84).}
 #' }
+#' [london_areas] explains the abbreviations.
+#'
 #' `attr(london_postcodes, "retrieved")` gives the download date.
 #'
 #' @source Office for National Statistics, ONS Postcode Directory, under the

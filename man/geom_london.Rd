@@ -21,8 +21,8 @@ geom_london(
 \arguments{
 \item{mapping, data}{As in \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}}.}
 
-\item{area}{Area to draw: \code{"borough"}, \code{"ward"}, \code{"lsoa"} or \code{"msoa"}.
-Defaults to \code{"borough"} for \code{postcode}. For \code{area_code}, the area is
+\item{area}{Area to draw: \code{"borough"}, \code{"ward"}, \code{"lsoa"} or \code{"msoa"},
+explained under Areas. \code{"oa"} cannot be drawn. Defaults to \code{"borough"} for \code{postcode}. For \code{area_code}, the area is
 recognised from the codes.}
 
 \item{stat}{\code{"percent"}, \code{"median"}, \code{"mean"}, or \code{"identity"} to draw values
@@ -68,6 +68,29 @@ of cases.
 \section{Attribution}{
  Published maps need a copyright statement. It is added
 with \code{basemap = "osm"}. Otherwise use \code{labs(caption = london_credit())}.
+}
+
+\section{Areas}{
+
+From largest to smallest, on average:
+\itemize{
+\item \code{"borough"}: the 32 London boroughs and the City of London. Officially local
+authority districts (LAD).
+\item \code{"ward"}: electoral ward, the area that elects borough councillors. London
+has 704. Ward boundaries change more often than the others.
+\item \code{"msoa"}: Middle layer Super Output Area, a group of neighbouring LSOAs,
+usually with 5,000 to 15,000 residents. London has 1,002.
+\item \code{"lsoa"}: Lower layer Super Output Area, a group of neighbouring OAs,
+usually with 1,000 to 3,000 residents. London has 4,994. The Index of
+Multiple Deprivation (IMD) is published for LSOAs.
+\item \code{"oa"}: Output Area, the smallest census area, usually with 100 to 625
+residents. London has about 26,000. OAs can be added to data and summarised
+by, but not drawn, because londonR has no boundaries for them.
+}
+
+OAs, LSOAs and MSOAs were made for the census and are revised with each one.
+LSOAs and MSOAs come in a 2011 and a 2021 version. Wards are available for 2011
+and 2026, and OAs for 2021 only. Counts are for the newest version.
 }
 
 \examples{

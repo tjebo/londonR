@@ -20,6 +20,11 @@ A data frame with one row per LSOA: its code (\code{lsoa21cd} or
 \code{lsoa11cd}), \code{imd_score}, \code{imd_rank} and \code{imd_decile}.
 }
 \description{
+The Index of Multiple Deprivation (IMD) combines measures of income, employment,
+education, health, crime, housing and living environment for each Lower layer
+Super Output Area (LSOA), a small census area, see \link{london_areas}.
+}
+\details{
 Rank 1 and decile 1 are the most deprived. Ranks and deciles compare each
 area with all of England, not only London. The 2025 index uses 2021 LSOAs;
 2019 and 2015 use 2011 LSOAs, and the code column is named to match.

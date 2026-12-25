@@ -7,8 +7,8 @@
 #'
 #' @param data A data frame, one row per case.
 #' @param value Column to summarise. Missing values are left out.
-#' @param by The area: `"borough"`, `"ward"`, `"lsoa"`, `"msoa"` or `"oa"`. If
-#'   `data` already has such a column, such as `wd11cd` for wards, it is used.
+#' @param by The area: `"borough"`, `"ward"`, `"lsoa"`, `"msoa"` or `"oa"`,
+#'   explained under Areas. If `data` already has such a column, such as `wd11cd` for wards, it is used.
 #'   Otherwise areas are looked up from the postcodes. You can also give a column
 #'   of your own, such as `by = my_area`.
 #' @param year Year of the areas, such as 2011. By default, the year of the column
@@ -23,6 +23,7 @@
 #'   one column is called `postcode`, `post_code`, `Postcode`, `pcd` or similar.
 #' @return A data frame of class `london_summary` with one row per area that has
 #'   data: the area code, `name` (if known), `n`, `value` and `suppressed`.
+#' @inheritSection london_areas Areas
 #' @export
 #' @examples
 #' summarise_london(example_patients, pcr, by = "borough")

@@ -19,6 +19,8 @@ it has no \code{wd11cd}, and its other 2011 codes are not in London.}
 \item{msoa11cd, lsoa11cd}{2011 census area codes.}
 \item{lat, long}{Location in degrees (WGS84).}
 }
+\link{london_areas} explains the abbreviations.
+
 \code{attr(london_postcodes, "retrieved")} gives the download date.
 }
 \source{

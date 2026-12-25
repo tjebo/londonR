@@ -1,5 +1,9 @@
 #' Index of Multiple Deprivation for London
 #'
+#' The Index of Multiple Deprivation (IMD) combines measures of income, employment,
+#' education, health, crime, housing and living environment for each Lower layer
+#' Super Output Area (LSOA), a small census area, see [london_areas].
+#'
 #' Rank 1 and decile 1 are the most deprived. Ranks and deciles compare each
 #' area with all of England, not only London. The 2025 index uses 2021 LSOAs;
 #' 2019 and 2015 use 2011 LSOAs, and the code column is named to match.

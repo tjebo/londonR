@@ -2,13 +2,15 @@
 #'
 #' Downloaded on first use, then read from [london_cache_dir()].
 #'
-#' @param geography `"borough"`, `"ward"`, `"lsoa"` or `"msoa"`.
+#' @param geography `"borough"`, `"ward"`, `"lsoa"` or `"msoa"`, explained under
+#'   Areas. There are no boundaries for `"oa"`.
 #' @param year Year of the boundaries. Defaults to the newest: 2026 for boroughs
 #'   and wards, 2021 for LSOAs and MSOAs. 2011 is available for all but
 #'   boroughs, whose codes have not changed since.
 #' @param refresh Download again?
 #' @return An sf object in British National Grid (EPSG:27700) with a code
 #'   column named as in [london_postcodes], and `name`.
+#' @inheritSection london_areas Areas
 #' @section Attribution: Maps must state "Contains National Statistics data
 #'   (c) Crown copyright and database right" and "Contains Ordnance Survey data
 #'   (c) Crown copyright and database right". [plot_london()] adds this.

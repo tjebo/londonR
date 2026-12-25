@@ -24,7 +24,7 @@ clean_postcode <- function(x) {
 #' @param data A data frame.
 #' @param postcode Column holding full postcodes, in any common format.
 #' @param to Areas to add: any of `"borough"`, `"ward"`, `"lsoa"`, `"msoa"` and
-#'   `"oa"`.
+#'   `"oa"`, explained under Areas.
 #' @param year Year of the areas. Defaults to the newest: 2026 for wards, 2021
 #'   for LSOAs, MSOAs and OAs. Use 2011 for older wards, LSOAs and MSOAs, for
 #'   example to join IMD 2019. To mix years, name them: `c(lsoa = 2011)` changes
@@ -32,6 +32,8 @@ clean_postcode <- function(x) {
 #' @param coords Also add `lat` and `long`?
 #' @return `data` with one code column per area, such as `lad26cd`. Postcodes
 #'   that are not in London get `NA`, with a warning.
+#' @inheritSection london_areas Areas
+#' @inheritSection london_areas Column names
 #' @export
 #' @examples
 #' add_geography(head(example_patients), postcode, to = c("borough", "lsoa"))

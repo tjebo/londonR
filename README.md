@@ -45,6 +45,16 @@ autoplot(s, basemap = "osm", title = "PCR rate (%)") # on OpenStreetMap
 own. The newest areas are used unless your data already has area codes; add
 `year = 2011` for older ones.
 
+| Name | Meaning | In London |
+|---|---|---|
+| `"borough"` | London boroughs and the City of London | 33 |
+| `"ward"` | Electoral ward | 704 |
+| `"msoa"` | Middle layer Super Output Area, 5,000–15,000 residents | 1,002 |
+| `"lsoa"` | Lower layer Super Output Area, 1,000–3,000 residents | 4,994 |
+| `"oa"` | Output Area, 100–625 residents; cannot be drawn on a map | about 26,000 |
+
+See `?london_areas` for details.
+
 ## Deprivation
 
 ```r

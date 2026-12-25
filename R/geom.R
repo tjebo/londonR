@@ -16,8 +16,8 @@
 #'   with `basemap = "osm"`. Otherwise use `labs(caption = london_credit())`.
 #'
 #' @param mapping,data As in [ggplot2::geom_sf()].
-#' @param area Area to draw: `"borough"`, `"ward"`, `"lsoa"` or `"msoa"`.
-#'   Defaults to `"borough"` for `postcode`. For `area_code`, the area is
+#' @param area Area to draw: `"borough"`, `"ward"`, `"lsoa"` or `"msoa"`,
+#'   explained under Areas. `"oa"` cannot be drawn. Defaults to `"borough"` for `postcode`. For `area_code`, the area is
 #'   recognised from the codes.
 #' @param year Year of the areas. Defaults to the newest for `postcode`, and is
 #'   recognised from the codes for `area_code`. If they fit several years, the
@@ -34,6 +34,7 @@
 #' @param ... Fixed settings for [ggplot2::geom_sf()], such as `linewidth = 0`.
 #' @param show.legend,inherit.aes As in [ggplot2::geom_sf()].
 #' @return A list of ggplot2 components: the layer and a map coordinate system.
+#' @inheritSection london_areas Areas
 #' @export
 #' @examplesIf interactive()
 #' library(ggplot2)
