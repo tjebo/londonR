@@ -39,7 +39,7 @@
 #' @examplesIf interactive()
 #' library(ggplot2)
 #' ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
-#'   geom_london(area = "borough", min_n = 50) +
+#'   geom_london(area = "borough") +
 #'   scale_fill_viridis_c("PCR (%)", option = "magma") +
 #'   labs(caption = london_credit()) +
 #'   theme_void()
@@ -48,7 +48,7 @@
 #' ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
 #'   geom_london(linewidth = 0)
 geom_london <- function(mapping = NULL, data = NULL, area = NULL, stat = NULL,
-                        event = NULL, min_n = 50, year = NULL,
+                        event = NULL, min_n = 10, year = NULL,
                         basemap = c("none", "osm"), ..., show.legend = NA,
                         inherit.aes = TRUE) {
   basemap <- rlang::arg_match(basemap)
@@ -57,7 +57,8 @@ geom_london <- function(mapping = NULL, data = NULL, area = NULL, stat = NULL,
     stat <- rlang::arg_match0(stat, c("percent", "median", "mean", "identity"))
   }
   params <- list(
-    area = area, stat = stat, event = event, min_n = min_n, year = year, ...
+    area = area, stat = stat, event = event, min_n = min_n, year = year,
+    default_min_n = missing(min_n), ...
   )
   if (basemap == "osm" && is.null(params$alpha)) params$alpha <- 0.6
   list(
@@ -81,7 +82,7 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
   optional_aes = c("postcode", "area_code", "value"),
   default_aes = ggplot2::aes(fill = ggplot2::after_stat(value)),
   dropped_aes = c("postcode", "area_code", "value"),
-  extra_params = c("na.rm", "area", "stat", "event", "min_n", "year"),
+  extra_params = c("na.rm", "area", "stat", "event", "min_n", "year", "default_min_n"),
 
   # Done for the whole layer, not in compute_panel(), because ggplot2 turns
   # errors there into a warning and an empty plot.
@@ -89,7 +90,7 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
     if (nrow(data)) {
       data <- london_layer_data(
         data, params$area, params$stat, params$event, params$min_n, params$year,
-        crs = layout$coord_params$crs
+        crs = layout$coord_params$crs, default_min_n = params$default_min_n
       )
     }
     ggplot2::ggproto_parent(ggplot2::StatSf, self)$compute_layer(
@@ -99,7 +100,7 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
 )
 
 london_layer_data <- function(data, area, stat, event, min_n, year = NULL,
-                              crs = NULL) {
+                              crs = NULL, default_min_n = FALSE) {
   call <- rlang::call2("geom_london")
   has <- c("postcode", "area_code") %in% names(data)
   if (sum(has) != 1 || !"value" %in% names(data)) {
@@ -128,18 +129,24 @@ london_layer_data <- function(data, area, stat, event, min_n, year = NULL,
   # areas added here must be converted too.
   if (!is.null(crs)) boundaries <- sf::st_transform(boundaries, crs)
 
+  small <- 0
   panels <- lapply(split(seq_len(nrow(data)), data$PANEL, drop = TRUE), function(i) {
     d <- if (stat == "identity") {
       data.frame(code = codes[i], value = data$value[i])
     } else {
       summarise_codes(codes[i], data$value[i], stat, event, min_n, call = call)
     }
+    small <<- small + sum(d$suppressed)
     names(d)[1] <- code
     out <- join_boundaries(d, boundaries, by = code)
     out$PANEL <- data$PANEL[i[1]]
     out$group <- seq_len(nrow(out))
     out
   })
+  if (stat != "identity") {
+    if (isTRUE(default_min_n)) inform_min_n(min_n)
+    warn_small(small, min_n, facets = length(panels) > 1)
+  }
   out <- do.call(rbind, unname(panels))
   geometry <- sf::st_geometry(out)
   out <- sf::st_drop_geometry(out)

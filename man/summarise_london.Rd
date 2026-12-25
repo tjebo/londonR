@@ -10,7 +10,7 @@ summarise_london(
   by = "borough",
   stat = c("percent", "median", "mean"),
   event = NULL,
-  min_n = 50,
+  min_n = 10,
   year = NULL,
   postcode = NULL
 )
@@ -30,8 +30,9 @@ of your own, such as \code{by = my_area}.}
 \item{event}{For \code{"percent"}: the value to count. Not needed if \code{value} is
 \code{TRUE}/\code{FALSE}.}
 
-\item{min_n}{Areas with fewer non-missing values are suppressed: \code{n} and
-\code{value} are \code{NA}.}
+\item{min_n}{Areas with fewer non-missing values are hidden, with a warning:
+\code{n} and \code{value} are \code{NA}. A message states the default of 10 the first time
+it is used in a session.}
 
 \item{year}{Year of the areas, such as 2011. By default, the year of the column
 in \code{data}, or else the newest (wards 2026, others 2021). If \code{data} has

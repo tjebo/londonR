@@ -17,8 +17,9 @@
 #' @param stat `"percent"`, `"median"` or `"mean"`.
 #' @param event For `"percent"`: the value to count. Not needed if `value` is
 #'   `TRUE`/`FALSE`.
-#' @param min_n Areas with fewer non-missing values are suppressed: `n` and
-#'   `value` are `NA`.
+#' @param min_n Areas with fewer non-missing values are hidden, with a warning:
+#'   `n` and `value` are `NA`. A message states the default of 10 the first time
+#'   it is used in a session.
 #' @param postcode Column holding full postcodes. Found automatically if exactly
 #'   one column is called `postcode`, `post_code`, `Postcode`, `pcd` or similar.
 #' @return A data frame of class `london_summary` with one row per area that has
@@ -30,7 +31,7 @@
 #' summarise_london(example_patients, age, by = "borough", stat = "median")
 summarise_london <- function(data, value, by = "borough",
                              stat = c("percent", "median", "mean"),
-                             event = NULL, min_n = 50, year = NULL,
+                             event = NULL, min_n = 10, year = NULL,
                              postcode = NULL) {
   check_data_frame(data)
   stat <- rlang::arg_match(stat)
@@ -52,9 +53,10 @@ summarise_london <- function(data, value, by = "borough",
     }
     codes <- postcode_area(pc, by$column)
   }
-  new_london_summary(
-    summarise_codes(codes, x, stat, event, min_n), by$column, min_n
-  )
+  out <- summarise_codes(codes, x, stat, event, min_n)
+  if (missing(min_n)) inform_min_n(min_n)
+  warn_small(sum(out$suppressed), min_n)
+  new_london_summary(out, by$column, min_n)
 }
 
 pull_column <- function(data, quo, arg, call = rlang::caller_env()) {
@@ -113,7 +115,7 @@ postcode_area <- function(postcode, column) {
 }
 
 # The one place where values are summarised, used by tables and geom_london().
-summarise_codes <- function(codes, x, stat, event = NULL, min_n = 50,
+summarise_codes <- function(codes, x, stat, event, min_n,
                             call = rlang::caller_env()) {
   if (stat == "percent") {
     if (!is.null(event)) x <- x == event
@@ -141,6 +143,21 @@ summarise_codes <- function(codes, x, stat, event = NULL, min_n = 50,
     suppressed = small,
     row.names = NULL
   )
+}
+
+inform_min_n <- function(min_n) {
+  cli::cli_inform(
+    c("i" = "Areas with fewer than {min_n} values are hidden. Change this with {.arg min_n}."),
+    .frequency = "once", .frequency_id = "londonR_min_n"
+  )
+}
+
+warn_small <- function(count, min_n, facets = FALSE) {
+  if (count > 0) {
+    cli::cli_warn(
+      "Hid {count} area{?s} with fewer than {min_n} values{if (facets) ' (counted in each facet)'}."
+    )
+  }
 }
 
 new_london_summary <- function(x, column, min_n) {

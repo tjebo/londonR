@@ -10,7 +10,7 @@ geom_london(
   area = NULL,
   stat = NULL,
   event = NULL,
-  min_n = 50,
+  min_n = 10,
   year = NULL,
   basemap = c("none", "osm"),
   ...,
@@ -97,7 +97,7 @@ and 2026, and OAs for 2021 only. Counts are for the newest version.
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 library(ggplot2)
 ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
-  geom_london(area = "borough", min_n = 50) +
+  geom_london(area = "borough") +
   scale_fill_viridis_c("PCR (\%)", option = "magma") +
   labs(caption = london_credit()) +
   theme_void()

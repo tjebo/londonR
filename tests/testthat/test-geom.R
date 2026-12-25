@@ -4,8 +4,8 @@ test_that("the map shows the same numbers as the table", {
   local_toy_boroughs()
   p <- ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
     geom_london(min_n = 100)
-  drawn <- expect_no_warning(layer_data(p))
-  s <- summarise_london(example_patients, pcr, min_n = 100)
+  drawn <- suppressWarnings(layer_data(p))
+  s <- suppressWarnings(summarise_london(example_patients, pcr, min_n = 100))
   expect_equal(nrow(drawn), 33)
   expect_equal(drawn$value[match(s$lad26cd, drawn$lad26cd)], s$value)
   expect_true(all(startsWith(drawn$fill, "#") | drawn$fill == "grey50"))

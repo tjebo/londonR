@@ -22,7 +22,7 @@ library(londonR)
 library(ggplot2)
 
 ggplot(example_patients, aes(postcode = postcode, value = pcr)) +  # made-up data
-  geom_london(area = "borough", stat = "percent", min_n = 50) +
+  geom_london(area = "borough", stat = "percent") +
   scale_fill_viridis_c("PCR (%)", option = "magma") +
   labs(caption = london_credit()) +
   theme_void()
@@ -35,11 +35,14 @@ your other layers.
 ## The numbers behind it
 
 ```r
-s <- summarise_london(example_patients, pcr, by = "borough", min_n = 50)
+s <- summarise_london(example_patients, pcr, by = "borough")
 s                                                    # a table
 plot(s)                                              # a map
 autoplot(s, basemap = "osm", title = "PCR rate (%)") # on OpenStreetMap
 ```
+
+Areas with fewer than 10 values are hidden, with a warning. Change this with
+`min_n`.
 
 `by` can be `"borough"`, `"ward"`, `"lsoa"`, `"msoa"`, `"oa"` or a column of your
 own. The newest areas are used unless your data already has area codes; add

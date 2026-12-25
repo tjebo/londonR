@@ -5,7 +5,7 @@ d <- data.frame(
 )
 
 test_that("areas with exactly min_n are kept and smaller ones suppressed", {
-  out <- summarise_london(d, y, by = lad26cd)
+  expect_warning(out <- summarise_london(d, y, by = lad26cd, min_n = 50), "Hid 1 area ")
   expect_equal(out$lad26cd, c("A", "B", "C"))
   expect_equal(out$suppressed, c(FALSE, TRUE, FALSE))
   expect_equal(out$value, c(50, NA, 50))
@@ -104,7 +104,7 @@ test_that("summaries plot themselves, also after filtering", {
   expect_s3_class(s, "london_summary")
   p <- autoplot(s, title = "Rate")
   expect_equal(p$labels$title, "Rate")
-  expect_match(p$labels$caption, "fewer than 50 cases\n.*Crown copyright")
+  expect_match(p$labels$caption, "fewer than 10 cases\n.*Crown copyright")
   drawn <- p$data
   expect_equal(nrow(drawn), 33)
   expect_false(anyNA(drawn$name))
@@ -142,4 +142,39 @@ test_that("area columns in the data are used, with a warning if unclear", {
   s <- summarise_london(p, pcr, by = "lsoa", min_n = 1)
   expect_named(s[1], "LSOA21CD")
   expect_false(anyNA(s$name))
+})
+
+test_that("the default is announced once and small areas give a warning", {
+  local_toy_boroughs()
+  rlang::reset_message_verbosity("londonR_min_n")
+  few <- data.frame(
+    lad26cd = rep(c("E09000001", "E09000002", "E09000003"), c(10, 9, 1)), y = TRUE
+  )
+  expect_message(
+    expect_warning(s <- summarise_london(few, y), "Hid 2 areas with fewer than 10 values"),
+    "fewer than 10 values are hidden"
+  )
+  expect_equal(s$suppressed, c(FALSE, TRUE, TRUE))
+  expect_no_message(suppressWarnings(summarise_london(few, y)))
+  expect_warning(summarise_london(few, y, min_n = 2), "Hid 1 area with fewer than 2 values")
+  expect_no_warning(summarise_london(few, y, min_n = 1))
+
+  # The map uses the same default, message and warning.
+  rlang::reset_message_verbosity("londonR_min_n")
+  p <- ggplot2::ggplot(few, ggplot2::aes(area_code = lad26cd, value = y))
+  expect_message(
+    expect_warning(ggplot2::layer_data(p + geom_london(stat = "percent")), "Hid 2 areas"),
+    "are hidden"
+  )
+  few$g <- rep(1:2, 10)
+  expect_warning(
+    ggplot2::layer_data(
+      ggplot2::ggplot(few, ggplot2::aes(area_code = lad26cd, value = y)) +
+        geom_london(stat = "percent", min_n = 5) + ggplot2::facet_wrap(~g)
+    ), "Hid 2 areas .*in each facet"
+  )
+
+  # An explicit choice needs no message.
+  rlang::reset_message_verbosity("londonR_min_n")
+  expect_no_message(summarise_london(few, y, min_n = 1))
 })
