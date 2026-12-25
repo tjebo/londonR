@@ -71,6 +71,8 @@ ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
   geom_london(linewidth = 0)
 ```
 
+Add `domains = TRUE` for income, health, crime and the other parts of the index.
+
 IMD 2025 uses 2021 LSOAs; 2019 and 2015 use 2011 LSOAs. Code columns carry the
 year (`lsoa21cd`, `lsoa11cd`), and joining different years is an error.
 
@@ -78,12 +80,34 @@ For other uses, `add_geography()` adds area codes to your data and
 `join_boundaries()` joins any table to a map. `london_datasets()` lists everything available. Downloads are kept in
 `london_cache_dir()`.
 
+## Census, and rates per resident
+
+```r
+london_census_topics()                      # age, ethnicity, health, tenure, ...
+london_census("ethnicity", area = "borough")
+
+# Cases per 1,000 residents aged 65 and over
+over_65 <- subset(example_patients, age >= 65)
+summarise_london(over_65, TRUE, by = "borough", stat = "rate", ages = c(65, Inf))
+```
+
+A rate needs data with all cases in an area, not only the patients of one hospital.
+
+## Hospitals, GP practices and stations
+
+`london_hospitals`, `london_gps` and `london_stations` come with the package:
+
+```r
+ggplot() + basemap_london() + geom_sf(data = london_hospitals, aes(colour = type))
+```
+
 ## Data licences
 
 Data are under the Open Government Licence. Contains OS data © Crown copyright
 and database right. Contains Royal Mail data © Royal Mail copyright and database
 right. Contains National Statistics data © Crown copyright and database right.
-Map data © OpenStreetMap contributors.
+Map data © OpenStreetMap contributors. Stations: Powered by TfL Open Data. Hospitals
+and GP practices: NHS England.
 
 ## For maintainers
 

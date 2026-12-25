@@ -22,10 +22,10 @@
 #' @param year Year of the areas. Defaults to the newest for `postcode`, and is
 #'   recognised from the codes for `area_code`. If they fit several years, the
 #'   newest is used with a warning.
-#' @param stat `"percent"`, `"median"`, `"mean"`, or `"identity"` to draw values
+#' @param stat `"percent"`, `"median"`, `"mean"`, `"rate"`, or `"identity"` to draw values
 #'   as they are, with one row per area. Defaults to `"percent"` for postcodes
 #'   and `"identity"` for area codes.
-#' @param event,min_n See [summarise_london()]. Not used by `"identity"`.
+#' @param event,min_n,per,ages See [summarise_london()]. Not used by `"identity"`.
 #' @param show_na Draw areas without a value, in grey? These have no data or fewer
 #'   than `min_n` values. Set another colour with the scale, such as
 #'   `scale_fill_viridis_c(na.value = "black")`. `FALSE` leaves them out.
@@ -53,15 +53,17 @@
 #'   geom_london(linewidth = 0)
 geom_london <- function(mapping = NULL, data = NULL, area = NULL, stat = NULL,
                         event = NULL, min_n = 10, year = NULL,
-                        show_na = TRUE, basemap = c("none", "osm"), ..., show.legend = NA,
+                        per = 1000, ages = NULL, show_na = TRUE,
+                        basemap = c("none", "osm"), ..., show.legend = NA,
                         inherit.aes = TRUE) {
   basemap <- rlang::arg_match(basemap)
   if (!is.null(area)) check_area(area)
   if (!is.null(stat)) {
-    stat <- rlang::arg_match0(stat, c("percent", "median", "mean", "identity"))
+    stat <- rlang::arg_match0(stat, c("percent", "median", "mean", "rate", "identity"))
   }
   params <- list(
     area = area, stat = stat, event = event, min_n = min_n, year = year,
+    per = per, ages = ages,
     default_min_n = missing(min_n), show_na = show_na, ...
   )
   if (basemap == "osm" && is.null(params$alpha)) params$alpha <- 0.6
@@ -87,7 +89,7 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
   default_aes = ggplot2::aes(fill = ggplot2::after_stat(value)),
   dropped_aes = c("postcode", "area_code", "value"),
   extra_params = c("na.rm", "area", "stat", "event", "min_n", "year", "default_min_n",
-                   "show_na"),
+                   "show_na", "per", "ages"),
 
   # Done for the whole layer, not in compute_panel(), because ggplot2 turns
   # errors there into a warning and an empty plot.
@@ -95,7 +97,8 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
     if (nrow(data)) {
       data <- london_layer_data(
         data, params$area, params$stat, params$event, params$min_n, params$year,
-        crs = layout$coord_params$crs, default_min_n = params$default_min_n
+        crs = layout$coord_params$crs, default_min_n = params$default_min_n,
+        per = params$per, ages = params$ages
       )
       if (isFALSE(params$show_na)) data <- data[!is.na(data$value), ]
       if (!nrow(data)) return(data.frame())
@@ -107,7 +110,8 @@ StatLondon <- ggplot2::ggproto("StatLondon", ggplot2::StatSf,
 )
 
 london_layer_data <- function(data, area, stat, event, min_n, year = NULL,
-                              crs = NULL, default_min_n = FALSE) {
+                              crs = NULL, default_min_n = FALSE,
+                              per = 1000, ages = NULL) {
   call <- rlang::call2("geom_london")
   has <- c("postcode", "area_code") %in% names(data)
   if (sum(has) != 1 || !"value" %in% names(data)) {
@@ -136,12 +140,14 @@ london_layer_data <- function(data, area, stat, event, min_n, year = NULL,
   # areas added here must be converted too.
   if (!is.null(crs)) boundaries <- sf::st_transform(boundaries, crs)
 
+  population <- if (stat == "rate") residents(code, ages, call)
   small <- 0
   panels <- lapply(split(seq_len(nrow(data)), data$PANEL, drop = TRUE), function(i) {
     d <- if (stat == "identity") {
       data.frame(code = codes[i], value = data$value[i])
     } else {
-      summarise_codes(codes[i], data$value[i], stat, event, min_n, call = call)
+      summarise_codes(codes[i], data$value[i], stat, event, min_n, population, per,
+                      call = call)
     }
     small <<- small + sum(d$suppressed)
     names(d)[1] <- code

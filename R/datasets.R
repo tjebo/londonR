@@ -56,17 +56,19 @@ imd_sources <- function() {
 london_datasets <- function() {
   b <- boundary_sources()
   i <- imd_sources()
-  data.frame(
-    dataset = c("postcodes", paste(b$geography, "boundaries"),
-                rep("Index of Multiple Deprivation", nrow(i))),
-    year = c(NA, b$year, i$year),
-    code = c("postcode", b$code, i$code),
-    get_with = c(
-      "london_postcodes",
-      sprintf("london_boundaries(\"%s\", year = %d)", b$geography, as.integer(b$year)),
-      sprintf("london_imd(year = %d)", as.integer(i$year))
-    ),
-    licence = "Open Government Licence",
-    source = c("https://geoportal.statistics.gov.uk", b$url, i$url)
+  row <- function(dataset, year, code, get_with, source) {
+    data.frame(dataset, year, code, get_with, licence = "Open Government Licence", source)
+  }
+  rbind(
+    row("postcodes", NA, "postcode", "london_postcodes", "https://geoportal.statistics.gov.uk"),
+    row(paste(b$geography, "boundaries"), b$year, b$code,
+        sprintf("london_boundaries(\"%s\", year = %d)", b$geography, as.integer(b$year)), b$url),
+    row("Index of Multiple Deprivation", i$year, i$code,
+        sprintf("london_imd(year = %d)", as.integer(i$year)), i$url),
+    row(paste("census:", census_tables$topic), 2021, "lsoa21cd",
+        sprintf("london_census(\"%s\")", census_tables$topic), "https://www.nomisweb.co.uk"),
+    row("stations", 2026, "lad26cd", "london_stations", "https://api.tfl.gov.uk"),
+    row("NHS hospitals", 2026, "lsoa21cd", "london_hospitals", "https://digital.nhs.uk"),
+    row("GP practices", 2026, "lsoa21cd", "london_gps", "https://www.odsdatasearchandexport.nhs.uk")
   )
 }

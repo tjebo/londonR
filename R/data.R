@@ -37,3 +37,59 @@
 #' @format A data frame with columns `id`, `postcode`, `age` and `pcr`
 #'   (`TRUE` for the event).
 "example_patients"
+
+#' Stations, hospitals and GP practices in London
+#'
+#' Points for maps, as sf objects in WGS84 (EPSG:4326).
+#'
+#' `london_stations` has Tube, DLR, London Overground, Elizabeth line, tram and
+#' other rail stations. Large interchanges appear once per network: Stratford has
+#' separate Tube, DLR and rail entries.
+#'
+#' `london_hospitals` has NHS trust sites with inpatient services, as the trusts
+#' report them for 2025/26. It has no private hospitals or outpatient clinics.
+#' Names are as reported. `london_gps` has the main sites of active GP practices,
+#' not their branches. Both are placed at the centre of their postcode.
+#'
+#' @format Columns:
+#' \describe{
+#'   \item{code}{Official code of the station, site or practice.}
+#'   \item{name}{Name.}
+#'   \item{modes}{Stations: `"tube"`, `"dlr"`, `"overground"`, `"elizabeth-line"`,
+#'     `"tram"`, `"national-rail"`, separated by commas.}
+#'   \item{lines}{Stations: Transport for London lines, separated by commas.}
+#'   \item{trust}{Hospitals: NHS trust.}
+#'   \item{type}{Hospitals: `"acute"`, `"specialist"`, `"community"`, `"mixed"`,
+#'     `"mental health"` or `"other inpatient"`.}
+#'   \item{postcode}{Hospitals and practices: postcode.}
+#'   \item{lad26cd, lsoa21cd}{Borough and LSOA code, see [london_areas]. Stations
+#'     have only the borough.}
+#' }
+#' The attribute `retrieved` gives the download date.
+#' @source Stations: Powered by TfL Open Data, and the National Public Transport
+#'   Access Nodes (NaPTAN) of the Department for Transport. Hospitals: NHS England,
+#'   Estates Returns Information Collection 2025/26. Practices: NHS England,
+#'   Organisation Data Service. Contains public sector information licensed under
+#'   the Open Government Licence v3.0. Contains OS data (c) Crown copyright and
+#'   database rights.
+#' @examplesIf interactive()
+#' library(ggplot2)
+#' acute <- subset(london_hospitals, type == "acute")
+#' ggplot() +
+#'   basemap_london() +
+#'   geom_sf(data = acute, colour = "red") +
+#'   geom_sf_text(aes(label = name), data = acute, size = 2, vjust = -1)
+#'
+#' # Only Tube stations
+#' tube <- london_stations[grepl("tube", london_stations$modes), ]
+#' @name london_places
+NULL
+
+#' @rdname london_places
+"london_stations"
+
+#' @rdname london_places
+"london_hospitals"
+
+#' @rdname london_places
+"london_gps"

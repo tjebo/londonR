@@ -30,10 +30,26 @@ test_that("every source downloads and matches the postcode lookup", {
     expect_equal(setdiff(codes, b[[src$code[i]]]), character())
   }
   for (y in imd_sources()$year) {
-    d <- suppressMessages(london_imd(y))
+    d <- suppressMessages(london_imd(y, domains = TRUE))
+    expect_equal(ncol(d), 31)
     expect_false(anyNA(d))
     expect_setequal(d$imd_decile, 1:10)
     codes <- setdiff(london_postcodes[[names(d)[1]]], "E01024452")
     expect_equal(setdiff(codes, d[[1]]), character())
   }
+})
+
+test_that("census topics download and add up", {
+  skip_on_cran()
+  skip_if(Sys.getenv("LONDONR_ONLINE_TESTS") != "true", "Online tests are off")
+  # One flat table, one with groups, and one with groups inside groups.
+  for (topic in c("age", "ethnicity", "work")) {
+    for (detail in c(TRUE, FALSE)) {
+      x <- suppressMessages(london_census(topic, "borough", detail = detail))
+      expect_equal(length(unique(x$lad26cd)), 33)
+      expect_equal(as.vector(tapply(x$percent, x$lad26cd, sum)), rep(100, 33), tolerance = 1e-3)
+    }
+  }
+  # London had 8.8 million residents in the 2021 census.
+  expect_equal(sum(london_census("age", "borough")$n), 8799728, tolerance = 1e-4)
 })

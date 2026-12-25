@@ -8,16 +8,24 @@ Ministry of Housing, Communities and Local Government, English
 indices of deprivation, Open Government Licence v3.0.
 }
 \usage{
-london_imd(year = 2025, refresh = FALSE)
+london_imd(year = 2025, domains = FALSE, refresh = FALSE)
 }
 \arguments{
 \item{year}{2025, 2019 or 2015.}
+
+\item{domains}{Also return the domains the index is made of?}
 
 \item{refresh}{Download again?}
 }
 \value{
 A data frame with one row per LSOA: its code (\code{lsoa21cd} or
-\code{lsoa11cd}), \code{imd_score}, \code{imd_rank} and \code{imd_decile}.
+\code{lsoa11cd}), \code{imd_score}, \code{imd_rank} and \code{imd_decile}. With \code{domains = TRUE},
+the same three columns for \code{income}, \code{employment}, \code{education}, \code{health},
+\code{crime}, \code{housing} (barriers to housing and services), \code{environment} (living
+environment), \code{child_income} (children in income-deprived families, IDACI) and
+\code{older_income} (income deprivation among older people, IDAOPI), such as
+\code{health_decile}. Domain scores have different units, so compare domains by
+rank or decile.
 }
 \description{
 The Index of Multiple Deprivation (IMD) combines measures of income, employment,
@@ -32,5 +40,9 @@ area with all of England, not only London. The 2025 index uses 2021 LSOAs;
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 london_imd(2025)
+
+library(ggplot2)
+ggplot(london_imd(domains = TRUE), aes(area_code = lsoa21cd, value = health_decile)) +
+  geom_london(linewidth = 0)
 \dontshow{\}) # examplesIf}
 }

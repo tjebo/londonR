@@ -12,6 +12,8 @@ geom_london(
   event = NULL,
   min_n = 10,
   year = NULL,
+  per = 1000,
+  ages = NULL,
   show_na = TRUE,
   basemap = c("none", "osm"),
   ...,
@@ -26,11 +28,11 @@ geom_london(
 explained under Areas. \code{"oa"} cannot be drawn. Defaults to \code{"borough"} for \code{postcode}. For \code{area_code}, the area is
 recognised from the codes.}
 
-\item{stat}{\code{"percent"}, \code{"median"}, \code{"mean"}, or \code{"identity"} to draw values
+\item{stat}{\code{"percent"}, \code{"median"}, \code{"mean"}, \code{"rate"}, or \code{"identity"} to draw values
 as they are, with one row per area. Defaults to \code{"percent"} for postcodes
 and \code{"identity"} for area codes.}
 
-\item{event, min_n}{See \code{\link[=summarise_london]{summarise_london()}}. Not used by \code{"identity"}.}
+\item{event, min_n, per, ages}{See \code{\link[=summarise_london]{summarise_london()}}. Not used by \code{"identity"}.}
 
 \item{year}{Year of the areas. Defaults to the newest for \code{postcode}, and is
 recognised from the codes for \code{area_code}. If they fit several years, the

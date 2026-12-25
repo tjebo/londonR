@@ -8,26 +8,30 @@ summarise_london(
   data,
   value,
   by = "borough",
-  stat = c("percent", "median", "mean"),
+  stat = c("percent", "median", "mean", "rate"),
   event = NULL,
   min_n = 10,
   year = NULL,
+  per = 1000,
+  ages = NULL,
   postcode = NULL
 )
 }
 \arguments{
 \item{data}{A data frame, one row per case.}
 
-\item{value}{Column to summarise. Missing values are left out.}
+\item{value}{Column to summarise. Missing values are left out. For a rate of
+all rows, such as patients per 1,000 residents, use \code{TRUE}.}
 
 \item{by}{The area: \code{"borough"}, \code{"ward"}, \code{"lsoa"}, \code{"msoa"} or \code{"oa"},
 explained under Areas. If \code{data} already has such a column, such as \code{wd11cd} for wards, it is used.
 Otherwise areas are looked up from the postcodes. You can also give a column
 of your own, such as \code{by = my_area}.}
 
-\item{stat}{\code{"percent"}, \code{"median"} or \code{"mean"}.}
+\item{stat}{\code{"percent"}, \code{"median"}, \code{"mean"} or \code{"rate"}: events per 1,000
+residents in the 2021 census, see Rates.}
 
-\item{event}{For \code{"percent"}: the value to count. Not needed if \code{value} is
+\item{event}{For \code{"percent"} and \code{"rate"}: the value to count. Not needed if \code{value} is
 \code{TRUE}/\code{FALSE}.}
 
 \item{min_n}{In areas with fewer non-missing values, \code{n} and \code{value} are set
@@ -38,12 +42,19 @@ it is used in a session.}
 in \code{data}, or else the newest (wards 2026, others 2021). If \code{data} has
 several years, the newest is used with a warning.}
 
+\item{per}{For \code{"rate"}: per how many residents.}
+
+\item{ages}{For \code{"rate"}: count only residents of these ages, such as
+\code{c(65, Inf)}. Must match five-year bands (0-4, 5-9, ... 85 and over). Your
+data are not filtered, so include only cases of the same ages.}
+
 \item{postcode}{Column holding full postcodes. Found automatically if exactly
 one column is called \code{postcode}, \code{post_code}, \code{Postcode}, \code{pcd} or similar.}
 }
 \value{
 A data frame of class \code{london_summary} with one row per area that has
-data: the area code, \code{name} (if known), \code{n}, \code{value} and \code{suppressed}.
+data: the area code, \code{name} (if known), \code{n}, \code{value} and \code{suppressed}. Rates
+also have \code{residents}.
 }
 \description{
 Finds the area of every postcode, on your own computer, and summarises a
@@ -51,6 +62,14 @@ column for each area. The result can be drawn with \code{plot()} or \code{autopl
 see \code{\link[=autoplot.london_summary]{autoplot.london_summary()}}. To summarise inside a ggplot, use
 \code{\link[=geom_london]{geom_london()}}.
 }
+\section{Rates}{
+
+A rate is only meaningful if the data contain all cases in an area. Patients of
+one hospital do not: areas further away look healthier only because their
+patients go elsewhere. Rates are not adjusted for age, and need boroughs, or
+LSOAs or MSOAs of 2021.
+}
+
 \section{Small numbers}{
 
 The default \code{min_n} of 10 is a starting point, not a privacy guarantee. For data
