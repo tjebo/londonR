@@ -9,8 +9,8 @@ Get and map data about London in R.
 - Map the result with ggplot2, optionally on OpenStreetMap.
 
 ```r
-# install.packages("devtools")
-devtools::install()   # from this folder
+# install.packages("remotes")
+remotes::install_github("tjebo/londonR")
 ```
 
 ## From postcodes to a map
@@ -40,15 +40,15 @@ year (`lsoa21cd`, `lsoa11cd`), and joining different years is an error.
 `london_datasets()` lists everything available. Downloads are kept in
 `london_cache_dir()`.
 
-## Updating the postcodes
-
-`Rscript data-raw/london_postcodes.R` rebuilds the lookup from the newest ONS
-Postcode Directory. ONS renames columns when geographies change, so the script
-may need new names such as `WD27CD`.
-
 ## Data licences
 
 Data are under the Open Government Licence. Contains OS data © Crown copyright
 and database right. Contains Royal Mail data © Royal Mail copyright and database
 right. Contains National Statistics data © Crown copyright and database right.
 Map data © OpenStreetMap contributors.
+
+## For maintainers
+
+The postcode lookup is rebuilt with `data-raw/london_postcodes.R`, which is in the
+[GitHub repository](https://github.com/tjebo/londonR/tree/main/data-raw). Users
+get new postcodes by updating londonR.

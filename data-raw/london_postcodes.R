@@ -1,6 +1,9 @@
 # Rebuilds data/london_postcodes.rda from the ONS Postcode Directory (ONSPD).
 # Run from the package root: Rscript data-raw/london_postcodes.R
 # Needs only httr2 and jsonlite, and takes a few minutes.
+#
+# ONS renames columns when geographies change (WD26CD becomes WD27CD, for
+# example). If a query fails, check the column names below first.
 
 ons <- "https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services"
 onspd <- "ONSPD_Online_latest_Postcode_Centroids"
