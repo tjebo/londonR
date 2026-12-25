@@ -1,0 +1,32 @@
+Package: londonR
+Type: Package
+Title: Get and Map Data About London
+Version: 0.1.0
+Authors@R:
+    person("tjebo", email = "tjebn@web.de", role = c("aut", "cre"))
+Description: Assigns London postcodes to boroughs, wards and census areas
+    without sending them to an outside service, downloads and caches official
+    boundaries and the English Indices of Multiple Deprivation, and draws the
+    results as maps, optionally on top of OpenStreetMap.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+LazyDataCompression: xz
+Depends:
+    R (>= 4.1.0)
+Imports:
+    cli,
+    ggplot2 (>= 3.5.0),
+    httr2 (>= 1.0.0),
+    rlang (>= 1.1.0),
+    sf,
+    stats,
+    tools,
+    utils
+Suggests:
+    maptiles,
+    testthat (>= 3.0.0),
+    tidyterra,
+    withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
