@@ -14,22 +14,22 @@ summarise_area(
 )
 }
 \arguments{
-\item{data}{A data frame with an area code column, see [add_geography()].}
+\item{data}{A data frame with an area code column, see \code{\link[=add_geography]{add_geography()}}.}
 
-\item{by}{Area code column, such as `lad26cd`.}
+\item{by}{Area code column, such as \code{lad26cd}.}
 
 \item{value}{Column to summarise. Missing values are left out.}
 
-\item{stat}{`"percent"`, `"median"` or `"mean"`.}
+\item{stat}{\code{"percent"}, \code{"median"} or \code{"mean"}.}
 
-\item{event}{For `"percent"`: the value to count. Not needed if `value` is
-`TRUE`/`FALSE`.}
+\item{event}{For \code{"percent"}: the value to count. Not needed if \code{value} is
+\code{TRUE}/\code{FALSE}.}
 
-\item{min_n}{Areas with fewer non-missing values are suppressed: `n` and
-`value` are `NA`.}
+\item{min_n}{Areas with fewer non-missing values are suppressed: \code{n} and
+\code{value} are \code{NA}.}
 }
 \value{
-A data frame with the code column, `n`, `value` and `suppressed`.
+A data frame with the code column, \code{n}, \code{value} and \code{suppressed}.
 }
 \description{
 Summarise a value for each area

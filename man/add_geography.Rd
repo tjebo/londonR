@@ -2,7 +2,7 @@
 % Please edit documentation in R/postcodes.R
 \name{add_geography}
 \alias{add_geography}
-\title{Add boroughs, wards or census areas to postcodes}
+\title{Add boroughs, wards or census areas to data containing postcodes}
 \usage{
 add_geography(
   data,
@@ -16,17 +16,18 @@ add_geography(
 
 \item{postcode}{Column holding full postcodes, in any common format.}
 
-\item{to}{Areas to add: any of `"borough"`, `"ward"` (2026), `"ward11"`,
-`"lsoa21"`, `"lsoa11"`, `"msoa21"`, `"msoa11"`, `"oa21"`.}
+\item{to}{Areas to add: any of \code{"borough"}, \code{"ward"} (2026), \code{"ward11"},
+\code{"lsoa21"}, \code{"lsoa11"}, \code{"msoa21"}, \code{"msoa11"}, \code{"oa21"}.}
 
-\item{coords}{Also add `lat` and `long`?}
+\item{coords}{Also add \code{lat} and \code{long}?}
 }
 \value{
-`data` with one code column per area, such as `lad26cd`. Postcodes
-  that are not in London get `NA`, with a warning.
+\code{data} with one code column per area, such as \code{lad26cd}. Postcodes
+that are not in London get \code{NA}, with a warning.
 }
 \description{
-Matching uses [london_postcodes] on your own computer. No postcode leaves it.
+Matching uses \link{london_postcodes} which is the postcode lookup included in this package.
+No postcode leaves your computer.
 }
 \examples{
 add_geography(head(example_patients), postcode, to = c("borough", "lsoa21"))

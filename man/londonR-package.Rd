@@ -9,11 +9,11 @@
 Assigns London postcodes to boroughs, wards and census areas without sending them to an outside service, downloads and caches official boundaries and the English Indices of Multiple Deprivation, and draws the results as maps, optionally on top of OpenStreetMap.
 }
 \author{
-\strong{Maintainer}: tjebo \email{tjebn@web.de}
+\strong{Maintainer}: Tjebo Heeren \email{tjebo@gmx.de}
 
 Authors:
 \itemize{
-  \item tjebo \email{tjebn@web.de}
+  \item Tjebo Heeren \email{tjebo@gmx.de}
 }
 
 }

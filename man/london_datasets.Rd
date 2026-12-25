@@ -8,7 +8,7 @@ london_datasets()
 }
 \value{
 A data frame with the function that returns each dataset, its year,
-  code column, licence and source.
+code column, licence and source.
 }
 \description{
 Datasets londonR knows about

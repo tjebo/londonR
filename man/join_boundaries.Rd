@@ -9,16 +9,16 @@ join_boundaries(data, boundaries, by = NULL)
 \arguments{
 \item{data}{A data frame with one row per area.}
 
-\item{boundaries}{From [london_boundaries()].}
+\item{boundaries}{From \code{\link[=london_boundaries]{london_boundaries()}}.}
 
 \item{by}{Code column in both. Found automatically if they share one. Use
-`c(lad11cd = "lad26cd")` if the names differ (data on the left).}
+\code{c(lad11cd = "lad26cd")} if the names differ (data on the left).}
 }
 \value{
-`boundaries` with the columns of `data` added.
+\code{boundaries} with the columns of \code{data} added.
 }
 \description{
-Keeps every area on the map, and warns when codes in `data` have no
+Keeps every area on the map, and warns when codes in \code{data} have no
 boundary, which usually means the two are from different years.
 }
 \examples{

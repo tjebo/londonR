@@ -5,8 +5,8 @@
 \alias{example_patients}
 \title{Made-up patients for examples}
 \format{
-A data frame with columns `id`, `postcode`, `age` and `pcr`
-  (`TRUE` for the event).
+A data frame with columns \code{id}, \code{postcode}, \code{age} and \code{pcr}
+(\code{TRUE} for the event).
 }
 \usage{
 example_patients

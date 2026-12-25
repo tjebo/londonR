@@ -23,9 +23,10 @@ geography_columns <- c(
   msoa11 = "msoa11cd", lsoa11 = "lsoa11cd"
 )
 
-#' Add boroughs, wards or census areas to postcodes
+#' Add boroughs, wards or census areas to data containing postcodes
 #'
-#' Matching uses [london_postcodes] on your own computer. No postcode leaves it.
+#' Matching uses [london_postcodes] which is the postcode lookup included in this package.
+#' No postcode leaves your computer.
 #'
 #' @param data A data frame.
 #' @param postcode Column holding full postcodes, in any common format.

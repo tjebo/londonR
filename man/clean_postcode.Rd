@@ -11,7 +11,7 @@ clean_postcode(x)
 }
 \value{
 Character vector. Values too short or long to be a full postcode
-  become `NA`.
+become \code{NA}.
 }
 \description{
 Upper case, no stray characters, one space before the last three characters.

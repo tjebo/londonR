@@ -5,7 +5,7 @@
 \title{Index of Multiple Deprivation for London}
 \source{
 Ministry of Housing, Communities and Local Government, English
-  indices of deprivation, Open Government Licence v3.0.
+indices of deprivation, Open Government Licence v3.0.
 }
 \usage{
 london_imd(year = 2025, refresh = FALSE)
@@ -16,8 +16,8 @@ london_imd(year = 2025, refresh = FALSE)
 \item{refresh}{Download again?}
 }
 \value{
-A data frame with one row per LSOA: its code (`lsoa21cd` or
-  `lsoa11cd`), `imd_score`, `imd_rank` and `imd_decile`.
+A data frame with one row per LSOA: its code (\code{lsoa21cd} or
+\code{lsoa11cd}), \code{imd_score}, \code{imd_rank} and \code{imd_decile}.
 }
 \description{
 Rank 1 and decile 1 are the most deprived. Ranks and deciles compare each

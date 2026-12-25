@@ -17,11 +17,11 @@ plot_london(
 )
 }
 \arguments{
-\item{x}{An sf object, usually from [join_boundaries()].}
+\item{x}{An sf object, usually from \code{\link[=join_boundaries]{join_boundaries()}}.}
 
 \item{fill}{Column to colour areas by.}
 
-\item{basemap}{`"none"` or `"osm"` for OpenStreetMap, which needs the
+\item{basemap}{\code{"none"} or \code{"osm"} for OpenStreetMap, which needs the
 maptiles and tidyterra packages and downloads a few map tiles.}
 
 \item{title}{Plot title.}
@@ -30,7 +30,7 @@ maptiles and tidyterra packages and downloads a few map tiles.}
 
 \item{alpha}{Opacity of the areas. Defaults to 1, or 0.6 on a basemap.}
 
-\item{zoom}{Tile zoom level. Higher is more detailed; `NULL` chooses one.}
+\item{zoom}{Tile zoom level. Higher is more detailed; \code{NULL} chooses one.}
 
 \item{linewidth}{Border width.}
 
