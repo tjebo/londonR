@@ -3,7 +3,7 @@ Type: Package
 Title: Get and Map Data About London
 Version: 0.1.0
 Authors@R:
-    person("tjebo", email = "tjebo@gmx.de", role = c("aut", "cre"))
+    person("Tjebo", "Heeren", email = "tjebo@gmx.de", role = c("aut", "cre"))
 Description: Assigns London postcodes to boroughs, wards and census areas
     without sending them to an outside service, downloads and caches official
     boundaries and the English Indices of Multiple Deprivation, and draws the
