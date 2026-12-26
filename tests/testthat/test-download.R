@@ -58,3 +58,31 @@ test_that("deprivation data is included for every year", {
     expect_equal(setdiff(codes, d[[1]]), character())
   }
 })
+
+test_that("outdated files are removed, everything else is kept", {
+  dir <- withr::local_tempdir()
+  withr::local_options(londonR.cache_dir = dir)
+  keep <- c("londonR-boundaries-lsoa-2021.rds", "londonR-census-ts021.rds", "mine.rds")
+  file.create(file.path(dir, c(keep, "londonR-lsoa-2021.rds", "londonR-imd-2025.rds")))
+  cached("boundaries-ward-2026", function() 1)
+  expect_setequal(list.files(dir), c(keep, "londonR-boundaries-ward-2026.rds"))
+
+  dir.create(tile_dir())
+  tiles <- file.path(tile_dir(), c("old.png", "new.png"))
+  file.create(tiles)
+  Sys.setFileTime(tiles[1], Sys.time() - 200 * 24 * 3600)
+  remove_old_tiles()
+  expect_equal(list.files(tile_dir()), "new.png")
+})
+
+test_that("rounding keeps neighbours together", {
+  square <- function(x) {
+    sf::st_polygon(list(cbind(c(x, x + 100.4, x + 100.4, x, x), c(0, 0, 100.3, 100.3, 0))))
+  }
+  x <- sf::st_sf(a = 1:2, geometry = sf::st_sfc(square(0.2), square(100.6), crs = 27700))
+  y <- round_coordinates(x)
+  xy <- sf::st_coordinates(y)[, 1:2]
+  expect_equal(xy, round(xy))
+  expect_equal(sf::st_crs(y), sf::st_crs(x))
+  expect_equal(sum(sf::st_area(y)), sf::st_area(sf::st_union(y)))
+})

@@ -40,6 +40,7 @@ osm_layer <- function(x, zoom = NULL) {
 
 osm_tiles <- function(x, zoom = NULL) {
   dir.create(tile_dir(), recursive = TRUE, showWarnings = FALSE)
+  remove_old_tiles()
   args <- list(
     x = x, provider = "OpenStreetMap", crop = TRUE, project = FALSE,
     cachedir = tile_dir()

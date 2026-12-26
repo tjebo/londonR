@@ -12,7 +12,7 @@ toy_areas <- function(codes = c("A", "B", "C"), col = "lad26cd") {
 local_toy_boroughs <- function(env = parent.frame()) {
   dir <- withr::local_tempdir(.local_envir = env)
   withr::local_options(londonR.cache_dir = dir, .local_envir = env)
-  saveRDS(toy_areas(names(area_names$lad26cd)), file.path(dir, "londonR-borough-2026.rds"))
+  saveRDS(toy_areas(names(area_names$lad26cd)), file.path(dir, "londonR-boundaries-borough-2026.rds"))
 }
 
 # A made-up census: in every LSOA, 10 residents in each age band.

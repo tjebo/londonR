@@ -1,8 +1,13 @@
 #' Downloaded files
 #'
 #' Boundaries, census tables and map tiles are downloaded once and kept in
-#' `london_cache_dir()`. Set `options(londonR.cache_dir = "...")` to move it.
-#' `london_cache_clear()` deletes the files londonR saved there.
+#' `london_cache_dir()`, the standard folder R has for this. Nothing is saved until
+#' you use a function that needs a download, and nothing is saved anywhere else.
+#' Set `options(londonR.cache_dir = "...")` to move the folder.
+#'
+#' Files that a new version of londonR no longer uses, and map tiles older than half
+#' a year, are deleted automatically. `london_cache_clear()` deletes all files
+#' londonR saved there.
 #'
 #' @return `london_cache_dir()` returns a path; `london_cache_clear()` returns
 #'   the deleted files, invisibly.
@@ -36,9 +41,25 @@ cached <- function(key, build, refresh = FALSE) {
   # Written under another name first, so an interrupted save is never reused.
   tmp <- tempfile("londonR-tmp-", dirname(path))
   on.exit(unlink(tmp))
-  saveRDS(out, tmp)
+  saveRDS(out, tmp, compress = "xz")
   file.rename(tmp, path)
+  remove_outdated(keep = basename(path))
   out
+}
+
+# Deletes datasets this version does not use, such as boundaries of an older year.
+# Only names londonR writes: the option may point at a shared folder.
+remove_outdated <- function(keep = character()) {
+  used <- c(boundary_key(boundary_sources()), census_key(census_tables))
+  files <- list.files(london_cache_dir(), pattern = "^londonR-.*\\.rds$")
+  old <- setdiff(files, c(paste0("londonR-", used, ".rds"), keep))
+  unlink(file.path(london_cache_dir(), old))
+}
+
+remove_old_tiles <- function(days = 180) {
+  tiles <- list.files(tile_dir(), recursive = TRUE, full.names = TRUE)
+  age <- difftime(Sys.time(), file.mtime(tiles), units = "days")
+  unlink(tiles[!is.na(age) & age > days])
 }
 
 download <- function(url, fileext, call = rlang::caller_env()) {

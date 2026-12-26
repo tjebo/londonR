@@ -30,7 +30,8 @@ boroughs, whose codes have not changed since.}
 }
 \value{
 An sf object in British National Grid (EPSG:27700) with a code
-column named as in \link{london_postcodes}, and \code{name}.
+column named as in \link{london_postcodes}, and \code{name}. Coordinates are rounded to
+one metre.
 }
 \description{
 Downloaded on first use, then read from \code{\link[=london_cache_dir]{london_cache_dir()}}.

@@ -9,7 +9,8 @@
 #'   boroughs, whose codes have not changed since.
 #' @param refresh Download again?
 #' @return An sf object in British National Grid (EPSG:27700) with a code
-#'   column named as in [london_postcodes], and `name`.
+#'   column named as in [london_postcodes], and `name`. Coordinates are rounded to
+#'   one metre.
 #' @inheritSection london_areas Areas
 #' @section Attribution: Maps must state "Contains National Statistics data
 #'   (c) Crown copyright and database right" and "Contains Ordnance Survey data
@@ -29,7 +30,7 @@ london_boundaries <- function(geography = c("borough", "ward", "lsoa", "msoa"),
   src <- boundary_sources()
   src <- pick_year(src[src$geography == geography, ], year, geography)
   cached(
-    paste0(geography, "-", src$year), function() build_boundaries(src), refresh
+    boundary_key(src), function() build_boundaries(src), refresh
   )
 }
 
@@ -64,8 +65,18 @@ build_boundaries <- function(src) {
     names(out) <- c(src$code, "name")
     sf::st_sf(out, geometry = sf::st_geometry(x))
   })
-  out <- sf::st_make_valid(do.call(rbind, parts))
+  out <- round_coordinates(sf::st_make_valid(do.call(rbind, parts)))
   check_rows(out, src)
+}
+
+boundary_key <- function(src) paste0("boundaries-", src$geography, "-", src$year)
+
+# Whole metres are more than enough for maps and make the saved files much
+# smaller. Neighbours share their points, so no gaps appear between them.
+round_coordinates <- function(x) {
+  shape <- sf::st_set_precision(sf::st_geometry(x), 1)
+  shape <- sf::st_as_sfc(sf::st_as_binary(shape), crs = sf::st_crs(x))
+  sf::st_make_valid(sf::st_set_geometry(x, shape))
 }
 
 check_rows <- function(x, src) {

@@ -15,8 +15,14 @@ the deleted files, invisibly.
 }
 \description{
 Boundaries, census tables and map tiles are downloaded once and kept in
-\code{london_cache_dir()}. Set \code{options(londonR.cache_dir = "...")} to move it.
-\code{london_cache_clear()} deletes the files londonR saved there.
+\code{london_cache_dir()}, the standard folder R has for this. Nothing is saved until
+you use a function that needs a download, and nothing is saved anywhere else.
+Set \code{options(londonR.cache_dir = "...")} to move the folder.
+}
+\details{
+Files that a new version of londonR no longer uses, and map tiles older than half
+a year, are deleted automatically. \code{london_cache_clear()} deletes all files
+londonR saved there.
 }
 \examples{
 london_cache_dir()

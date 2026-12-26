@@ -62,7 +62,7 @@ london_census <- function(topic, area = "lsoa", detail = FALSE, refresh = FALSE)
     cli::cli_abort("{.arg area} must be {.or {.val {c('lsoa', 'msoa', 'borough')}}}.")
   }
   x <- cached(
-    paste0("census-", tolower(src$table)), function() build_census(src), refresh
+    census_key(src), function() build_census(src), refresh
   )
   x <- x[if (detail) x$fine else x$broad, ]
 
@@ -95,6 +95,8 @@ london_census <- function(topic, area = "lsoa", detail = FALSE, refresh = FALSE)
 #' @examplesIf interactive()
 #' london_census("unpaid_care", area = "borough")
 london_census_topics <- function() census_tables[c("topic", "table", "description")]
+
+census_key <- function(src) paste0("census-", tolower(src$table))
 
 census_table <- function(topic, call = rlang::caller_env()) {
   hit <- if (rlang::is_string(topic)) {
