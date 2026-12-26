@@ -2,7 +2,7 @@ bibentry(
   bibtype = "Manual",
   key = "londonR",
   title = "londonR - London Data: Get It, Link It, Map It",
-  author = person("Tjebo", "Heeren"),
+  author = person(c("Tjebo", "F.", "C."), "Heeren"),
   year = "2026",
   note = paste("R package version", meta$Version),
   url = "https://github.com/tjebo/londonR",

@@ -9,11 +9,11 @@
 Links London postcodes to boroughs, wards and census areas offline, so that postcodes never leave your computer. Includes data on deprivation, hospitals, general practices, travel times by public transport, air quality, crime, transport and weather. Downloads Census 2021 data and official boundaries, and draws the results as maps, optionally on top of 'OpenStreetMap'.
 }
 \author{
-\strong{Maintainer}: Tjebo Heeren \email{tjebo@gmx.de}
+\strong{Maintainer}: Tjebo F.C. Heeren \email{tjebo@gmx.de} (\href{https://orcid.org/0000-0001-5297-2301}{ORCID})
 
 Authors:
 \itemize{
-  \item Tjebo Heeren \email{tjebo@gmx.de}
+  \item Tjebo F.C. Heeren \email{tjebo@gmx.de} (\href{https://orcid.org/0000-0001-5297-2301}{ORCID})
 }
 
 }

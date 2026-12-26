@@ -3,7 +3,8 @@ Type: Package
 Title: London Data: Get It, Link It, Map It
 Version: 0.1.0
 Authors@R:
-    person("Tjebo", "Heeren", email = "tjebo@gmx.de", role = c("aut", "cre"))
+    person("Tjebo F.C.", "Heeren", email = "tjebo@gmx.de", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0001-5297-2301"))
 Description: Links London postcodes to boroughs, wards and census areas
     offline, so that postcodes never leave your computer. Includes data on
     deprivation, hospitals, general practices, travel times by public
