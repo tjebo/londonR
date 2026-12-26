@@ -1,6 +1,6 @@
 # londonR
 
-**London data: get it, link it, map it.** In R.
+**London data. Get it. Map it. Sorted.**
 
 - Assign postcodes to boroughs, wards and census areas **on your own computer**.
   All 333,116 London postcodes, active and terminated, come with the package.
