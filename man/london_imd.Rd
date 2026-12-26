@@ -31,11 +31,14 @@ An object of class \code{data.frame} with 4835 rows and 31 columns.
 An object of class \code{data.frame} with 4835 rows and 31 columns.
 }
 \source{
-Ministry of Housing, Communities and Local Government, English indices
-of deprivation \href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025}{2025},
-\href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019}{2019} and
-\href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015}{2015},
-\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+\itemize{
+\item \href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025}{English indices of deprivation 2025}
+\item \href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019}{English indices of deprivation 2019}
+\item \href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015}{English indices of deprivation 2015}
+}
+
+Published by the Ministry of Housing, Communities and Local Government.
+Licence: \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_imd_2025

@@ -36,16 +36,11 @@ An object of class \code{sf} (inherits from \code{data.frame}) with 20025 rows a
 }
 \source{
 \itemize{
-\item Stations: Powered by
-\href{https://tfl.gov.uk/info-for/open-data-users/}{TfL Open Data}, and the
-\href{https://naptan.dft.gov.uk}{National Public Transport Access Nodes} (NaPTAN)
-of the Department for Transport.
-\item Bus stops: \href{https://naptan.dft.gov.uk}{NaPTAN}.
-\item Hospitals: NHS England,
-\href{https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection}{Estates Returns Information Collection}
-2025/26.
-\item GP practices: NHS England,
-\href{https://www.odsdatasearchandexport.nhs.uk}{Organisation Data Service}.
+\item Stations: \href{https://tfl.gov.uk/info-for/open-data-users/}{Powered by TfL Open Data}
+and \href{https://naptan.dft.gov.uk}{Department for Transport NaPTAN data}
+\item Bus stops: \href{https://naptan.dft.gov.uk}{Department for Transport NaPTAN data}
+\item Hospitals: \href{https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection}{NHS England Estates Returns Information Collection 2025/26}
+\item GP practices: \href{https://www.odsdatasearchandexport.nhs.uk}{NHS England Organisation Data Service}
 }
 
 Contains public sector information licensed under the

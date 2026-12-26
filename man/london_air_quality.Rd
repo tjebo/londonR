@@ -13,9 +13,9 @@ A data frame with one row per LSOA:
 }
 }
 \source{
-Greater London Authority and Transport for London,
-\href{https://data.london.gov.uk/dataset/2lg5g}{London Atmospheric Emissions Inventory (LAEI) 2022},
-Open Government Licence.
+\href{https://data.london.gov.uk/dataset/2lg5g}{London Atmospheric Emissions Inventory (LAEI) 2022}
+by the Greater London Authority and Transport for London. Licence: Open
+Government Licence.
 }
 \usage{
 london_air_quality

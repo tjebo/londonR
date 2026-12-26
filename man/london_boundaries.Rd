@@ -4,10 +4,12 @@
 \alias{london_boundaries}
 \title{London boundaries}
 \source{
-Boroughs and wards of 2026: Office for National Statistics,
-\href{https://geoportal.statistics.gov.uk}{Open Geography Portal}. All others:
-\href{https://data.london.gov.uk/dataset/20od9}{London Datastore}.
-\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+\itemize{
+\item Boroughs and wards of 2026: \href{https://geoportal.statistics.gov.uk}{ONS Open Geography Portal}
+\item All others: \href{https://data.london.gov.uk/dataset/20od9}{London Datastore boundary files}
+}
+
+Licence: \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_boundaries(

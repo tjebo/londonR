@@ -42,10 +42,9 @@ census_tables <- data.frame(
 #' @inheritParams london_boundaries
 #' @return A data frame with one row per area and category: the area code, `name`,
 #'   `category`, `n`, `total` (all people or households in the area) and `percent`.
-#' @source Office for National Statistics,
-#'   [Census 2021](https://www.nomisweb.co.uk/sources/census_2021), from Nomis,
-#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' @source [Office for National Statistics Census 2021 on Nomis](https://www.nomisweb.co.uk/sources/census_2021).
 #'   `london_datasets()` links to the page of each table.
+#'   Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #' @export
 #' @examplesIf interactive()
 #' # Choose a topic, then get its data

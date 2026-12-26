@@ -24,9 +24,8 @@ it has no \code{wd11cd}, and its other 2011 codes are not in London.}
 \code{attr(london_postcodes, "retrieved")} gives the download date.
 }
 \source{
-Office for National Statistics,
-\href{https://geoportal.statistics.gov.uk/search?q=PRD_ONSPD}{ONS Postcode Directory},
-\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+\href{https://geoportal.statistics.gov.uk/search?q=PRD_ONSPD}{Office for National Statistics (ONS) Postcode Directory}.
+Licence: \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 Contains OS data (c) Crown copyright and database right. Contains Royal Mail
 data (c) Royal Mail copyright and database right. Contains National Statistics
 data (c) Crown copyright and database right.

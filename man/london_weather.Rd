@@ -17,9 +17,8 @@ A data frame with one row per month:
 Values are \code{NA} if the station did not report them.
 }
 \source{
-Met Office,
-\href{https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data}{historic station data},
-\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+\href{https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data}{Met Office historic station data}.
+Licence: \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_weather

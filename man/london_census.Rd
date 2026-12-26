@@ -4,10 +4,9 @@
 \alias{london_census}
 \title{Census 2021 for London}
 \source{
-Office for National Statistics,
-\href{https://www.nomisweb.co.uk/sources/census_2021}{Census 2021}, from Nomis,
-\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+\href{https://www.nomisweb.co.uk/sources/census_2021}{Office for National Statistics Census 2021 on Nomis}.
 \code{london_datasets()} links to the page of each table.
+Licence: \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_census(topic, area = "lsoa", detail = FALSE, refresh = FALSE)

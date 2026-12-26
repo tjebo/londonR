@@ -137,28 +137,21 @@ copyright and database right. Map data ©
 
 Sources, also linked in the help page of each dataset:
 
-- **Postcodes and boundaries:** Office for National Statistics,
-  [Open Geography Portal](https://geoportal.statistics.gov.uk), and
-  [London Datastore](https://data.london.gov.uk/dataset/20od9)
-- **Census:** Office for National Statistics, from
-  [Nomis](https://www.nomisweb.co.uk/sources/census_2021)
-- **Deprivation:** Ministry of Housing, Communities and Local Government,
-  [English indices of deprivation](https://www.gov.uk/government/collections/english-indices-of-deprivation)
-- **Stations and bus stops:** Powered by
-  [TfL Open Data](https://tfl.gov.uk/info-for/open-data-users/), and Department for
-  Transport, [NaPTAN](https://naptan.dft.gov.uk)
-- **Hospitals and GP practices:** NHS England,
-  [Estates Returns](https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection)
-  and [Organisation Data Service](https://www.odsdatasearchandexport.nhs.uk)
-- **Air quality:** Greater London Authority and Transport for London,
-  [LAEI 2022](https://data.london.gov.uk/dataset/2lg5g)
-- **Public transport access:** Transport for London, [PTAL](https://data.london.gov.uk/dataset/24rz6)
+- **Postcodes:** [ONS Postcode Directory](https://geoportal.statistics.gov.uk/search?q=PRD_ONSPD)
+- **Boundaries:** [ONS Open Geography Portal](https://geoportal.statistics.gov.uk) and
+  [London Datastore boundary files](https://data.london.gov.uk/dataset/20od9)
+- **Census:** [ONS Census 2021 on Nomis](https://www.nomisweb.co.uk/sources/census_2021)
+- **Deprivation:** [English indices of deprivation](https://www.gov.uk/government/collections/english-indices-of-deprivation)
+- **Stations and bus stops:** [Powered by TfL Open Data](https://tfl.gov.uk/info-for/open-data-users/)
+  and [Department for Transport NaPTAN data](https://naptan.dft.gov.uk)
+- **Hospitals:** [NHS England Estates Returns Information Collection](https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection)
+- **GP practices:** [NHS England Organisation Data Service](https://www.odsdatasearchandexport.nhs.uk)
+- **Air quality:** [London Atmospheric Emissions Inventory 2022](https://data.london.gov.uk/dataset/2lg5g)
+- **Public transport access:** [Transport for London Public Transport Accessibility Levels](https://data.london.gov.uk/dataset/24rz6)
 - **Crime:** [data.police.uk](https://data.police.uk/data/)
-- **Homicides:** Metropolitan Police,
-  [homicide dashboard data](https://data.london.gov.uk/dataset/2l1w8), and Home Office,
-  [police recorded crime](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables)
-- **Weather:** Met Office,
-  [historic station data](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data)
+- **Homicides:** [Metropolitan Police homicide dashboard data](https://data.london.gov.uk/dataset/2l1w8)
+  and [Home Office police recorded crime open data](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables)
+- **Weather:** [Met Office historic station data](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data)
 
 ## For maintainers
 

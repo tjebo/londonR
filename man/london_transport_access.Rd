@@ -15,9 +15,8 @@ is better.}
 }
 }
 \source{
-Transport for London,
-\href{https://data.london.gov.uk/dataset/24rz6}{Public Transport Accessibility Levels}
-2015, London Datastore.
+\href{https://data.london.gov.uk/dataset/24rz6}{Transport for London Public Transport Accessibility Levels 2015}
+on the London Datastore.
 }
 \usage{
 london_transport_access

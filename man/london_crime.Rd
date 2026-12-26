@@ -27,15 +27,12 @@ An object of class \code{data.frame} with 759 rows and 5 columns.
 }
 \source{
 \itemize{
-\item Crime: \href{https://data.police.uk/data/}{data.police.uk}.
-\item Homicides: Metropolitan Police,
-\href{https://data.london.gov.uk/dataset/2l1w8}{homicide dashboard data},
-London Datastore.
-\item Homicides in the City of London: Home Office,
-\href{https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables}{police recorded crime open data}.
+\item Crime: \href{https://data.police.uk/data/}{data.police.uk}
+\item Homicides: \href{https://data.london.gov.uk/dataset/2l1w8}{Metropolitan Police homicide dashboard data}
+\item Homicides in the City of London: \href{https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables}{Home Office police recorded crime open data}
 }
 
-\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+Licence: \href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_crime

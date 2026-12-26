@@ -23,9 +23,8 @@
 #'
 #' `attr(london_postcodes, "retrieved")` gives the download date.
 #'
-#' @source Office for National Statistics,
-#'   [ONS Postcode Directory](https://geoportal.statistics.gov.uk/search?q=PRD_ONSPD),
-#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' @source [Office for National Statistics (ONS) Postcode Directory](https://geoportal.statistics.gov.uk/search?q=PRD_ONSPD).
+#'   Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #'   Contains OS data (c) Crown copyright and database right. Contains Royal Mail
 #'   data (c) Royal Mail copyright and database right. Contains National Statistics
 #'   data (c) Crown copyright and database right.
@@ -73,16 +72,11 @@
 #' The attribute `retrieved` gives the download date.
 #' @seealso [add_nearest()] for the distance from postcodes to these places.
 #' @source
-#'   * Stations: Powered by
-#'     [TfL Open Data](https://tfl.gov.uk/info-for/open-data-users/), and the
-#'     [National Public Transport Access Nodes](https://naptan.dft.gov.uk) (NaPTAN)
-#'     of the Department for Transport.
-#'   * Bus stops: [NaPTAN](https://naptan.dft.gov.uk).
-#'   * Hospitals: NHS England,
-#'     [Estates Returns Information Collection](https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection)
-#'     2025/26.
-#'   * GP practices: NHS England,
-#'     [Organisation Data Service](https://www.odsdatasearchandexport.nhs.uk).
+#'   * Stations: [Powered by TfL Open Data](https://tfl.gov.uk/info-for/open-data-users/)
+#'     and [Department for Transport NaPTAN data](https://naptan.dft.gov.uk)
+#'   * Bus stops: [Department for Transport NaPTAN data](https://naptan.dft.gov.uk)
+#'   * Hospitals: [NHS England Estates Returns Information Collection 2025/26](https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection)
+#'   * GP practices: [NHS England Organisation Data Service](https://www.odsdatasearchandexport.nhs.uk)
 #'
 #'   Contains public sector information licensed under the
 #'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
@@ -127,9 +121,9 @@ NULL
 #'   \item{no2}{Nitrogen dioxide, mainly from traffic and heating.}
 #'   \item{pm25, pm10}{Particles smaller than 2.5 and 10 micrometres.}
 #' }
-#' @source Greater London Authority and Transport for London,
-#'   [London Atmospheric Emissions Inventory (LAEI) 2022](https://data.london.gov.uk/dataset/2lg5g),
-#'   Open Government Licence.
+#' @source [London Atmospheric Emissions Inventory (LAEI) 2022](https://data.london.gov.uk/dataset/2lg5g)
+#'   by the Greater London Authority and Transport for London. Licence: Open
+#'   Government Licence.
 #' @examplesIf interactive()
 #' library(ggplot2)
 #' ggplot(london_air_quality, aes(area_code = lsoa21cd, value = no2)) +
@@ -157,9 +151,8 @@ NULL
 #'     (best), an ordered factor.}
 #' }
 #' @seealso [add_nearest()] for distances to stops and stations today.
-#' @source Transport for London,
-#'   [Public Transport Accessibility Levels](https://data.london.gov.uk/dataset/24rz6)
-#'   2015, London Datastore.
+#' @source [Transport for London Public Transport Accessibility Levels 2015](https://data.london.gov.uk/dataset/24rz6)
+#'   on the London Datastore.
 #' @examplesIf interactive()
 #' library(ggplot2)
 #' ggplot(london_transport_access, aes(area_code = lsoa11cd, value = ptal)) +
@@ -201,14 +194,11 @@ NULL
 #' 64 homicides that the Metropolitan Police did not assign to a borough are left
 #' out.
 #' @source
-#'   * Crime: [data.police.uk](https://data.police.uk/data/).
-#'   * Homicides: Metropolitan Police,
-#'     [homicide dashboard data](https://data.london.gov.uk/dataset/2l1w8),
-#'     London Datastore.
-#'   * Homicides in the City of London: Home Office,
-#'     [police recorded crime open data](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables).
+#'   * Crime: [data.police.uk](https://data.police.uk/data/)
+#'   * Homicides: [Metropolitan Police homicide dashboard data](https://data.london.gov.uk/dataset/2l1w8)
+#'   * Homicides in the City of London: [Home Office police recorded crime open data](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables)
 #'
-#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#'   Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #' @examples
 #' # Average homicide rate per 100,000 residents and year, 2016 to 2025
 #' recent <- subset(london_homicides, year >= 2016)
@@ -248,9 +238,8 @@ NULL
 #'   \item{provisional}{`TRUE` if the values may still change.}
 #' }
 #' Values are `NA` if the station did not report them.
-#' @source Met Office,
-#'   [historic station data](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data),
-#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' @source [Met Office historic station data](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data).
+#'   Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #' @examples
 #' summer <- subset(london_weather, format(month, "%m") %in% c("06", "07", "08"))
 #' year <- as.integer(format(summer$month, "%Y"))
@@ -287,11 +276,13 @@ NULL
 #'   \item{child_income_score, child_income_rank, child_income_decile}{Children in income-deprived families (IDACI).}
 #'   \item{older_income_score, older_income_rank, older_income_decile}{Income deprivation among older people (IDAOPI).}
 #' }
-#' @source Ministry of Housing, Communities and Local Government, English indices
-#'   of deprivation [2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025),
-#'   [2019](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019) and
-#'   [2015](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015),
-#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' @source
+#'   * [English indices of deprivation 2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025)
+#'   * [English indices of deprivation 2019](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019)
+#'   * [English indices of deprivation 2015](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015)
+#'
+#'   Published by the Ministry of Housing, Communities and Local Government.
+#'   Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #' @examples
 #' # Add the deprivation decile to patients
 #' d <- add_geography(head(example_patients), postcode, to = "lsoa")
