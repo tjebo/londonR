@@ -6,7 +6,7 @@
 \alias{londonR-package}
 \title{londonR: Get and Map Data About London}
 \description{
-Assigns London postcodes to boroughs, wards and census areas without sending them to an outside service, downloads and caches official boundaries and the English Indices of Multiple Deprivation, and draws the results as maps, optionally on top of OpenStreetMap.
+Assigns London postcodes to boroughs, wards and census areas without sending them to an outside service, includes the English Indices of Multiple Deprivation, downloads and caches official boundaries, and draws the results as maps, optionally on top of OpenStreetMap.
 }
 \author{
 \strong{Maintainer}: Tjebo Heeren \email{tjebo@gmx.de}

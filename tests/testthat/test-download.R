@@ -29,14 +29,6 @@ test_that("every source downloads and matches the postcode lookup", {
     codes <- setdiff(london_postcodes[[src$code[i]]], known)
     expect_equal(setdiff(codes, b[[src$code[i]]]), character())
   }
-  for (y in imd_sources()$year) {
-    d <- suppressMessages(london_imd(y, domains = TRUE))
-    expect_equal(ncol(d), 31)
-    expect_false(anyNA(d))
-    expect_setequal(d$imd_decile, 1:10)
-    codes <- setdiff(london_postcodes[[names(d)[1]]], "E01024452")
-    expect_equal(setdiff(codes, d[[1]]), character())
-  }
 })
 
 test_that("census topics download and add up", {
@@ -52,4 +44,17 @@ test_that("census topics download and add up", {
   }
   # London had 8.8 million residents in the 2021 census.
   expect_equal(sum(london_census("age", "borough")$n), 8799728, tolerance = 1e-4)
+})
+
+test_that("deprivation data is included for every year", {
+  for (y in imd_sources()$year) {
+    d <- london_imd(y, domains = TRUE)
+    expect_equal(nrow(d), imd_sources()$n[imd_sources()$year == y])
+    expect_equal(ncol(d), 31)
+    expect_equal(london_imd(y), d[1:4])
+    expect_false(anyNA(d))
+    expect_setequal(d$imd_decile, 1:10)
+    codes <- setdiff(london_postcodes[[names(d)[1]]], "E01024452")
+    expect_equal(setdiff(codes, d[[1]]), character())
+  }
 })

@@ -48,6 +48,9 @@ imd_sources <- function() {
 
 #' Datasets londonR knows about
 #'
+#' Every dataset has a help page with its columns, source and limits. Open it with
+#' the name in `get_with`, such as `?london_gps` or `?london_imd`.
+#'
 #' @return A data frame with the function that returns each dataset, its year,
 #'   code column, licence and source.
 #' @export

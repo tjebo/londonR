@@ -8,14 +8,12 @@ Ministry of Housing, Communities and Local Government, English
 indices of deprivation, Open Government Licence v3.0.
 }
 \usage{
-london_imd(year = 2025, domains = FALSE, refresh = FALSE)
+london_imd(year = 2025, domains = FALSE)
 }
 \arguments{
 \item{year}{2025, 2019 or 2015.}
 
 \item{domains}{Also return the domains the index is made of?}
-
-\item{refresh}{Download again?}
 }
 \value{
 A data frame with one row per LSOA: its code (\code{lsoa21cd} or
@@ -36,6 +34,8 @@ Super Output Area (LSOA), a small census area, see \link{london_areas}.
 Rank 1 and decile 1 are the most deprived. Ranks and deciles compare each
 area with all of England, not only London. The 2025 index uses 2021 LSOAs;
 2019 and 2015 use 2011 LSOAs, and the code column is named to match.
+
+All three years come with the package, so this works offline.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

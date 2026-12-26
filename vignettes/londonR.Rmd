@@ -80,18 +80,23 @@ head(by_borough)
 
 `plot(by_borough)` draws it.
 
-Areas with fewer than 10 patients are set to `NA` and drawn in grey. In small areas,
-that is most of them:
+Areas with fewer than 10 patients are set to `NA` and drawn in grey. The column
+`suppressed` is `TRUE` for these areas. Count them to see whether your areas are too
+small, here for wards:
 
 
 ``` r
 wards <- summarise_london(example_patients, pcr, by = "ward")
 #> Warning: Set 547 areas with fewer than 10 values to NA.
-mean(wards$suppressed)
-#> [1] 0.7870504
+
+nrow(wards)            # wards with at least one patient
+#> [1] 695
+sum(wards$suppressed)  # of these, wards with fewer than 10 patients
+#> [1] 547
 ```
 
-If the map is mostly grey, choose larger areas instead of lowering `min_n`.
+Most wards have too few patients, so a ward map would be mostly grey. If that
+happens with your data, choose larger areas instead of lowering `min_n`.
 
 ## 4. Add deprivation
 
@@ -221,7 +226,8 @@ If the outcome is not `TRUE`/`FALSE`, say which value to count, such as
 
 ## Where to go next
 
-- `london_datasets()` lists all data in the package and how to get it.
+- `london_datasets()` lists all data and how to get it. Every dataset has a help
+  page with its columns, source and limits, such as `?london_hospitals`.
 - `london_census_topics()` lists census topics, such as age, ethnicity and health.
 - `?london_crime`, `?london_transport_access` and `?london_weather` describe other
   included data and their limits.

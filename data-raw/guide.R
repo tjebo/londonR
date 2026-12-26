@@ -6,7 +6,6 @@ devtools::load_all(quiet = TRUE)
 suppressMessages({ # so that no download messages show in the guide
   london_boundaries("borough")
   london_boundaries("lsoa")
-  london_imd(2025)
 })
 
 out <- file.path(getwd(), "vignettes")

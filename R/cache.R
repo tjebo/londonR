@@ -1,6 +1,6 @@
 #' Downloaded files
 #'
-#' Boundaries, deprivation data and map tiles are downloaded once and kept in
+#' Boundaries, census tables and map tiles are downloaded once and kept in
 #' `london_cache_dir()`. Set `options(londonR.cache_dir = "...")` to move it.
 #' `london_cache_clear()` deletes the files londonR saved there.
 #'

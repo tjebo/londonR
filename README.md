@@ -4,8 +4,8 @@ Get and map data about London in R.
 
 - Assign postcodes to boroughs, wards and census areas **on your own computer**.
   All 333,116 London postcodes, active and terminated, come with the package.
-- Download official boundaries and the Index of Multiple Deprivation (2015, 2019,
-  2025) once, then reuse them.
+- Look up the Index of Multiple Deprivation (2015, 2019, 2025) offline.
+- Download official boundaries once, then reuse them.
 - Map the result with ggplot2, optionally on OpenStreetMap.
 
 ```r
@@ -100,12 +100,14 @@ A rate needs data with all cases in an area, not only the patients of one hospit
 ## Included datasets
 
 These come with the package and work offline. They change only with new versions of
-londonR.
+londonR. Each has a help page with its columns, source and limits, such as
+`?london_crime`.
 
 | Dataset | What | Areas |
 |---|---|---|
 | `london_hospitals`, `london_gps` | NHS hospitals, GP practices | points |
 | `london_stations`, `london_bus_stops` | Tube, rail, tram and bus | points |
+| `london_imd()` | Deprivation in 2015, 2019 and 2025 | LSOA |
 | `london_air_quality` | NO2, PM2.5 and PM10 in 2022 | LSOA 2021 |
 | `london_transport_access` | TfL accessibility index (PTAL) in 2015 | LSOA 2011 |
 | `london_crime` | 12 months to October 2026, by category | LSOA 2021 |

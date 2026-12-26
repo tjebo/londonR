@@ -14,7 +14,7 @@ london_cache_clear()
 the deleted files, invisibly.
 }
 \description{
-Boundaries, deprivation data and map tiles are downloaded once and kept in
+Boundaries, census tables and map tiles are downloaded once and kept in
 \code{london_cache_dir()}. Set \code{options(londonR.cache_dir = "...")} to move it.
 \code{london_cache_clear()} deletes the files londonR saved there.
 }

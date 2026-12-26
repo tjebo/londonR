@@ -11,7 +11,8 @@ A data frame with the function that returns each dataset, its year,
 code column, licence and source.
 }
 \description{
-Datasets londonR knows about
+Every dataset has a help page with its columns, source and limits. Open it with
+the name in \code{get_with}, such as \code{?london_gps} or \code{?london_imd}.
 }
 \examples{
 london_datasets()[, c("dataset", "year", "get_with")]
