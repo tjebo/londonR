@@ -2,11 +2,25 @@
 
 **London data. Get it. Map it. Sorted.**
 
-- Assign postcodes to boroughs, wards and census areas **on your own computer**.
-  All 333,116 London postcodes, active and terminated, come with the package.
-- Look up the Index of Multiple Deprivation (2015, 2019, 2025) offline.
-- Download official boundaries once, then reuse them.
-- Map the result with ggplot2, optionally on OpenStreetMap.
+**Included, ready to use offline**
+
+- **All 333,116 London postcodes**, active and terminated, with their borough, ward and
+  census areas. Your postcodes never leave your computer.
+- **Health care:** NHS hospitals and GP practices, and travel times to them by public
+  transport.
+- **Neighbourhoods:** deprivation (2015, 2019 and 2025), air quality, crime and homicides.
+- **Transport and weather:** stations, bus stops, public transport access, and monthly
+  weather since 1948.
+
+**Downloaded with one line of code**
+
+- **Census 2021:** 19 topics, such as age, ethnicity, religion, general health, disability,
+  housing, work and qualifications.
+- **Official boundaries** of boroughs, wards and census areas.
+- **OpenStreetMap** as a background for your maps.
+
+**Then link and map it:** add any of this to your own data by postcode, summarise it by
+area, and draw it with ggplot2.
 
 ```r
 # install.packages("remotes")
