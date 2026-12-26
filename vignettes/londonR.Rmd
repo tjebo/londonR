@@ -56,7 +56,7 @@ ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
 #> This message is displayed once per session.
 ```
 
-![Map of London boroughs coloured by PCR rate](londonR-first-map-1.png)
+![Map of London boroughs coloured by PCR rate](londonR-first-map-1.jpg)
 
 Change `area` to `"ward"`, `"msoa"` or `"lsoa"` for smaller areas; `?london_areas`
 explains them. Use `stat = "median"` for numbers such as age.
@@ -136,7 +136,7 @@ ggplot(london_imd_2025, aes(area_code = lsoa21cd, value = imd_decile)) +
   theme_void()
 ```
 
-![Map of deprivation deciles for London LSOAs](londonR-deprivation-1.png)
+![Map of deprivation deciles for London LSOAs](londonR-deprivation-1.jpg)
 
 ## 5. Add air quality and distance to hospital
 

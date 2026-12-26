@@ -14,6 +14,10 @@ knitr::opts_chunk$set(
   comment = "#>", collapse = TRUE, fig.path = "londonR-", dev = "ragg_png",
   dpi = 100, fig.width = 7, fig.height = 5
 )
+# Detailed maps are much smaller as JPEG. Simple ones stay PNG, which is sharper.
+jpeg_map <- function(file, width, height, ...) {
+  ragg::agg_jpeg(file, width, height, units = "in", res = 100, quality = 65)
+}
 # A warning is part of the guide, an error is not.
 knitr::opts_chunk$set(error = FALSE)
 owd <- setwd(out)

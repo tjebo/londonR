@@ -37,7 +37,7 @@ capsule rupture, a complication of cataract surgery.
 `geom_london()` finds the area of each postcode, calculates the percentage of
 patients with the outcome and draws the map:
 
-```{r first-map, fig.cap = "Map of London boroughs coloured by PCR rate"}
+```{r first-map, dev = "jpeg_map", fig.ext = "jpg", fig.cap = "Map of London boroughs coloured by PCR rate"}
 ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
   geom_london(area = "borough", basemap = "osm") +
   scale_fill_viridis_c("PCR (%)", option = "magma", begin = 0.2) +
@@ -94,7 +94,7 @@ aggregate(cbind(patients = 1, pcr) ~ deprivation, patients, sum)
 
 To see deprivation itself on a map:
 
-```{r deprivation, fig.cap = "Map of deprivation deciles for London LSOAs"}
+```{r deprivation, dev = "jpeg_map", fig.ext = "jpg", fig.cap = "Map of deprivation deciles for London LSOAs"}
 ggplot(london_imd_2025, aes(area_code = lsoa21cd, value = imd_decile)) +
   geom_london(linewidth = 0) +
   scale_fill_viridis_c("IMD decile\n(1 = most\ndeprived)", option = "magma") +
