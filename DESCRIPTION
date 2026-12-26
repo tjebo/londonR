@@ -1,6 +1,6 @@
 Package: londonR
 Type: Package
-Title: Get and Map Data About London
+Title: London Data: Get It, Link It, Map It
 Version: 0.1.0
 Authors@R:
     person("Tjebo", "Heeren", email = "tjebo@gmx.de", role = c("aut", "cre"))

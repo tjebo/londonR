@@ -4,7 +4,7 @@
 \name{londonR-package}
 \alias{londonR}
 \alias{londonR-package}
-\title{londonR: Get and Map Data About London}
+\title{londonR: London Data: Get It, Link It, Map It}
 \description{
 Assigns London postcodes to boroughs, wards and census areas without sending them to an outside service, includes the English Indices of Multiple Deprivation, downloads and caches official boundaries, and draws the results as maps, optionally on top of OpenStreetMap.
 }
