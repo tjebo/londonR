@@ -4,8 +4,8 @@
 #' and the minutes it takes. To get the time to one hospital, give only that one.
 #'
 #' The times are estimates, calculated in advance and included in the package, see
-#' [london_hospital_times]. Postcodes stay on your computer. Times start in the
-#' middle of the LSOA of each postcode, a small area of about 1,500 people, so all
+#' [london_hospital_times]. Postcodes stay on your computer. Times start at
+#' one central postcode of each LSOA, a small area of about 1,500 people, so all
 #' postcodes in an LSOA get the same time. That is within 5 minutes for most
 #' postcodes.
 #'

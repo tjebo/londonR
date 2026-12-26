@@ -356,17 +356,21 @@ NULL
 #'
 #' @section How they were calculated:
 #' * For Tuesday 12 January 2027, as the median of all departures between 8 and 9
-#'   in the morning, with the [r5r](https://ipeagit.github.io/r5r) package.
+#'   in the morning, with the [r5r](https://CRAN.R-project.org/package=r5r) package.
 #' * Door to door: walking at 4.8 km per hour, waiting and changing are included.
 #'   Where walking all the way is quicker, that is the time.
 #' * With bus, Tube, DLR, tram, Overground, Elizabeth line and National Rail.
-#' * From the active postcode in the middle of each LSOA to the postcode of the
-#'   hospital or practice.
+#' * From one postcode in each LSOA, its *middle postcode*, to the postcode of the
+#'   hospital or practice. The middle postcode is the active postcode closest to the
+#'   median latitude and median longitude of all active postcodes in the LSOA. It is
+#'   therefore near most homes, unlike the geometric centre of the LSOA, which can be
+#'   in a park. In a few LSOAs that postcode could not be connected to the street
+#'   map, and the next closest was used.
 #'
 #' @section Limits:
 #' * **They are for LSOAs, not postcodes.** In a test with 960 postcodes in 80 LSOAs,
-#'   95% were within 5 minutes of the time from the middle of their LSOA. A few
-#'   differed by about 20 minutes.
+#'   95% of trips took within 5 minutes of the time given for the LSOA, which is the
+#'   time from its middle postcode. A few differed by about 20 minutes.
 #' * **They are estimates.** They were compared with the
 #'   [TfL journey planner](https://tfl.gov.uk/plan-a-journey/) for 59 random trips to
 #'   acute and specialist hospitals: they were typically 2 minutes shorter, and 92%
@@ -396,9 +400,10 @@ NULL
 #' for places outside London or other services, such as schools and supermarkets.
 #'
 #' @references
-#' Verduzco Torres JR, McArthur DP (2024). Public transport accessibility indicators to
-#' urban and regional services in Great Britain. *Scientific Data*, 11, 53.
-#' \doi{10.1038/s41597-023-02890-w}. Data: \doi{10.5281/zenodo.8037156}.
+#' Verduzco Torres JR, McArthur DP (2024).
+#' [Public transport accessibility indicators to urban and regional services in Great Britain](https://pmc.ncbi.nlm.nih.gov/articles/PMC10776568/).
+#' *Scientific Data*, 11, 53. DOI 10.1038/s41597-023-02890-w.
+#' [Data on Zenodo](https://zenodo.org/records/8037156).
 #' @format Data frames with one row per trip:
 #' \describe{
 #'   \item{lsoa21cd}{LSOA code, see [london_areas].}

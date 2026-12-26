@@ -138,9 +138,9 @@ add_travel_time(example_patients, moorfields, prefix = "moorfields")
 ```
 
 The times are estimates for each LSOA, calculated in advance with
-[r5r](https://ipeagit.github.io/r5r) for a Tuesday morning in January 2027.
+[r5r](https://CRAN.R-project.org/package=r5r) for a Tuesday morning in January 2027.
 They agree well with the TfL journey planner and with a
-[published study](https://doi.org/10.1038/s41597-023-02890-w) by Verduzco Torres and
+[published study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10776568/) by Verduzco Torres and
 McArthur (2024). `?london_hospital_times` explains their limits, and how to calculate
 times to your own places with a script that comes with the package.
 
