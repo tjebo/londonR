@@ -137,7 +137,7 @@ test_that("areas without a value are grey, or left out on request", {
   ))
 
   s <- suppressWarnings(summarise_london(few, y, min_n = 10))
-  expect_equal(nrow(layer_data(autoplot(s))), 33)
-  expect_equal(nrow(layer_data(autoplot(s, show_na = FALSE))), 1)
-  expect_match(autoplot(s, show_na = FALSE)$labels$caption, "^Missing areas have fewer than 10")
+  expect_equal(nrow(layer_data(ggplot2::autoplot(s))), 33)
+  expect_equal(nrow(layer_data(ggplot2::autoplot(s, show_na = FALSE))), 1)
+  expect_match(ggplot2::autoplot(s, show_na = FALSE)$labels$caption, "^Missing areas have fewer than 10")
 })

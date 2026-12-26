@@ -102,7 +102,7 @@ test_that("summaries plot themselves, also after filtering", {
   local_toy_boroughs()
   s <- summarise_london(example_patients, pcr)
   expect_s3_class(s, "london_summary")
-  p <- autoplot(s, title = "Rate")
+  p <- ggplot2::autoplot(s, title = "Rate")
   expect_equal(p$labels$title, "Rate")
   expect_match(p$labels$caption, "fewer than 10 cases\n.*Crown copyright")
   drawn <- p$data
@@ -111,14 +111,14 @@ test_that("summaries plot themselves, also after filtering", {
   expect_equal(drawn$value[match(s$lad26cd, drawn$lad26cd)], s$value)
 
   few <- s[which(s$value > 3), ]
-  expect_equal(sum(!is.na(autoplot(few)$data$value)), nrow(few))
+  expect_equal(sum(!is.na(ggplot2::autoplot(few)$data$value)), nrow(few))
   withr::local_pdf(NULL)
   expect_invisible(plot(s))
 
   names(s)[1] <- "lad11cd"
-  expect_no_error(autoplot(s))
+  expect_no_error(ggplot2::autoplot(s))
   names(s)[1] <- "my_area"
-  expect_error(autoplot(s), "no area code column")
+  expect_error(ggplot2::autoplot(s), "no area code column")
 })
 
 test_that("area columns in the data are used, with a warning if unclear", {

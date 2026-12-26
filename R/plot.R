@@ -85,8 +85,9 @@ london_credit <- function(basemap = c("none", "osm")) {
 
 #' Map a summary
 #'
-#' `autoplot()` returns a ggplot you can add to; `plot()` draws it. Both use
-#' [plot_london()] with boundaries of the matching area and year.
+#' `plot()` draws the map. `autoplot()` returns it as a ggplot you can add to, and
+#' needs `library(ggplot2)`. Both use [plot_london()] with boundaries of the matching
+#' area and year.
 #'
 #' @param object,x From [summarise_london()].
 #' @param ... Passed to [plot_london()], such as `basemap = "osm"` or `title`.
@@ -97,6 +98,8 @@ london_credit <- function(basemap = c("none", "osm")) {
 #' @examplesIf interactive()
 #' s <- summarise_london(example_patients, pcr, by = "borough")
 #' plot(s)
+#'
+#' library(ggplot2)
 #' autoplot(s, basemap = "osm", title = "PCR rate (%)")
 autoplot.london_summary <- function(object, ..., caption = NULL,
                                     show_na = TRUE) {
@@ -127,10 +130,6 @@ plot.london_summary <- function(x, ...) {
   print(ggplot2::autoplot(x, ...))
   invisible(x)
 }
-
-#' @importFrom ggplot2 autoplot
-#' @export
-ggplot2::autoplot
 
 boundaries_for <- function(code) {
   src <- boundary_sources()

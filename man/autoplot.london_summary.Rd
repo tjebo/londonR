@@ -22,13 +22,16 @@
 \code{autoplot()} returns a ggplot; \code{plot()} returns \code{x}, invisibly.
 }
 \description{
-\code{autoplot()} returns a ggplot you can add to; \code{plot()} draws it. Both use
-\code{\link[=plot_london]{plot_london()}} with boundaries of the matching area and year.
+\code{plot()} draws the map. \code{autoplot()} returns it as a ggplot you can add to, and
+needs \code{library(ggplot2)}. Both use \code{\link[=plot_london]{plot_london()}} with boundaries of the matching
+area and year.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 s <- summarise_london(example_patients, pcr, by = "borough")
 plot(s)
+
+library(ggplot2)
 autoplot(s, basemap = "osm", title = "PCR rate (\%)")
 \dontshow{\}) # examplesIf}
 }
