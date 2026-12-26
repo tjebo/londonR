@@ -6,6 +6,8 @@
 #' Only places in `to` are considered. The datasets in this package end at the
 #' London border, so near the border a place outside London may be closer.
 #'
+#' For travel times to the nearest general hospital or GP, see [london_travel_times].
+#'
 #' @param data A data frame with full postcodes.
 #' @param to Places as an sf object with points and a `name` column, such as
 #'   [london_hospitals], [london_gps], [london_stations] or [london_bus_stops].

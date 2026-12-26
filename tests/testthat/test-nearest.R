@@ -33,6 +33,11 @@ test_that("the included area datasets are complete", {
   expect_equal(nrow(london_crime), length(lsoas) * nlevels(london_crime$category))
   expect_false(anyDuplicated(london_crime[c("lsoa21cd", "category")]) > 0)
   expect_equal(sum(london_crime$residents) / nlevels(london_crime$category), 8799728, tolerance = 1e-4)
+  expect_setequal(london_travel_times$lsoa11cd, names(area_names$lsoa11cd))
+  times <- unlist(london_travel_times[-1])
+  expect_true(all(times > 0 & times <= 120))
+  # Public transport times include walking all the way.
+  expect_true(all(london_travel_times$gp_public_transport <= london_travel_times$gp_walking + 1))
   expect_match(levels(london_crime$category), "^[a-z_]+$")
   expect_match(london_hospitals$type, "^[a-z_]+$")
   expect_equal(nrow(london_homicides), 33 * length(2003:2025))

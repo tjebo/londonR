@@ -302,3 +302,49 @@ NULL
 
 #' @rdname london_imd
 "london_imd_2015"
+
+#' Travel times to hospitals and GPs in London
+#'
+#' Minutes from each LSOA of 2011 to the nearest general hospital and the nearest GP
+#' practice in 2019, by public transport, bike, car and on foot. Calculated by the
+#' Department for Transport for a Tuesday morning in October, between 7 and 10 am.
+#'
+#' @section What to know before using it:
+#' * **Specialist hospitals are not included.** The list has only large general NHS
+#'   hospitals. Eye, maternity, orthopaedic, heart and neurology hospitals were left
+#'   out, so it differs from [london_hospitals].
+#' * The nearest hospital may not be the one patients go to.
+#' * Times are averages of the households in an LSOA, not of single postcodes.
+#' * Public transport times include walking all the way where that is quicker.
+#' * 5 minutes were added to every trip by car and bike for parking, and to trips by
+#'   public transport for catching the first service. So for short trips, walking can
+#'   look faster than driving.
+#' * They are from before the Elizabeth line, which opened in 2022.
+#' * 120 means 120 minutes or more.
+#'
+#' For your own hospital, or for today's timetable, times can be calculated with the
+#' [r5r](https://ipeagit.github.io/r5r) package, without sending postcodes to an
+#' outside service.
+#'
+#' @format A data frame with one row per LSOA. All times are in minutes.
+#' \describe{
+#'   \item{lsoa11cd}{LSOA code of 2011, see [london_areas].}
+#'   \item{hospital_public_transport, hospital_cycling, hospital_driving,
+#'     hospital_walking}{To the nearest general hospital.}
+#'   \item{gp_public_transport, gp_cycling, gp_driving, gp_walking}{To the nearest GP
+#'     practice.}
+#' }
+#' @seealso [add_nearest()] for the distance from each postcode to any place.
+#' @source [Department for Transport journey time statistics](https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts),
+#'   tables JTS0506 (hospitals) and JTS0505 (GPs).
+#'   [Official notes and definitions](https://www.gov.uk/government/publications/journey-time-statistics-guidance/journey-time-statistics-notes-and-definitions-2019).
+#'   Licence: [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' @examples
+#' # Add the travel time to patients. It uses LSOAs of 2011.
+#' d <- add_geography(head(example_patients), postcode, to = "lsoa", year = 2011)
+#' merge(d, london_travel_times[c("lsoa11cd", "hospital_public_transport")], all.x = TRUE)
+#' @examplesIf interactive()
+#' library(ggplot2)
+#' ggplot(london_travel_times, aes(area_code = lsoa11cd, value = hospital_public_transport)) +
+#'   geom_london(linewidth = 0)
+"london_travel_times"

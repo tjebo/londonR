@@ -77,6 +77,8 @@ london_datasets <- function() {
     row("bus stops", 2026, "lad26cd", "london_bus_stops", "https://naptan.api.dft.gov.uk"),
     row("air quality", 2022, "lsoa21cd", "london_air_quality", "https://data.london.gov.uk/dataset/2lg5g"),
     row("public transport access", 2015, "lsoa11cd", "london_transport_access", "https://data.london.gov.uk/dataset/24rz6"),
+    row("travel times to hospitals and GPs", 2019, "lsoa11cd", "london_travel_times",
+        "https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts"),
     row("crime", 2026, "lsoa21cd", "london_crime", "https://data.police.uk"),
     row("homicides", 2025, "lad26cd", "london_homicides", "https://data.london.gov.uk/dataset/2l1w8"),
     row("weather", 2026, NA, "london_weather", "https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data")

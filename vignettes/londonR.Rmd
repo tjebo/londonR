@@ -161,6 +161,10 @@ head(patients[c("id", "imd_decile", "no2", "hospital", "hospital_m")])
 #> 6 3118          4 19.90 Newham General Hospital       4162
 ```
 
+For minutes instead of metres, `london_travel_times` has the travel time to the
+nearest general hospital by public transport, bike, car and on foot. It does not
+include specialist hospitals, such as eye hospitals.
+
 Now each patient has everything in one row, ready for a table or a model:
 
 
