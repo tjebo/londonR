@@ -6,7 +6,7 @@
 #' Only places in `to` are considered. The datasets in this package end at the
 #' London border, so near the border a place outside London may be closer.
 #'
-#' For travel times to the nearest general hospital or GP, see [london_travel_times].
+#' For minutes by public transport, use [add_travel_time()].
 #'
 #' @param data A data frame with full postcodes.
 #' @param to Places as an sf object with points and a `name` column, such as
@@ -29,20 +29,8 @@ add_nearest <- function(data, to, prefix = "nearest", postcode = NULL) {
       "{.arg to} must be an sf object with a {.field name} column, such as {.code london_hospitals}."
     )
   }
-  if (!rlang::is_string(prefix) || !nzchar(prefix)) {
-    cli::cli_abort("{.arg prefix} must be one name.")
-  }
-  columns <- paste0(prefix, c("", "_m"))
-  clash <- intersect(columns, names(data))
-  if (length(clash)) {
-    cli::cli_abort("{.arg data} already has column{?s} {.field {clash}}. Choose another {.arg prefix}.")
-  }
-  postcode <- rlang::enquo(postcode)
-  pc <- if (rlang::quo_is_null(postcode)) {
-    data[[find_postcode(data)]]
-  } else {
-    pull_column(data, postcode, "postcode")
-  }
+  columns <- new_columns(data, prefix, "_m")
+  pc <- postcode_values(data, rlang::enquo(postcode))
 
   row <- match_postcodes(pc)
   found <- !is.na(row)
@@ -64,4 +52,28 @@ add_nearest <- function(data, to, prefix = "nearest", postcode = NULL) {
     data[[columns[2]]][found] <- round(metres[i])
   }
   data
+}
+
+# Names of the two columns to add, after checking that they are free.
+new_columns <- function(data, prefix, suffix, call = rlang::caller_env()) {
+  if (!rlang::is_string(prefix) || !nzchar(prefix)) {
+    cli::cli_abort("{.arg prefix} must be one name.", call = call)
+  }
+  columns <- paste0(prefix, c("", suffix))
+  clash <- intersect(columns, names(data))
+  if (length(clash)) {
+    cli::cli_abort(
+      "{.arg data} already has column{?s} {.field {clash}}. Choose another {.arg prefix}.",
+      call = call
+    )
+  }
+  columns
+}
+
+postcode_values <- function(data, postcode) {
+  if (rlang::quo_is_null(postcode)) {
+    data[[find_postcode(data)]]
+  } else {
+    pull_column(data, postcode, "postcode")
+  }
 }

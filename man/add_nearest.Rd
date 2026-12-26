@@ -31,7 +31,7 @@ straight lines from the centre of the postcode, not walking or travel routes.
 Only places in \code{to} are considered. The datasets in this package end at the
 London border, so near the border a place outside London may be closer.
 
-For travel times to the nearest general hospital or GP, see \link{london_travel_times}.
+For minutes by public transport, use \code{\link[=add_travel_time]{add_travel_time()}}.
 }
 \examples{
 acute <- subset(london_hospitals, type == "acute")

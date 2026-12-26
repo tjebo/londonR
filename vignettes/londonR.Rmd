@@ -161,9 +161,20 @@ head(patients[c("id", "imd_decile", "no2", "hospital", "hospital_m")])
 #> 6 3118          4 19.90 Newham General Hospital       4162
 ```
 
-For minutes instead of metres, `london_travel_times` has the travel time to the
-nearest general hospital by public transport, bike, car and on foot. It does not
-include specialist hospitals, such as eye hospitals.
+`add_travel_time()` adds the minutes by public transport. Here to one eye hospital:
+
+
+``` r
+moorfields <- subset(london_hospitals, grepl("Moorfields.*City Road", name))
+patients <- add_travel_time(patients, moorfields, prefix = "moorfields")
+
+summary(patients$moorfields_min)
+#>    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+#>    3.00   35.00   49.00   48.39   61.00  111.00
+```
+
+These are estimates for the LSOA of each patient on a weekday morning, see
+`?london_hospital_times`.
 
 Now each patient has everything in one row, ready for a table or a model:
 

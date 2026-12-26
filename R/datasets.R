@@ -79,6 +79,10 @@ london_datasets <- function() {
     row("public transport access", 2015, "lsoa11cd", "london_transport_access", "https://data.london.gov.uk/dataset/24rz6"),
     row("travel times to hospitals and GPs", 2019, "lsoa11cd", "london_travel_times",
         "https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts"),
+    row("public transport times to hospitals", 2027, "lsoa21cd", "london_hospital_times",
+        "https://github.com/tjebo/londonR/blob/main/data-raw/london_hospital_times.R"),
+    row("public transport times to GPs", 2027, "lsoa21cd", "london_gp_times",
+        "https://github.com/tjebo/londonR/blob/main/data-raw/london_hospital_times.R"),
     row("crime", 2026, "lsoa21cd", "london_crime", "https://data.police.uk"),
     row("homicides", 2025, "lad26cd", "london_homicides", "https://data.london.gov.uk/dataset/2l1w8"),
     row("weather", 2026, NA, "london_weather", "https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data")

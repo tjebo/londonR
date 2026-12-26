@@ -111,6 +111,7 @@ londonR. Each has a help page with its columns, source and limits, such as
 | `london_imd_2019`, `london_imd_2015` | Deprivation in 2019 and 2015 | LSOA 2011 |
 | `london_air_quality` | NO2, PM2.5 and PM10 in 2022 | LSOA 2021 |
 | `london_transport_access` | TfL accessibility index (PTAL) in 2015 | LSOA 2011 |
+| `london_hospital_times`, `london_gp_times` | Minutes by public transport to every hospital, and to the quickest GP, in 2027 | LSOA 2021 |
 | `london_travel_times` | Minutes to the nearest general hospital and GP in 2019 | LSOA 2011 |
 | `london_crime` | 12 months to October 2026, by category | LSOA 2021 |
 | `london_homicides` | Yearly, 2003 to 2025 | borough |
@@ -126,6 +127,20 @@ Distance in metres, as a straight line, from each postcode to the nearest place:
 acute <- subset(london_hospitals, type == "acute")
 add_nearest(example_patients, acute, prefix = "hospital")
 ```
+
+Minutes by public transport, to the quickest hospital or to one you choose:
+
+```r
+add_travel_time(example_patients, acute, prefix = "hospital")
+
+moorfields <- subset(london_hospitals, grepl("Moorfields.*City Road", name))
+add_travel_time(example_patients, moorfields, prefix = "moorfields")
+```
+
+The times are estimates for each LSOA, calculated in advance with
+[r5r](https://ipeagit.github.io/r5r) for a Tuesday morning in January 2027.
+`?london_hospital_times` explains their limits, and how to calculate times to your own
+places with a script that comes with the package.
 
 ## Data licences
 
@@ -149,7 +164,11 @@ Sources, also linked in the help page of each dataset:
 - **GP practices:** [NHS England Organisation Data Service](https://www.odsdatasearchandexport.nhs.uk)
 - **Air quality:** [London Atmospheric Emissions Inventory 2022](https://data.london.gov.uk/dataset/2lg5g)
 - **Public transport access:** [Transport for London Public Transport Accessibility Levels](https://data.london.gov.uk/dataset/24rz6)
-- **Travel times:** [Department for Transport journey time statistics](https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts)
+- **Public transport times:** calculated from the
+  [Department for Transport Bus Open Data](https://data.bus-data.dft.gov.uk), the
+  [National Rail timetable by Planar Network](https://github.com/planarnetwork/gb-transit)
+  and [OpenStreetMap streets by Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html)
+- **Travel times 2019:** [Department for Transport journey time statistics](https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts)
 - **Crime:** [data.police.uk](https://data.police.uk/data/)
 - **Homicides:** [Metropolitan Police homicide dashboard data](https://data.london.gov.uk/dataset/2l1w8)
   and [Home Office police recorded crime open data](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables)

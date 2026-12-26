@@ -322,9 +322,8 @@ NULL
 #' * They are from before the Elizabeth line, which opened in 2022.
 #' * 120 means 120 minutes or more.
 #'
-#' For your own hospital, or for today's timetable, times can be calculated with the
-#' [r5r](https://ipeagit.github.io/r5r) package, without sending postcodes to an
-#' outside service.
+#' For newer times by public transport, and for any NHS hospital in London including
+#' specialist ones, use [add_travel_time()].
 #'
 #' @format A data frame with one row per LSOA. All times are in minutes.
 #' \describe{
@@ -348,3 +347,67 @@ NULL
 #' ggplot(london_travel_times, aes(area_code = lsoa11cd, value = hospital_public_transport)) +
 #'   geom_london(linewidth = 0)
 "london_travel_times"
+
+#' Travel times to every hospital in London
+#'
+#' Minutes by public transport from every LSOA of 2021 to every hospital in
+#' [london_hospitals], and to the GP practice in [london_gps] that is quickest to
+#' reach. [add_travel_time()] adds them to your data.
+#'
+#' @section How they were calculated:
+#' * For Tuesday 12 January 2027, as the median of all departures between 8 and 9
+#'   in the morning, with the [r5r](https://ipeagit.github.io/r5r) package.
+#' * Door to door: walking at 4.8 km per hour, waiting and changing are included.
+#'   Where walking all the way is quicker, that is the time.
+#' * With bus, Tube, DLR, tram, Overground, Elizabeth line and National Rail.
+#' * From the active postcode in the middle of each LSOA to the postcode of the
+#'   hospital or practice.
+#'
+#' @section Limits:
+#' * **They are for LSOAs, not postcodes.** In a test with 960 postcodes in 80 LSOAs,
+#'   95% were within 5 minutes of the time from the middle of their LSOA. A few
+#'   differed by about 20 minutes.
+#' * **They are estimates.** They were compared with the
+#'   [TfL journey planner](https://tfl.gov.uk/plan-a-journey/) for 59 random trips to
+#'   acute and specialist hospitals: they were typically 2 minutes shorter, and 92%
+#'   were within 10 minutes. The largest difference was 15 minutes.
+#' * They follow the timetable. Delays, crowding, lifts and finding the way inside a
+#'   station or hospital are not included, so real trips often take longer, and more
+#'   so for people who walk slowly.
+#' * Other times of day, and weekends, can be very different.
+#' * **Not updated automatically:** they only change with a new version of londonR.
+#'
+#' @section Your own places, days and times:
+#' londonR comes with a script that calculates times between any coordinates, on your
+#' own computer. It needs Java and about 450 MB of downloads. Copy it to your project
+#' and change the first part:
+#'
+#' `file.copy(system.file("scripts/travel_times.R", package = "londonR"), ".")`
+#'
+#' For all of Great Britain, see the
+#' [accessibility indicators of Verduzco Torres and McArthur (2024)](https://doi.org/10.1038/s41597-023-02890-w).
+#'
+#' @format Data frames with one row per trip:
+#' \describe{
+#'   \item{lsoa21cd}{LSOA code, see [london_areas].}
+#'   \item{code}{Code of the hospital or practice, as in [london_hospitals] and
+#'     [london_gps].}
+#'   \item{minutes}{Travel time. Trips of more than 3 hours are left out.}
+#' }
+#' @source Calculated from:
+#'   * [Department for Transport Bus Open Data](https://data.bus-data.dft.gov.uk),
+#'     which includes Tube, DLR and tram. Powered by TfL Open Data. Licence:
+#'     [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
+#'   * [National Rail timetable by Planar Network](https://github.com/planarnetwork/gb-transit),
+#'     from data of the Rail Delivery Group
+#'   * [OpenStreetMap streets by Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html),
+#'     (c) OpenStreetMap contributors, [Open Database Licence](https://www.openstreetmap.org/copyright)
+#' @examples
+#' # Typical time to each hospital, over all LSOAs
+#' typical <- aggregate(minutes ~ code, london_hospital_times, median)
+#' typical$name <- london_hospitals$name[match(typical$code, london_hospitals$code)]
+#' head(typical[order(typical$minutes), ])
+"london_hospital_times"
+
+#' @rdname london_hospital_times
+"london_gp_times"

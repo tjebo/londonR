@@ -44,9 +44,8 @@ look faster than driving.
 \item 120 means 120 minutes or more.
 }
 
-For your own hospital, or for today's timetable, times can be calculated with the
-\href{https://ipeagit.github.io/r5r}{r5r} package, without sending postcodes to an
-outside service.
+For newer times by public transport, and for any NHS hospital in London including
+specialist ones, use \code{\link[=add_travel_time]{add_travel_time()}}.
 }
 
 \examples{
