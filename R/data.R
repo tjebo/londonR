@@ -384,9 +384,21 @@ NULL
 #'
 #' `file.copy(system.file("scripts/travel_times.R", package = "londonR"), ".")`
 #'
-#' For all of Great Britain, see the
-#' [accessibility indicators of Verduzco Torres and McArthur (2024)](https://doi.org/10.1038/s41597-023-02890-w).
+#' @section Comparison with a published study:
+#' Verduzco Torres and McArthur (2024) calculated times between all LSOAs of Great
+#' Britain, also with r5r, for a Tuesday morning in November 2021. For the 771,393
+#' trips to London hospitals in both datasets, the median time was 69 minutes here and
+#' 71 in the study. The correlation was 0.94, and 85% of trips were within 10 minutes.
+#' For the acute hospital that is quickest to reach, 97% were.
 #'
+#' Differences are expected: the study is from before the Elizabeth line, and its trips
+#' end at the centre of the LSOA of the hospital, not at the hospital. Use the study
+#' for places outside London or other services, such as schools and supermarkets.
+#'
+#' @references
+#' Verduzco Torres JR, McArthur DP (2024). Public transport accessibility indicators to
+#' urban and regional services in Great Britain. *Scientific Data*, 11, 53.
+#' \doi{10.1038/s41597-023-02890-w}. Data: \doi{10.5281/zenodo.8037156}.
 #' @format Data frames with one row per trip:
 #' \describe{
 #'   \item{lsoa21cd}{LSOA code, see [london_areas].}
