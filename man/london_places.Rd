@@ -18,7 +18,7 @@ Columns:
 \item{lines}{Stations: Transport for London lines, separated by commas.}
 \item{trust}{Hospitals: NHS trust.}
 \item{type}{Hospitals: \code{"acute"}, \code{"specialist"}, \code{"community"}, \code{"mixed"},
-\code{"mental health"} or \code{"other inpatient"}.}
+\code{"mental_health"} or \code{"other_inpatient"}.}
 \item{stop}{Bus stops: letter or direction, such as \code{"Stop Q"} or \code{"->E"}.}
 \item{postcode}{Hospitals and practices: postcode.}
 \item{lad26cd, lsoa21cd}{Borough and LSOA code, see \link{london_areas}. Stations

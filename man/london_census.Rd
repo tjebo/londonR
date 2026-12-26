@@ -28,6 +28,7 @@ A data frame with one row per area and category: the area code, \code{name},
 \code{category}, \code{n}, \code{total} (all people or households in the area) and \code{percent}.
 }
 \description{
+Gets the data for one of the topics listed by \code{\link[=london_census_topics]{london_census_topics()}}.
 Downloads a table for all London LSOAs on first use, then reads it from
 \code{\link[=london_cache_dir]{london_cache_dir()}}.
 }

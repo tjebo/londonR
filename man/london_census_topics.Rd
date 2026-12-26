@@ -7,17 +7,20 @@
 london_census_topics()
 }
 \value{
-A data frame with the \code{topic}, the code that gets it (\code{get_with}), the
-census table and a description.
+A data frame with the \code{topic}, the census table and a description.
 }
 \description{
-Lists the topics you can get with \code{\link[=london_census]{london_census()}}. To get the data, give it the
-name in the column \code{topic}, such as \code{london_census("ethnicity")}. The data are
-downloaded on first use.
+This only lists the topics. \strong{To get the data, use \code{\link[=london_census]{london_census()}}} with a name
+from the column \code{topic}, such as \code{london_census("unpaid_care")}.
 }
 \examples{
 london_census_topics()
+
+# Get the data for one of them
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-london_census("ethnicity", area = "borough")
+london_census("unpaid_care", area = "borough")
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=london_census]{london_census()}} to get the data.
 }

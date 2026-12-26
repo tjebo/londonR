@@ -69,7 +69,7 @@ london_datasets <- function() {
     row("Index of Multiple Deprivation", i$year, i$code,
         sprintf("london_imd(year = %d)", as.integer(i$year)), i$url),
     row(paste("census:", census_tables$topic), 2021, "lsoa21cd",
-        census_call(census_tables$topic),
+        sprintf("london_census(\"%s\")", census_tables$topic),
         paste0("https://www.nomisweb.co.uk/datasets/c2021", tolower(census_tables$table))),
     row("stations", 2026, "lad26cd", "london_stations", "https://api.tfl.gov.uk"),
     row("NHS hospitals", 2026, "lsoa21cd", "london_hospitals", "https://digital.nhs.uk"),

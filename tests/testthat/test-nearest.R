@@ -33,6 +33,8 @@ test_that("the included area datasets are complete", {
   expect_equal(nrow(london_crime), length(lsoas) * nlevels(london_crime$category))
   expect_false(anyDuplicated(london_crime[c("lsoa21cd", "category")]) > 0)
   expect_equal(sum(london_crime$residents) / nlevels(london_crime$category), 8799728, tolerance = 1e-4)
+  expect_match(levels(london_crime$category), "^[a-z_]+$")
+  expect_match(london_hospitals$type, "^[a-z_]+$")
   expect_equal(nrow(london_homicides), 33 * length(2003:2025))
   expect_gt(sum(london_homicides$n[london_homicides$name == "City of London"]), 0)
 

@@ -10,8 +10,9 @@ Data frames with these columns:
 \describe{
 \item{lsoa21cd, lad26cd}{LSOA or borough code, see \link{london_areas}.}
 \item{name}{Borough.}
-\item{category}{Type of crime, such as \code{"burglary"}. The categories are those
-of data.police.uk and add up to all crimes.}
+\item{category}{Type of crime, such as \code{"burglary"} or \code{"bicycle_theft"}. The
+categories are those of data.police.uk and add up to all crimes.
+\code{levels(london_crime$category)} lists them.}
 \item{year}{Calendar year in which the homicide was recorded.}
 \item{n}{Number of crimes or homicide victims, 0 if there were none. For the City of London,
 homicide offences.}

@@ -64,7 +64,7 @@
 #'   \item{lines}{Stations: Transport for London lines, separated by commas.}
 #'   \item{trust}{Hospitals: NHS trust.}
 #'   \item{type}{Hospitals: `"acute"`, `"specialist"`, `"community"`, `"mixed"`,
-#'     `"mental health"` or `"other inpatient"`.}
+#'     `"mental_health"` or `"other_inpatient"`.}
 #'   \item{stop}{Bus stops: letter or direction, such as `"Stop Q"` or `"->E"`.}
 #'   \item{postcode}{Hospitals and practices: postcode.}
 #'   \item{lad26cd, lsoa21cd}{Borough and LSOA code, see [london_areas]. Stations
@@ -190,8 +190,9 @@ NULL
 #' \describe{
 #'   \item{lsoa21cd, lad26cd}{LSOA or borough code, see [london_areas].}
 #'   \item{name}{Borough.}
-#'   \item{category}{Type of crime, such as `"burglary"`. The categories are those
-#'     of data.police.uk and add up to all crimes.}
+#'   \item{category}{Type of crime, such as `"burglary"` or `"bicycle_theft"`. The
+#'     categories are those of data.police.uk and add up to all crimes.
+#'     `levels(london_crime$category)` lists them.}
 #'   \item{year}{Calendar year in which the homicide was recorded.}
 #'   \item{n}{Number of crimes or homicide victims, 0 if there were none. For the City of London,
 #'     homicide offences.}

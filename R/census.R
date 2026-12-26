@@ -3,10 +3,10 @@ nomis <- "https://www.nomisweb.co.uk/api/v01/dataset/"
 # Census 2021 tables of counts, with short names for the most used ones.
 # Nomis numbers datasets NM_<id>_1.
 census_tables <- data.frame(
-  topic = c("age", "sex", "ethnicity", "birth country", "religion", "english",
-            "health", "disability", "unpaid care", "household type", "tenure",
-            "housing type", "overcrowding", "cars", "work", "occupation",
-            "travel to work", "qualifications", "household deprivation"),
+  topic = c("age", "sex", "ethnicity", "birth_country", "religion", "english",
+            "health", "disability", "unpaid_care", "household_type", "tenure",
+            "housing_type", "overcrowding", "cars", "work", "occupation",
+            "travel_to_work", "qualifications", "household_deprivation"),
   table = c("TS007A", "TS008", "TS021", "TS004", "TS030", "TS029",
             "TS037", "TS038", "TS039", "TS003", "TS054",
             "TS044", "TS052", "TS045", "TS066", "TS063",
@@ -25,6 +25,7 @@ census_tables <- data.frame(
 
 #' Census 2021 for London
 #'
+#' Gets the data for one of the topics listed by [london_census_topics()].
 #' Downloads a table for all London LSOAs on first use, then reads it from
 #' [london_cache_dir()].
 #'
@@ -82,25 +83,19 @@ london_census <- function(topic, area = "lsoa", detail = FALSE, refresh = FALSE)
 
 #' Census topics
 #'
-#' Lists the topics you can get with [london_census()]. To get the data, give it the
-#' name in the column `topic`, such as `london_census("ethnicity")`. The data are
-#' downloaded on first use.
+#' This only lists the topics. **To get the data, use [london_census()]** with a name
+#' from the column `topic`, such as `london_census("unpaid_care")`.
 #'
-#' @return A data frame with the `topic`, the code that gets it (`get_with`), the
-#'   census table and a description.
+#' @return A data frame with the `topic`, the census table and a description.
+#' @seealso [london_census()] to get the data.
 #' @export
 #' @examples
 #' london_census_topics()
+#'
+#' # Get the data for one of them
 #' @examplesIf interactive()
-#' london_census("ethnicity", area = "borough")
-london_census_topics <- function() {
-  data.frame(
-    topic = census_tables$topic, get_with = census_call(census_tables$topic),
-    census_tables[c("table", "description")]
-  )
-}
-
-census_call <- function(topic) sprintf("london_census(\"%s\")", topic)
+#' london_census("unpaid_care", area = "borough")
+london_census_topics <- function() census_tables[c("topic", "table", "description")]
 
 census_table <- function(topic, call = rlang::caller_env()) {
   hit <- if (rlang::is_string(topic)) {

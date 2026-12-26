@@ -40,10 +40,10 @@ types <- c(
   "Specialist hospital (acute only)" = "specialist",
   "Mixed service hospital" = "mixed",
   "Community hospital (with inpatient beds)" = "community",
-  "Mental Health (including Specialist services)" = "mental health",
-  "Mental Health and Learning Disabilities" = "mental health",
+  "Mental Health (including Specialist services)" = "mental_health",
+  "Mental Health and Learning Disabilities" = "mental_health",
   "Learning Disabilities" = "learning disabilities",
-  "Other inpatient" = "other inpatient"
+  "Other inpatient" = "other_inpatient"
 )
 raw <- raw[raw[["Site Type"]] %in% names(types), ]
 london_hospitals <- place(data.frame(

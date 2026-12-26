@@ -31,7 +31,7 @@ message(sprintf(
   sum(raw$n), 100 * sum(raw$n[!raw$lsoa %in% lsoas]) / sum(raw$n)
 ))
 raw <- raw[raw$lsoa %in% lsoas, ]
-raw$category <- factor(tolower(raw$category))
+raw$category <- factor(gsub("[ -]", "_", tolower(raw$category)))
 counts <- tapply(raw$n, list(factor(raw$lsoa, lsoas), raw$category), sum, default = 0L)
 people <- residents("lsoa21cd")
 london_crime <- data.frame(
