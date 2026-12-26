@@ -176,6 +176,11 @@ Sources, also linked in the help page of each dataset:
   and [Home Office police recorded crime open data](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables)
 - **Weather:** [Met Office historic station data](https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data)
 
+## Citation
+
+`citation("londonR")` shows how to cite the package. Please also cite the sources of
+the data you use. They are linked above and in the help page of each dataset.
+
 ## For maintainers
 
 The postcode lookup is rebuilt with `data-raw/london_postcodes.R`, which is in the

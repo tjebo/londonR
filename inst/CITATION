@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual",
+  key = "londonR",
+  title = "londonR: Get and Map Data About London",
+  author = person("Tjebo", "Heeren"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/tjebo/londonR",
+  header = "To cite londonR in publications, please use:"
+)
