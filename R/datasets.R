@@ -67,7 +67,7 @@ london_datasets <- function() {
     row(paste(b$geography, "boundaries"), b$year, b$code,
         sprintf("london_boundaries(\"%s\", year = %d)", b$geography, as.integer(b$year)), b$url),
     row("Index of Multiple Deprivation", i$year, i$code,
-        sprintf("london_imd(year = %d)", as.integer(i$year)), i$url),
+        c("london_imd", "london_imd_2019", "london_imd_2015"), i$url),
     row(paste("census:", census_tables$topic), 2021, "lsoa21cd",
         sprintf("london_census(\"%s\")", census_tables$topic),
         paste0("https://www.nomisweb.co.uk/datasets/c2021", tolower(census_tables$table))),

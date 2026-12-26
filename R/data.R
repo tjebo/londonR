@@ -256,3 +256,54 @@ NULL
 #' year <- as.integer(format(summer$month, "%Y"))
 #' tail(tapply(summer$temp_max, year, mean))
 "london_weather"
+
+#' Index of Multiple Deprivation for London
+#'
+#' The Index of Multiple Deprivation (IMD) combines measures of income, employment,
+#' education, health, crime, housing and living environment for each Lower layer
+#' Super Output Area (LSOA), a small census area, see [london_areas].
+#'
+#' `london_imd` is the newest index, of 2025. `london_imd_2019` and
+#' `london_imd_2015` are the earlier ones. The 2025 index uses LSOAs of 2021, the
+#' others LSOAs of 2011, and the code column is named to match.
+#'
+#' Rank 1 and decile 1 are the most deprived. Ranks and deciles compare each
+#' area with all of England, not only London. The scores of the parts have different
+#' units, so compare parts by rank or decile. Scores and ranks of different years
+#' cannot be compared directly.
+#'
+#' @format Data frames with one row per LSOA:
+#' \describe{
+#'   \item{lsoa21cd, lsoa11cd}{LSOA code: `lsoa21cd` in `london_imd`, `lsoa11cd`
+#'     in the earlier ones.}
+#'   \item{imd_score, imd_rank, imd_decile}{The overall index.}
+#'   \item{income_score, income_rank, income_decile}{Income deprivation.}
+#'   \item{employment_score, employment_rank, employment_decile}{Employment deprivation.}
+#'   \item{education_score, education_rank, education_decile}{Education, skills and training.}
+#'   \item{health_score, health_rank, health_decile}{Health deprivation and disability.}
+#'   \item{crime_score, crime_rank, crime_decile}{Crime.}
+#'   \item{housing_score, housing_rank, housing_decile}{Barriers to housing and services.}
+#'   \item{environment_score, environment_rank, environment_decile}{Living environment.}
+#'   \item{child_income_score, child_income_rank, child_income_decile}{Children in income-deprived families (IDACI).}
+#'   \item{older_income_score, older_income_rank, older_income_decile}{Income deprivation among older people (IDAOPI).}
+#' }
+#' @source Ministry of Housing, Communities and Local Government, English indices
+#'   of deprivation [2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025),
+#'   [2019](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019) and
+#'   [2015](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015),
+#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#' @examples
+#' # Add the deprivation decile to patients
+#' d <- add_geography(head(example_patients), postcode, to = "lsoa")
+#' merge(d, london_imd[c("lsoa21cd", "imd_decile")], all.x = TRUE)
+#' @examplesIf interactive()
+#' library(ggplot2)
+#' ggplot(london_imd, aes(area_code = lsoa21cd, value = health_decile)) +
+#'   geom_london(linewidth = 0)
+"london_imd"
+
+#' @rdname london_imd
+"london_imd_2019"
+
+#' @rdname london_imd
+"london_imd_2015"

@@ -122,7 +122,7 @@ ggplot(example_patients, aes(postcode = postcode, value = pcr)) +
   theme_void()
 
 # Data that already has one row per area
-ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
+ggplot(london_imd, aes(area_code = lsoa21cd, value = imd_decile)) +
   geom_london(linewidth = 0)
 \dontshow{\}) # examplesIf}
 }

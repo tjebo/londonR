@@ -47,7 +47,7 @@ Map London
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-london_imd(2025) |>
+london_imd |>
   join_boundaries(london_boundaries("lsoa")) |>
   plot_london(imd_decile, basemap = "osm", linewidth = 0)
 \dontshow{\}) # examplesIf}

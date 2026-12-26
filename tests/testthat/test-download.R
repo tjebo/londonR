@@ -14,7 +14,6 @@ test_that("the cache is reused, refreshed and cleared safely", {
 
 test_that("unknown years are refused", {
   expect_error(london_boundaries("lsoa", 1999), "Available")
-  expect_error(london_imd(2020), "Available")
 })
 
 test_that("every source downloads and matches the postcode lookup", {
@@ -47,14 +46,15 @@ test_that("census topics download and add up", {
 })
 
 test_that("deprivation data is included for every year", {
-  for (y in imd_sources()$year) {
-    d <- london_imd(y, domains = TRUE)
-    expect_equal(nrow(d), imd_sources()$n[imd_sources()$year == y])
-    expect_equal(ncol(d), 31)
-    expect_equal(london_imd(y), d[1:4])
+  all <- list("2025" = london_imd, "2019" = london_imd_2019, "2015" = london_imd_2015)
+  src <- imd_sources()
+  for (i in seq_len(nrow(src))) {
+    d <- all[[as.character(src$year[i])]]
+    expect_equal(names(d)[1], src$code[i])
+    expect_equal(dim(d), c(src$n[i], 31))
     expect_false(anyNA(d))
     expect_setequal(d$imd_decile, 1:10)
-    codes <- setdiff(london_postcodes[[names(d)[1]]], "E01024452")
+    codes <- setdiff(london_postcodes[[src$code[i]]], "E01024452")
     expect_equal(setdiff(codes, d[[1]]), character())
   }
 })

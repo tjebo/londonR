@@ -71,11 +71,12 @@ See `?london_areas` for details.
 ## Deprivation
 
 ```r
-ggplot(london_imd(2025), aes(area_code = lsoa21cd, value = imd_decile)) +
+ggplot(london_imd, aes(area_code = lsoa21cd, value = imd_decile)) +
   geom_london(linewidth = 0)
 ```
 
-Add `domains = TRUE` for income, health, crime and the other parts of the index.
+`london_imd` is the index of 2025. `london_imd_2019` and `london_imd_2015` are the
+earlier ones. All include income, health, crime and the other parts of the index.
 
 IMD 2025 uses 2021 LSOAs; 2019 and 2015 use 2011 LSOAs. Code columns carry the
 year (`lsoa21cd`, `lsoa11cd`), and joining different years is an error.
@@ -107,7 +108,8 @@ londonR. Each has a help page with its columns, source and limits, such as
 |---|---|---|
 | `london_hospitals`, `london_gps` | NHS hospitals, GP practices | points |
 | `london_stations`, `london_bus_stops` | Tube, rail, tram and bus | points |
-| `london_imd()` | Deprivation in 2015, 2019 and 2025 | LSOA |
+| `london_imd` | Deprivation in 2025 | LSOA 2021 |
+| `london_imd_2019`, `london_imd_2015` | Deprivation in 2019 and 2015 | LSOA 2011 |
 | `london_air_quality` | NO2, PM2.5 and PM10 in 2022 | LSOA 2021 |
 | `london_transport_access` | TfL accessibility index (PTAL) in 2015 | LSOA 2011 |
 | `london_crime` | 12 months to October 2026, by category | LSOA 2021 |
