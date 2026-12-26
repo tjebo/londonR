@@ -87,8 +87,8 @@ For other uses, `add_geography()` adds area codes to your data and
 ## Census, and rates per resident
 
 ```r
-london_census_topics()                      # age, ethnicity, health, tenure, ...
-london_census("ethnicity", area = "borough")
+london_census_topics()                       # lists topics: age, ethnicity, health, ...
+london_census("ethnicity", area = "borough") # gets the data for one of them
 
 # Cases per 1,000 residents aged 65 and over
 over_65 <- subset(example_patients, age >= 65)

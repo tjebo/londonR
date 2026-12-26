@@ -64,3 +64,12 @@ test_that("the included places are in London", {
   expect_equal(london_stations$modes[london_stations$name == "Oxford Circus"], "tube")
   expect_true(any(grepl("St Thomas", london_hospitals$name)))
 })
+
+test_that("every listed topic comes with code that asks for it", {
+  topics <- london_census_topics()
+  for (i in seq_len(nrow(topics))) {
+    call <- str2lang(topics$get_with[i])
+    expect_identical(call[[1]], quote(london_census))
+    expect_equal(census_table(call[[2]])$table, topics$table[i])
+  }
+})

@@ -14,6 +14,10 @@
 #' @section Attribution: Maps must state "Contains National Statistics data
 #'   (c) Crown copyright and database right" and "Contains Ordnance Survey data
 #'   (c) Crown copyright and database right". [plot_london()] adds this.
+#' @source Boroughs and wards of 2026: Office for National Statistics,
+#'   [Open Geography Portal](https://geoportal.statistics.gov.uk). All others:
+#'   [London Datastore](https://data.london.gov.uk/dataset/20od9).
+#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #' @export
 #' @examplesIf interactive()
 #' london_boundaries("borough")

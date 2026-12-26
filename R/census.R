@@ -41,10 +41,16 @@ census_tables <- data.frame(
 #' @inheritParams london_boundaries
 #' @return A data frame with one row per area and category: the area code, `name`,
 #'   `category`, `n`, `total` (all people or households in the area) and `percent`.
-#' @source Office for National Statistics, Census 2021, from Nomis
-#'   (<https://www.nomisweb.co.uk>), Open Government Licence v3.0.
+#' @source Office for National Statistics,
+#'   [Census 2021](https://www.nomisweb.co.uk/sources/census_2021), from Nomis,
+#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+#'   `london_datasets()` links to the page of each table.
 #' @export
 #' @examplesIf interactive()
+#' # Choose a topic, then get its data
+#' london_census_topics()
+#' london_census("ethnicity", area = "borough")
+#'
 #' library(ggplot2)
 #' health <- london_census("health", area = "msoa")
 #' ggplot(health, aes(area_code = msoa21cd, value = percent)) +
@@ -76,12 +82,25 @@ london_census <- function(topic, area = "lsoa", detail = FALSE, refresh = FALSE)
 
 #' Census topics
 #'
-#' @return A data frame with the `topic` to use in [london_census()], the census
-#'   table and a description.
+#' Lists the topics you can get with [london_census()]. To get the data, give it the
+#' name in the column `topic`, such as `london_census("ethnicity")`. The data are
+#' downloaded on first use.
+#'
+#' @return A data frame with the `topic`, the code that gets it (`get_with`), the
+#'   census table and a description.
 #' @export
 #' @examples
 #' london_census_topics()
-london_census_topics <- function() census_tables[c("topic", "table", "description")]
+#' @examplesIf interactive()
+#' london_census("ethnicity", area = "borough")
+london_census_topics <- function() {
+  data.frame(
+    topic = census_tables$topic, get_with = census_call(census_tables$topic),
+    census_tables[c("table", "description")]
+  )
+}
+
+census_call <- function(topic) sprintf("london_census(\"%s\")", topic)
 
 census_table <- function(topic, call = rlang::caller_env()) {
   hit <- if (rlang::is_string(topic)) {

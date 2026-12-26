@@ -172,5 +172,6 @@ If the outcome is not `TRUE`/`FALSE`, say which value to count, such as
 - `london_datasets()` lists all data and how to get it. Every dataset has a help
   page with its columns, source and limits, such as `?london_hospitals`.
 - `london_census_topics()` lists census topics, such as age, ethnicity and health.
+  Get the data for a topic with `london_census("ethnicity", area = "borough")`.
 - `?london_crime`, `?london_transport_access` and `?london_weather` describe other
   included data and their limits.

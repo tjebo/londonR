@@ -25,9 +25,16 @@ An object of class \code{data.frame} with 69916 rows and 4 columns.
 An object of class \code{data.frame} with 759 rows and 5 columns.
 }
 \source{
-Crime: data.police.uk. Homicides: Metropolitan Police, homicide
-dashboard data, London Datastore; City of London: Home Office, police recorded
-crime open data. Open Government Licence v3.0.
+\itemize{
+\item Crime: \href{https://data.police.uk/data/}{data.police.uk}.
+\item Homicides: Metropolitan Police,
+\href{https://data.london.gov.uk/dataset/2l1w8}{homicide dashboard data},
+London Datastore.
+\item Homicides in the City of London: Home Office,
+\href{https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables}{police recorded crime open data}.
+}
+
+\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_crime

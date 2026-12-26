@@ -20,8 +20,11 @@
 #'   `older_income` (income deprivation among older people, IDAOPI), such as
 #'   `health_decile`. Domain scores have different units, so compare domains by
 #'   rank or decile.
-#' @source Ministry of Housing, Communities and Local Government, English
-#'   indices of deprivation, Open Government Licence v3.0.
+#' @source Ministry of Housing, Communities and Local Government, English indices
+#'   of deprivation [2025](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025),
+#'   [2019](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019) and
+#'   [2015](https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015),
+#'   [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 #' @export
 #' @examplesIf interactive()
 #' london_imd(2025)

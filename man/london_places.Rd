@@ -35,12 +35,22 @@ An object of class \code{sf} (inherits from \code{data.frame}) with 1142 rows an
 An object of class \code{sf} (inherits from \code{data.frame}) with 20025 rows and 5 columns.
 }
 \source{
-Stations and bus stops: Powered by TfL Open Data, and the National Public Transport
-Access Nodes (NaPTAN) of the Department for Transport. Hospitals: NHS England,
-Estates Returns Information Collection 2025/26. Practices: NHS England,
-Organisation Data Service. Contains public sector information licensed under
-the Open Government Licence v3.0. Contains OS data (c) Crown copyright and
-database rights.
+\itemize{
+\item Stations: Powered by
+\href{https://tfl.gov.uk/info-for/open-data-users/}{TfL Open Data}, and the
+\href{https://naptan.dft.gov.uk}{National Public Transport Access Nodes} (NaPTAN)
+of the Department for Transport.
+\item Bus stops: \href{https://naptan.dft.gov.uk}{NaPTAN}.
+\item Hospitals: NHS England,
+\href{https://digital.nhs.uk/data-and-information/publications/statistical/estates-returns-information-collection}{Estates Returns Information Collection}
+2025/26.
+\item GP practices: NHS England,
+\href{https://www.odsdatasearchandexport.nhs.uk}{Organisation Data Service}.
+}
+
+Contains public sector information licensed under the
+\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+Contains OS data (c) Crown copyright and database rights.
 }
 \usage{
 london_stations

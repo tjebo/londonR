@@ -4,8 +4,11 @@
 \alias{london_imd}
 \title{Index of Multiple Deprivation for London}
 \source{
-Ministry of Housing, Communities and Local Government, English
-indices of deprivation, Open Government Licence v3.0.
+Ministry of Housing, Communities and Local Government, English indices
+of deprivation \href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025}{2025},
+\href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2019}{2019} and
+\href{https://www.gov.uk/government/statistics/english-indices-of-deprivation-2015}{2015},
+\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
 }
 \usage{
 london_imd(year = 2025, domains = FALSE)

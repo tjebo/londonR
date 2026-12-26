@@ -4,8 +4,10 @@
 \alias{london_census}
 \title{Census 2021 for London}
 \source{
-Office for National Statistics, Census 2021, from Nomis
-(\url{https://www.nomisweb.co.uk}), Open Government Licence v3.0.
+Office for National Statistics,
+\href{https://www.nomisweb.co.uk/sources/census_2021}{Census 2021}, from Nomis,
+\href{https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/}{Open Government Licence v3.0}.
+\code{london_datasets()} links to the page of each table.
 }
 \usage{
 london_census(topic, area = "lsoa", detail = FALSE, refresh = FALSE)
@@ -36,6 +38,10 @@ differ a little from published totals.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# Choose a topic, then get its data
+london_census_topics()
+london_census("ethnicity", area = "borough")
+
 library(ggplot2)
 health <- london_census("health", area = "msoa")
 ggplot(health, aes(area_code = msoa21cd, value = percent)) +

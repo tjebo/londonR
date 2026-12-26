@@ -69,7 +69,8 @@ london_datasets <- function() {
     row("Index of Multiple Deprivation", i$year, i$code,
         sprintf("london_imd(year = %d)", as.integer(i$year)), i$url),
     row(paste("census:", census_tables$topic), 2021, "lsoa21cd",
-        sprintf("london_census(\"%s\")", census_tables$topic), "https://www.nomisweb.co.uk"),
+        census_call(census_tables$topic),
+        paste0("https://www.nomisweb.co.uk/datasets/c2021", tolower(census_tables$table))),
     row("stations", 2026, "lad26cd", "london_stations", "https://api.tfl.gov.uk"),
     row("NHS hospitals", 2026, "lsoa21cd", "london_hospitals", "https://digital.nhs.uk"),
     row("GP practices", 2026, "lsoa21cd", "london_gps", "https://www.odsdatasearchandexport.nhs.uk"),
@@ -78,6 +79,6 @@ london_datasets <- function() {
     row("public transport access", 2015, "lsoa11cd", "london_transport_access", "https://data.london.gov.uk/dataset/24rz6"),
     row("crime", 2026, "lsoa21cd", "london_crime", "https://data.police.uk"),
     row("homicides", 2025, "lad26cd", "london_homicides", "https://data.london.gov.uk/dataset/2l1w8"),
-    row("weather", 2026, NA, "london_weather", "https://www.metoffice.gov.uk")
+    row("weather", 2026, NA, "london_weather", "https://www.metoffice.gov.uk/research/climate/maps-and-data/historic-station-data")
   )
 }
