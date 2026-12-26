@@ -263,9 +263,9 @@ NULL
 #' education, health, crime, housing and living environment for each Lower layer
 #' Super Output Area (LSOA), a small census area, see [london_areas].
 #'
-#' `london_imd` is the newest index, of 2025. `london_imd_2019` and
-#' `london_imd_2015` are the earlier ones. The 2025 index uses LSOAs of 2021, the
-#' others LSOAs of 2011, and the code column is named to match.
+#' There is one dataset for each index: 2025 (the newest), 2019 and 2015. The 2025
+#' index uses LSOAs of 2021, the others LSOAs of 2011, and the code column is named
+#' to match.
 #'
 #' Rank 1 and decile 1 are the most deprived. Ranks and deciles compare each
 #' area with all of England, not only London. The scores of the parts have different
@@ -274,7 +274,7 @@ NULL
 #'
 #' @format Data frames with one row per LSOA:
 #' \describe{
-#'   \item{lsoa21cd, lsoa11cd}{LSOA code: `lsoa21cd` in `london_imd`, `lsoa11cd`
+#'   \item{lsoa21cd, lsoa11cd}{LSOA code: `lsoa21cd` in `london_imd_2025`, `lsoa11cd`
 #'     in the earlier ones.}
 #'   \item{imd_score, imd_rank, imd_decile}{The overall index.}
 #'   \item{income_score, income_rank, income_decile}{Income deprivation.}
@@ -295,12 +295,16 @@ NULL
 #' @examples
 #' # Add the deprivation decile to patients
 #' d <- add_geography(head(example_patients), postcode, to = "lsoa")
-#' merge(d, london_imd[c("lsoa21cd", "imd_decile")], all.x = TRUE)
+#' merge(d, london_imd_2025[c("lsoa21cd", "imd_decile")], all.x = TRUE)
 #' @examplesIf interactive()
 #' library(ggplot2)
-#' ggplot(london_imd, aes(area_code = lsoa21cd, value = health_decile)) +
+#' ggplot(london_imd_2025, aes(area_code = lsoa21cd, value = health_decile)) +
 #'   geom_london(linewidth = 0)
-"london_imd"
+#' @name london_imd
+NULL
+
+#' @rdname london_imd
+"london_imd_2025"
 
 #' @rdname london_imd
 "london_imd_2019"

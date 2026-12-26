@@ -49,7 +49,7 @@
 #'   theme_void()
 #'
 #' # Data that already has one row per area
-#' ggplot(london_imd, aes(area_code = lsoa21cd, value = imd_decile)) +
+#' ggplot(london_imd_2025, aes(area_code = lsoa21cd, value = imd_decile)) +
 #'   geom_london(linewidth = 0)
 geom_london <- function(mapping = NULL, data = NULL, area = NULL, stat = NULL,
                         event = NULL, min_n = 10, year = NULL,

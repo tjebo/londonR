@@ -14,7 +14,7 @@
 #' @return A ggplot object.
 #' @export
 #' @examplesIf interactive()
-#' london_imd |>
+#' london_imd_2025 |>
 #'   join_boundaries(london_boundaries("lsoa")) |>
 #'   plot_london(imd_decile, basemap = "osm", linewidth = 0)
 plot_london <- function(x, fill, basemap = c("none", "osm"), title = NULL,

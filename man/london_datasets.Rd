@@ -12,7 +12,7 @@ code column, licence and source.
 }
 \description{
 Every dataset has a help page with its columns, source and limits. Open it with
-the name in \code{get_with}, such as \code{?london_gps} or \code{?london_imd}.
+the name in \code{get_with}, such as \code{?london_gps} or \code{?london_imd_2025}.
 }
 \examples{
 london_datasets()[, c("dataset", "year", "get_with")]

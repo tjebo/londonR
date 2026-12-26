@@ -46,7 +46,7 @@ test_that("census topics download and add up", {
 })
 
 test_that("deprivation data is included for every year", {
-  all <- list("2025" = london_imd, "2019" = london_imd_2019, "2015" = london_imd_2015)
+  all <- list("2025" = london_imd_2025, "2019" = london_imd_2019, "2015" = london_imd_2015)
   src <- imd_sources()
   for (i in seq_len(nrow(src))) {
     d <- all[[as.character(src$year[i])]]

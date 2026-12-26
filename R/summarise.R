@@ -212,7 +212,7 @@ new_london_summary <- function(x, column, min_n) {
 #' @return `boundaries` with the columns of `data` added.
 #' @export
 #' @examplesIf interactive()
-#' join_boundaries(london_imd, london_boundaries("lsoa"))
+#' join_boundaries(london_imd_2025, london_boundaries("lsoa"))
 join_boundaries <- function(data, boundaries, by = NULL) {
   check_data_frame(data)
   if (!inherits(boundaries, "sf")) {

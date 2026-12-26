@@ -1,4 +1,4 @@
-# Rebuilds london_imd, london_imd_2019 and london_imd_2015.
+# Rebuilds london_imd_2025, london_imd_2019 and london_imd_2015.
 # Run from the package root after changing imd_sources():
 # Rscript data-raw/imd.R
 devtools::load_all(quiet = TRUE)
@@ -47,9 +47,9 @@ imd_data <- lapply(seq_len(nrow(src)), function(i) {
 names(imd_data) <- src$year
 stopifnot(!anyNA(unlist(lapply(imd_data, function(x) x[-1]))))
 
-london_imd <- imd_data[["2025"]]
+london_imd_2025 <- imd_data[["2025"]]
 london_imd_2019 <- imd_data[["2019"]]
 london_imd_2015 <- imd_data[["2015"]]
-for (d in c("london_imd", "london_imd_2019", "london_imd_2015")) {
+for (d in c("london_imd_2025", "london_imd_2019", "london_imd_2015")) {
   save(list = d, file = file.path("data", paste0(d, ".rda")), compress = "xz", version = 3)
 }

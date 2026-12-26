@@ -49,7 +49,7 @@ imd_sources <- function() {
 #' Datasets londonR knows about
 #'
 #' Every dataset has a help page with its columns, source and limits. Open it with
-#' the name in `get_with`, such as `?london_gps` or `?london_imd`.
+#' the name in `get_with`, such as `?london_gps` or `?london_imd_2025`.
 #'
 #' @return A data frame with the function that returns each dataset, its year,
 #'   code column, licence and source.
@@ -67,7 +67,7 @@ london_datasets <- function() {
     row(paste(b$geography, "boundaries"), b$year, b$code,
         sprintf("london_boundaries(\"%s\", year = %d)", b$geography, as.integer(b$year)), b$url),
     row("Index of Multiple Deprivation", i$year, i$code,
-        c("london_imd", "london_imd_2019", "london_imd_2015"), i$url),
+        c("london_imd_2025", "london_imd_2019", "london_imd_2015"), i$url),
     row(paste("census:", census_tables$topic), 2021, "lsoa21cd",
         sprintf("london_census(\"%s\")", census_tables$topic),
         paste0("https://www.nomisweb.co.uk/datasets/c2021", tolower(census_tables$table))),

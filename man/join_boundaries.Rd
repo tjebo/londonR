@@ -23,6 +23,6 @@ boundary, which usually means the two are from different years.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-join_boundaries(london_imd, london_boundaries("lsoa"))
+join_boundaries(london_imd_2025, london_boundaries("lsoa"))
 \dontshow{\}) # examplesIf}
 }

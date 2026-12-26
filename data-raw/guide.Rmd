@@ -80,7 +80,7 @@ Add the LSOA of each patient, then join the index:
 ```{r}
 patients <- example_patients |>
   add_geography(postcode, to = c("borough", "lsoa")) |>
-  merge(london_imd[c("lsoa21cd", "imd_decile")], by = "lsoa21cd", all.x = TRUE)
+  merge(london_imd_2025[c("lsoa21cd", "imd_decile")], by = "lsoa21cd", all.x = TRUE)
 
 patients$deprivation <- cut(
   patients$imd_decile, c(0, 2, 4, 6, 8, 10),
@@ -89,14 +89,13 @@ patients$deprivation <- cut(
 aggregate(cbind(patients = 1, pcr) ~ deprivation, patients, sum)
 ```
 
-`london_imd` is the index of 2025, which uses LSOAs of 2021. For `london_imd_2019` or
-`london_imd_2015`, use `add_geography(postcode, to = "lsoa", year = 2011)` and join by
-`lsoa11cd`. The data also have the parts of the index, such as `health_decile`.
+`london_imd_2025` uses LSOAs of 2021. For `london_imd_2019` or `london_imd_2015`, use
+`add_geography(postcode, to = "lsoa", year = 2011)` and join by `lsoa11cd`. The data also have the parts of the index, such as `health_decile`.
 
 To see deprivation itself on a map:
 
 ```{r deprivation, fig.cap = "Map of deprivation deciles for London LSOAs"}
-ggplot(london_imd, aes(area_code = lsoa21cd, value = imd_decile)) +
+ggplot(london_imd_2025, aes(area_code = lsoa21cd, value = imd_decile)) +
   geom_london(linewidth = 0) +
   scale_fill_viridis_c("IMD decile\n(1 = most\ndeprived)", option = "magma") +
   labs(caption = london_credit()) +
