@@ -6,7 +6,7 @@
 \alias{londonR-package}
 \title{londonR: London Data: Get It, Link It, Map It}
 \description{
-Assigns London postcodes to boroughs, wards and census areas without sending them to an outside service, includes the English Indices of Multiple Deprivation, downloads and caches official boundaries, and draws the results as maps, optionally on top of OpenStreetMap.
+Links London postcodes to boroughs, wards and census areas offline, so that postcodes never leave your computer. Includes data on deprivation, hospitals, general practices, travel times by public transport, air quality, crime, transport and weather. Downloads Census 2021 data and official boundaries, and draws the results as maps, optionally on top of 'OpenStreetMap'.
 }
 \author{
 \strong{Maintainer}: Tjebo Heeren \email{tjebo@gmx.de}
