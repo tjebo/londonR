@@ -19,7 +19,7 @@
 - **Official boundaries** of boroughs, wards and census areas.
 - **OpenStreetMap** as a background for your maps.
 
-**Then link and map it:** add any of this to your own data by postcode, summarise it by
+**Then link and map it:** add area data to your own data by postcode, summarise it by
 area, and draw it with ggplot2.
 
 ```r
