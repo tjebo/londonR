@@ -2,16 +2,24 @@
 % Please edit documentation in R/nearest.R
 \name{add_nearest}
 \alias{add_nearest}
-\title{Distance to the nearest hospital, station or other place}
+\title{Nearest hospital, GP, station or other place, by distance or travel time}
 \usage{
-add_nearest(data, to, prefix = "nearest", postcode = NULL)
+add_nearest(
+  data,
+  to,
+  by = c("distance", "time"),
+  prefix = "nearest",
+  postcode = NULL
+)
 }
 \arguments{
 \item{data}{A data frame with full postcodes.}
 
 \item{to}{Places as an sf object with points and a \code{name} column, such as
-\link{london_hospitals}, \link{london_gps}, \link{london_stations} or \link{london_bus_stops}.
-Filter it first to choose a type, such as acute hospitals.}
+\link{london_hospitals}, \link{london_gps}, \link{london_stations} or \link{london_bus_stops}.}
+
+\item{by}{\code{"distance"} for a straight line, or \code{"time"} for public transport, which
+currently works only for hospitals and GPs.}
 
 \item{prefix}{Name for the new columns.}
 
@@ -19,22 +27,51 @@ Filter it first to choose a type, such as acute hospitals.}
 one column is called \code{postcode}, \code{post_code}, \code{Postcode}, \code{pcd} or similar.}
 }
 \value{
-\code{data} with two new columns: \verb{<prefix>}, the name of the nearest place,
-and \verb{<prefix>_m}, the distance in metres. \code{NA} for postcodes that are not in
-London, with a warning.
+\code{data} with two new columns: \verb{<prefix>}, the name of the nearest place, and
+\verb{<prefix>_m}, the distance in metres, or \verb{<prefix>_min}, the travel time in minutes.
+\code{NA} for postcodes that are not in London, with a warning.
 }
 \description{
-Finds the nearest place for every postcode, on your own computer. Distances are
-straight lines from the centre of the postcode, not walking or travel routes.
+Finds the nearest place for every postcode, on your own computer: in a straight
+line, or the one that is quickest to reach by public transport.
 }
 \details{
-Only places in \code{to} are considered. The datasets in this package end at the
+Only places in \code{to} are considered, so filter it first to choose a type, such as
+acute hospitals, or a single hospital. The datasets in this package end at the
 London border, so near the border a place outside London may be closer.
-
-For minutes by public transport, use \code{\link[=add_travel_time]{add_travel_time()}}.
 }
+\section{Distance}{
+
+\code{by = "distance"} works for any place. Distances are straight lines from the centre
+of the postcode, not walking or travel routes.
+}
+
+\section{Travel time by public transport}{
+
+\code{by = "time"} currently works only for \link{london_hospitals}, or some rows of it, and
+for all of \link{london_gps}. The times are estimates for a weekday morning, calculated in
+advance and included in the package. They start at one central postcode of each LSOA,
+a small area of about 1,500 people, so all postcodes in an LSOA get the same time.
+That is within 5 minutes for most postcodes. See \link{london_hospital_times} for details
+and limits.
+
+For \strong{other places, days or times}, such as stations, single GP practices or your
+own clinics, londonR comes with a script that calculates them on your computer. Copy
+it to your project with
+
+\code{file.copy(system.file("scripts/travel_times.R", package = "londonR"), ".")}
+}
+
 \examples{
+patients <- head(example_patients)
+
 acute <- subset(london_hospitals, type == "acute")
-d <- add_nearest(head(example_patients), acute, prefix = "hospital")
+d <- add_nearest(patients, acute, prefix = "hospital")
 add_nearest(d, london_stations, prefix = "station")
+
+# The nearest place is not always the quickest to reach. For BR2 7BU, it is one
+# Moorfields site by distance and another by public transport.
+moorfields <- subset(london_hospitals, grepl("Moorfields", name))
+add_nearest(patients, moorfields, prefix = "moorfields")
+add_nearest(patients, moorfields, by = "time", prefix = "moorfields")
 }

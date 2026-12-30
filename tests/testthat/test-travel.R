@@ -23,7 +23,7 @@ test_that("travel times are complete and plausible", {
 test_that("the quickest place is added to each postcode", {
   d <- example_patients[1:100, ]
   acute <- subset(london_hospitals, type == "acute")
-  out <- add_travel_time(d, acute, prefix = "hospital")
+  out <- add_nearest(d, acute, by = "time", prefix = "hospital")
   expect_named(out, c(names(d), "hospital", "hospital_min"))
   lsoa <- london_postcodes$lsoa21cd[match(d$postcode, london_postcodes$postcode)]
   for (i in 1:10) {
@@ -33,17 +33,28 @@ test_that("the quickest place is added to each postcode", {
     expect_true(out$hospital[i] %in% acute$name[acute$code %in% x$code[x$minutes == min(x$minutes)]])
   }
   # One place is never quicker than the quickest of several.
-  one <- add_travel_time(d, acute[1, ], prefix = "one")
+  one <- add_nearest(d, acute[1, ], by = "time", prefix = "one")
   expect_equal(unique(one$one), acute$name[1])
   expect_true(all(one$one_min >= out$hospital_min))
-  expect_false(anyNA(add_travel_time(d, london_gps)))
+  expect_false(anyNA(add_nearest(d, london_gps, by = "time")))
 })
 
 test_that("bad postcodes give NA and other places are refused", {
   d <- data.frame(pcd = c("SW1A 1AA", "M1 1AE", "SW1A 1AA"))
-  expect_warning(out <- add_travel_time(d, london_hospitals), "1 of 3 rows")
-  expect_equal(is.na(out$quickest_min), c(FALSE, TRUE, FALSE))
-  expect_error(add_travel_time(d, london_gps[1:5, ]), "only included for")
-  expect_error(add_travel_time(d, london_stations), "only included for")
-  expect_error(suppressWarnings(add_travel_time(out, london_hospitals)), "already has")
+  expect_warning(out <- add_nearest(d, london_hospitals, by = "time"), "1 of 3 rows")
+  expect_equal(is.na(out$nearest_min), c(FALSE, TRUE, FALSE))
+  expect_error(add_nearest(d, london_gps[1:5, ], by = "time"), "currently works only")
+  expect_error(add_nearest(d, london_stations, by = "time"), "currently works only")
+  expect_error(suppressWarnings(add_nearest(out, london_hospitals, by = "time")), "already has")
+  expect_error(add_nearest(d, london_hospitals, by = "train"), "must be one of")
+})
+
+test_that("distance and time can choose different places and be added together", {
+  d <- data.frame(postcode = "BR2 7BU")
+  moorfields <- subset(london_hospitals, grepl("Moorfields", name))
+  out <- add_nearest(d, moorfields, prefix = "near")
+  out <- add_nearest(out, moorfields, by = "time", prefix = "quick")
+  expect_named(out, c("postcode", "near", "near_m", "quick", "quick_min"))
+  expect_match(out$near, "St George")
+  expect_match(out$quick, "City Road")
 })

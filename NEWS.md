@@ -2,6 +2,8 @@
 
 First version for CRAN.
 
+* `add_nearest(by = "time")` finds the hospital or GP that is quickest to reach by
+  public transport. It replaces `add_travel_time()`.
 * `citation("londonR")` includes the DOI.
 * Updated a link that had moved, and small additions to the documentation.
 

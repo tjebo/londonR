@@ -135,28 +135,32 @@ londonR. Each has a help page with its columns, source and limits, such as
 ggplot() + basemap_london() + geom_sf(data = london_hospitals, aes(colour = type))
 ```
 
-Distance in metres, as a straight line, from each postcode to the nearest place:
+The nearest place to each postcode, with the distance in metres as a straight line:
 
 ```r
 acute <- subset(london_hospitals, type == "acute")
 add_nearest(example_patients, acute, prefix = "hospital")
 ```
 
-Minutes by public transport, to the quickest hospital or to one you choose:
+Or the one that is quickest to reach by public transport, with the minutes. This
+currently works only for hospitals and GPs:
 
 ```r
-add_travel_time(example_patients, acute, prefix = "hospital")
+add_nearest(example_patients, acute, by = "time", prefix = "hospital")
 
-moorfields <- subset(london_hospitals, grepl("Moorfields.*City Road", name))
-add_travel_time(example_patients, moorfields, prefix = "moorfields")
+# Only certain hospitals
+moorfields <- subset(london_hospitals, grepl("Moorfields", name))
+add_nearest(example_patients, moorfields, by = "time", prefix = "moorfields")
 ```
 
 The times are estimates for each LSOA, calculated in advance with
 [r5r](https://CRAN.R-project.org/package=r5r) for a Tuesday morning in January 2027.
 They agree well with the TfL journey planner and with a
 [published study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10776568/) by Verduzco Torres and
-McArthur (2024). `?london_hospital_times` explains their limits, and how to calculate
-times to your own places with a script that comes with the package.
+McArthur (2024). `?london_hospital_times` explains their limits.
+
+For other places, days or times, a script that comes with the package calculates the
+times on your own computer, see `?add_nearest`.
 
 ## Data licences
 

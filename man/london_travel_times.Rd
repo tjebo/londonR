@@ -45,7 +45,7 @@ look faster than driving.
 }
 
 For newer times by public transport, and for any NHS hospital in London including
-specialist ones, use \code{\link[=add_travel_time]{add_travel_time()}}.
+specialist ones, use \code{\link[=add_nearest]{add_nearest()}} with \code{by = "time"}.
 }
 
 \examples{
@@ -59,6 +59,6 @@ ggplot(london_travel_times, aes(area_code = lsoa11cd, value = hospital_public_tr
 \dontshow{\}) # examplesIf}
 }
 \seealso{
-\code{\link[=add_nearest]{add_nearest()}} for the distance from each postcode to any place.
+\code{\link[=add_nearest]{add_nearest()}} for the distance or travel time from each postcode.
 }
 \keyword{datasets}

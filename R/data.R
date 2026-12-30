@@ -323,7 +323,7 @@ NULL
 #' * 120 means 120 minutes or more.
 #'
 #' For newer times by public transport, and for any NHS hospital in London including
-#' specialist ones, use [add_travel_time()].
+#' specialist ones, use [add_nearest()] with `by = "time"`.
 #'
 #' @format A data frame with one row per LSOA. All times are in minutes.
 #' \describe{
@@ -333,7 +333,7 @@ NULL
 #'   \item{gp_public_transport, gp_cycling, gp_driving, gp_walking}{To the nearest GP
 #'     practice.}
 #' }
-#' @seealso [add_nearest()] for the distance from each postcode to any place.
+#' @seealso [add_nearest()] for the distance or travel time from each postcode.
 #' @source [Department for Transport journey time statistics](https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts),
 #'   tables JTS0506 (hospitals) and JTS0505 (GPs).
 #'   [Official notes and definitions](https://www.gov.uk/government/publications/journey-time-statistics-guidance/journey-time-statistics-notes-and-definitions-2019).
@@ -352,7 +352,7 @@ NULL
 #'
 #' Minutes by public transport from every LSOA of 2021 to every hospital in
 #' [london_hospitals], and to the GP practice in [london_gps] that is quickest to
-#' reach. [add_travel_time()] adds them to your data.
+#' reach. [add_nearest()] with `by = "time"` adds them to your data.
 #'
 #' @section How they were calculated:
 #' * For Tuesday 12 January 2027, as the median of all departures between 8 and 9

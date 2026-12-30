@@ -37,7 +37,7 @@ london_gp_times
 \description{
 Minutes by public transport from every LSOA of 2021 to every hospital in
 \link{london_hospitals}, and to the GP practice in \link{london_gps} that is quickest to
-reach. \code{\link[=add_travel_time]{add_travel_time()}} adds them to your data.
+reach. \code{\link[=add_nearest]{add_nearest()}} with \code{by = "time"} adds them to your data.
 }
 \section{How they were calculated}{
 
