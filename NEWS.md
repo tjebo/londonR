@@ -1,3 +1,10 @@
+# londonR 0.1.1
+
+First version for CRAN.
+
+* `citation("londonR")` includes the DOI.
+* Updated a link that had moved, and small additions to the documentation.
+
 # londonR 0.1.0
 
 First release.

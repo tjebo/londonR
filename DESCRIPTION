@@ -1,7 +1,7 @@
 Package: londonR
 Type: Package
 Title: London Data: Get It, Link It, Map It
-Version: 0.1.0
+Version: 0.1.1
 Authors@R:
     person("Tjebo F.C.", "Heeren", email = "tjebo@gmx.de", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-5297-2301"))
