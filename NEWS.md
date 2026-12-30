@@ -1,0 +1,9 @@
+# londonR 0.1.0
+
+First release.
+
+* Assigns London postcodes to boroughs, wards and census areas offline.
+* Includes data on deprivation, hospitals, GP practices, travel times by public
+  transport, air quality, crime, transport and weather.
+* Downloads Census 2021 data and official boundaries.
+* Summarises data by area and draws maps, optionally on OpenStreetMap.

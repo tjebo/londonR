@@ -2,3 +2,6 @@
 .Rhistory
 .RData
 .Ruserdata
+
+# Correspondence: contains names and email addresses
+data-raw/*.rtf

@@ -5,6 +5,10 @@
 #
 # To update, choose a Tuesday in school term from the next weeks: timetables only
 # cover the near future. Then update the date and the test results in R/data.R.
+#
+# Permission: the Rail Delivery Group confirmed by email on 29 December 2026 (reference
+# 1/1849674) that the National Rail timetable is available for anyone to use. They
+# recommend citing the Electronic National Rail Timetable (eNRT) as the source.
 options(java.parameters = "-Xmx8G")
 devtools::load_all(quiet = TRUE)
 
