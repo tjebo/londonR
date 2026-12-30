@@ -182,7 +182,8 @@ Sources, also linked in the help page of each dataset:
 - **Public transport access:** [Transport for London Public Transport Accessibility Levels](https://data.london.gov.uk/dataset/24rz6)
 - **Public transport times:** calculated from the
   [Department for Transport Bus Open Data](https://data.bus-data.dft.gov.uk), the
-  [National Rail timetable by Planar Network](https://github.com/planarnetwork/gb-transit)
+  [Electronic National Rail Timetable](https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/)
+  (converted by [Planar Network](https://github.com/planarnetwork/gb-transit))
   and [OpenStreetMap streets by Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html)
 - **Travel times 2019:** [Department for Transport journey time statistics](https://www.gov.uk/government/statistical-data-sets/journey-time-statistics-data-tables-jts)
 - **Crime:** [data.police.uk](https://data.police.uk/data/)

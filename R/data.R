@@ -415,7 +415,8 @@ NULL
 #'   * [Department for Transport Bus Open Data](https://data.bus-data.dft.gov.uk),
 #'     which includes Tube, DLR and tram. Powered by TfL Open Data. Licence:
 #'     [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)
-#'   * [National Rail timetable by Planar Network](https://github.com/planarnetwork/gb-transit),
+#'   * [Electronic National Rail Timetable](https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/),
+#'     converted by [Planar Network](https://github.com/planarnetwork/gb-transit),
 #'     from data of the Rail Delivery Group
 #'   * [OpenStreetMap streets by Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html),
 #'     (c) OpenStreetMap contributors, [Open Database Licence](https://www.openstreetmap.org/copyright)
