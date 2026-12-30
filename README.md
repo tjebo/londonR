@@ -1,4 +1,4 @@
-# londonR
+# londonR <img src="man/figures/logo.png" align="right" height="139" alt="londonR logo: outline of London with the Thames" />
 
 **London data. Get it. Map it. Sorted.**
 
@@ -183,7 +183,7 @@ Data are under the
 [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 Contains OS data © Crown copyright and database right. Contains Royal Mail data ©
 Royal Mail copyright and database right. Contains National Statistics data © Crown
-copyright and database right. Map data ©
+copyright and database right. Map data, and the Thames in the logo, ©
 [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 
 Sources, also linked in the help page of each dataset:
