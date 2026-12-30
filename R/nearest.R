@@ -8,7 +8,7 @@
 #' London border, so near the border a place outside London may be closer.
 #'
 #' @section Distance:
-#' `by = "distance"` works for any place. Distances are straight lines from the centre
+#' `by = "distance"` is the default and works for any place. Distances are straight lines from the centre
 #' of the postcode, not walking or travel routes.
 #'
 #' @section Travel time by public transport:
@@ -28,8 +28,8 @@
 #' @param data A data frame with full postcodes.
 #' @param to Places as an sf object with points and a `name` column, such as
 #'   [london_hospitals], [london_gps], [london_stations] or [london_bus_stops].
-#' @param by `"distance"` for a straight line, or `"time"` for public transport, which
-#'   currently works only for hospitals and GPs.
+#' @param by `"distance"`, the default, for a straight line, or `"time"` for public
+#'   transport, which currently works only for hospitals and GPs.
 #' @param prefix Name for the new columns.
 #' @inheritParams summarise_london
 #' @return `data` with two new columns: `<prefix>`, the name of the nearest place, and

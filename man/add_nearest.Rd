@@ -18,8 +18,8 @@ add_nearest(
 \item{to}{Places as an sf object with points and a \code{name} column, such as
 \link{london_hospitals}, \link{london_gps}, \link{london_stations} or \link{london_bus_stops}.}
 
-\item{by}{\code{"distance"} for a straight line, or \code{"time"} for public transport, which
-currently works only for hospitals and GPs.}
+\item{by}{\code{"distance"}, the default, for a straight line, or \code{"time"} for public
+transport, which currently works only for hospitals and GPs.}
 
 \item{prefix}{Name for the new columns.}
 
@@ -42,7 +42,7 @@ London border, so near the border a place outside London may be closer.
 }
 \section{Distance}{
 
-\code{by = "distance"} works for any place. Distances are straight lines from the centre
+\code{by = "distance"} is the default and works for any place. Distances are straight lines from the centre
 of the postcode, not walking or travel routes.
 }
 

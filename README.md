@@ -135,7 +135,8 @@ londonR. Each has a help page with its columns, source and limits, such as
 ggplot() + basemap_london() + geom_sf(data = london_hospitals, aes(colour = type))
 ```
 
-The nearest place to each postcode, with the distance in metres as a straight line:
+The nearest place to each postcode. By default, this is by distance, in metres as a
+straight line:
 
 ```r
 acute <- subset(london_hospitals, type == "acute")
