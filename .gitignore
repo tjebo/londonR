@@ -5,3 +5,6 @@
 
 # Correspondence: contains names and email addresses
 data-raw/*.rtf
+
+# macOS folder settings
+.DS_Store
