@@ -40,15 +40,15 @@ library(londonR)
 library(ggplot2)
 
 ggplot(example_patients, aes(postcode = postcode, value = pcr)) +  # made-up data
-  geom_london(area = "borough", stat = "percent") +
-  scale_fill_viridis_c("PCR (%)", option = "magma") +
-  labs(caption = london_credit()) +
+  geom_london(area = "borough", basemap = "osm") +
+  scale_fill_viridis_c("PCR (%)", option = "magma", begin = 0.2) +
   theme_void()
 ```
 
-Facets work as usual, and each one is summarised separately. For an OpenStreetMap
-background, use `geom_london(basemap = "osm")`, or add `basemap_london()` before
-your other layers.
+![Map of London boroughs coloured by the percentage of patients with PCR, on OpenStreetMap](https://raw.githubusercontent.com/tjebo/londonR/main/vignettes/londonR-first-map-1.jpg)
+
+Leave out `basemap = "osm"` for a plain map, or add `basemap_london()` before your
+other layers. Facets work as usual, and each one is summarised separately.
 
 ## The numbers behind it
 
@@ -86,8 +86,13 @@ See `?london_areas` for details.
 
 ```r
 ggplot(london_imd_2025, aes(area_code = lsoa21cd, value = imd_decile)) +
-  geom_london(linewidth = 0)
+  geom_london(linewidth = 0) +
+  scale_fill_viridis_c("IMD decile\n(1 = most\ndeprived)", option = "magma") +
+  labs(caption = london_credit()) +
+  theme_void()
 ```
+
+![Map of deprivation deciles for all London LSOAs](https://raw.githubusercontent.com/tjebo/londonR/main/vignettes/londonR-deprivation-1.jpg)
 
 `london_imd_2019` and `london_imd_2015` are the earlier ones. All include income, health, crime and the other parts of the index.
 
@@ -140,8 +145,17 @@ straight line:
 
 ```r
 acute <- subset(london_hospitals, type == "acute")
-add_nearest(example_patients, acute, prefix = "hospital")
+patients <- add_nearest(example_patients, acute, prefix = "hospital")
+
+ggplot(patients, aes(postcode = postcode, value = hospital_m / 1000)) +
+  geom_london(area = "borough", stat = "median") +
+  geom_sf(data = acute, inherit.aes = FALSE, shape = 21, fill = "white", size = 2) +
+  scale_fill_viridis_c("Distance (km)", option = "magma", direction = -1) +
+  labs(title = "Distance to the nearest acute NHS hospital", caption = london_credit()) +
+  theme_void()
 ```
+
+![Map of the median distance to the nearest acute hospital by borough, with hospitals as points](https://raw.githubusercontent.com/tjebo/londonR/main/vignettes/londonR-final-map-1.png)
 
 Or the one that is quickest to reach by public transport, with the minutes. This
 currently works only for hospitals and GPs:
