@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use londonR, please cite it as below. Please also cite the sources of the data you use."
+type: software
+title: "londonR - London Data: Get It, Link It, Map It"
+authors:
+  - given-names: "Tjebo F.C."
+    family-names: "Heeren"
+    orcid: "https://orcid.org/0000-0001-5297-2301"
+    affiliation: "Moorfields Eye Hospital NHS Foundation Trust; University College London Institute of Ophthalmology"
+doi: 10.5281/zenodo.25802528
+repository-code: "https://github.com/tjebo/londonR"
+license: MIT
+abstract: >-
+  R package that links London postcodes to boroughs, wards and census areas offline,
+  includes data on deprivation, hospitals, general practices, travel times by public
+  transport, air quality, crime, transport and weather, downloads Census 2021 data and
+  official boundaries, and draws the results as maps. The code is under the MIT licence.
+  The data have their own licences, listed in the README.
+keywords:
+  - R
+  - London
+  - postcodes
+  - census
+  - deprivation
+  - public transport
+  - maps
