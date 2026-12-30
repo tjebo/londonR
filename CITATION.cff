@@ -17,10 +17,15 @@ abstract: >-
   official boundaries, and draws the results as maps. The code is under the MIT licence.
   The data have their own licences, listed in the README.
 keywords:
-  - R
+  - R package
   - London
   - postcodes
+  - LSOA
   - census
-  - deprivation
+  - Index of Multiple Deprivation
+  - travel time
   - public transport
+  - health geography
+  - accessibility
+  - open data
   - maps

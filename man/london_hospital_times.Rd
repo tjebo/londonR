@@ -25,7 +25,7 @@ which includes Tube, DLR and tram. Powered by TfL Open Data. Licence:
 \item \href{https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/}{Electronic National Rail Timetable},
 converted by \href{https://github.com/planarnetwork/gb-transit}{Planar Network},
 from data of the Rail Delivery Group
-\item \href{https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html}{OpenStreetMap streets by Geofabrik},
+\item \href{https://download.geofabrik.de/europe/united-kingdom/england/greater-london/index.html}{OpenStreetMap streets by Geofabrik},
 (c) OpenStreetMap contributors, \href{https://www.openstreetmap.org/copyright}{Open Database Licence}
 }
 }

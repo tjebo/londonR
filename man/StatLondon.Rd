@@ -3,6 +3,9 @@
 \name{StatLondon}
 \alias{StatLondon}
 \title{ggproto object behind geom_london}
+\value{
+A ggproto object, used by \code{\link[=geom_london]{geom_london()}}.
+}
 \description{
 ggproto object behind geom_london
 }

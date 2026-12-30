@@ -80,6 +80,7 @@ geom_london <- function(mapping = NULL, data = NULL, area = NULL, stat = NULL,
 
 #' ggproto object behind geom_london
 #'
+#' @return A ggproto object, used by [geom_london()].
 #' @format NULL
 #' @usage NULL
 #' @keywords internal

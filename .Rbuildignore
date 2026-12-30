@@ -3,3 +3,4 @@
 ^data-raw$
 ^\.Rhistory$
 ^CITATION\.cff$
+^cran-comments\.md$

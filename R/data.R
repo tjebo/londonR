@@ -418,7 +418,7 @@ NULL
 #'   * [Electronic National Rail Timetable](https://www.networkrail.co.uk/industry-and-commercial/the-timetable/electronic-national-rail-timetable/),
 #'     converted by [Planar Network](https://github.com/planarnetwork/gb-transit),
 #'     from data of the Rail Delivery Group
-#'   * [OpenStreetMap streets by Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/greater-london.html),
+#'   * [OpenStreetMap streets by Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/greater-london/index.html),
 #'     (c) OpenStreetMap contributors, [Open Database Licence](https://www.openstreetmap.org/copyright)
 #' @examples
 #' # Typical time to each hospital, over all LSOAs
