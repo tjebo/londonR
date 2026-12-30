@@ -5,6 +5,7 @@ bibentry(
   author = person(c("Tjebo", "F.", "C."), "Heeren"),
   year = "2026",
   note = paste("R package version", meta$Version),
+  doi = "10.5281/zenodo.25802528", # all versions, leads to the newest
   url = "https://github.com/tjebo/londonR",
   header = "To cite londonR in publications, please use:"
 )
