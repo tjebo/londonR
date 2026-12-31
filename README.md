@@ -28,7 +28,7 @@ remotes::install_github("tjebo/londonR")
 ```
 
 **New here?** The
-[guide](https://github.com/tjebo/londonR/blob/main/vignettes/londonR.Rmd) goes from
+[guide](https://tjebo.github.io/londonR/articles/londonR.html) goes from
 patient postcodes to maps with deprivation, air quality and distance to hospital.
 
 ## From postcodes to a map

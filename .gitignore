@@ -8,3 +8,6 @@ data-raw/*.rtf
 
 # macOS folder settings
 .DS_Store
+
+# Website, built by GitHub
+docs/

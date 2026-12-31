@@ -12,6 +12,8 @@ Description: Links London postcodes to boroughs, wards and census areas
     2021 data and official boundaries, and draws the results as maps,
     optionally on top of 'OpenStreetMap'.
 License: MIT + file LICENSE
+URL: https://tjebo.github.io/londonR/, https://github.com/tjebo/londonR
+BugReports: https://github.com/tjebo/londonR/issues
 Encoding: UTF-8
 LazyData: true
 LazyDataCompression: xz

@@ -4,3 +4,7 @@
 ^\.Rhistory$
 ^CITATION\.cff$
 ^cran-comments\.md$
+^_pkgdown\.yml$
+^pkgdown$
+^docs$
+^\.github$

@@ -1,0 +1,45 @@
+url: https://tjebo.github.io/londonR/
+
+template:
+  bootstrap: 5
+  bslib:
+    primary: "#4a1d6b"
+  opengraph:
+    image:
+      src: https://raw.githubusercontent.com/tjebo/londonR/main/data-raw/social-preview.png
+      alt: "londonR. London data. Get it. Map it. Sorted."
+
+navbar:
+  structure:
+    left: [intro, reference, news]
+    right: [search, github]
+
+reference:
+- title: Link postcodes to areas and places
+  contents:
+  - add_geography
+  - add_nearest
+  - clean_postcode
+- title: Summarise and map
+  contents:
+  - geom_london
+  - summarise_london
+  - plot_london
+  - autoplot.london_summary
+  - basemap_london
+  - london_credit
+- title: Download data
+  contents:
+  - london_census
+  - london_census_topics
+  - london_boundaries
+  - join_boundaries
+  - london_cache_dir
+- title: Included data
+  desc: Ready to use offline. `london_datasets()` lists them all.
+  contents:
+  - london_datasets
+  - example_patients
+  - london_postcodes
+  - london_areas
+  - has_keyword("datasets")
